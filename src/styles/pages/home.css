@@ -1,0 +1,360 @@
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Added min-height just to allow scrolling to test the effect */
+            min-height: 200vh;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- 3D HERO LOGO --- */
+        .hl-stage {
+            position: relative;
+            width: min(88vw, 440px);
+            aspect-ratio: 1;
+            cursor: grab;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .hl-stage:active { cursor: grabbing; }
+        .hl-stage::after {
+            content: '';
+            position: absolute;
+            left: 24%;
+            bottom: 3%;
+            width: 52%;
+            height: 9%;
+            background: radial-gradient(closest-side, rgba(42, 10, 51, 0.5), transparent);
+        }
+        .hl-defs { position: absolute; width: 0; height: 0; }
+        .hl-scene {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            perspective: 1100px;
+            pointer-events: none;
+        }
+        .hl-logo {
+            position: relative;
+            width: 54%;
+            aspect-ratio: 1;
+            transform-style: preserve-3d;
+            transform: rotateX(8deg) rotateY(-24deg);
+        }
+        .hl-loop {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+        }
+        .hl-logo svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            fill: none;
+        }
+        .hl-orbit {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 0.3;
+            pointer-events: none;
+        }
+        .hl-orbit-back { z-index: 0; opacity: 0.3; }
+        .hl-orbit-front { z-index: 2; opacity: 0.6; }
+        .hl-chip {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #2A0A33;
+            color: #fff;
+            font-size: 1.3rem;
+            text-decoration: none;
+            box-shadow: 0 8px 22px rgba(42, 10, 51, 0.35);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .hl-chip:hover, .hl-chip:focus-visible { background: #fff; color: #B0185A; z-index: 4 !important; }
+        .hl-chip:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        .hl-chip span {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: #1F1F1F;
+            color: #fff;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        .hl-chip:hover span, .hl-chip:focus-visible span { opacity: 1; }
+        @media (min-width: 1024px) {
+            .hl-stage { width: min(47vw, 100svh - 290px, 680px); min-width: 380px; }
+        }
+        @media (max-width: 1279px) {
+            .hl-chip { width: 44px; height: 44px; font-size: 1.05rem; }
+        }
+
+        /* --- HERO --- */
+        .hx {
+            --soft: #FFE0EB;
+            --pad: clamp(18px, 4.4vw, 72px);
+            display: flex;
+            flex-direction: column;
+            min-height: min(100svh, 940px);
+            padding: var(--nav-height) var(--pad) 0;
+            position: relative;
+            isolation: isolate;
+            background: radial-gradient(75% 85% at 50% 78%, #E3206F 0%, #B0125A 34%, #6A0D4C 68%, #3F0A3D 100%);
+            color: #fff;
+            overflow: hidden;
+        }
+        .hx-copy, .hx-services { position: relative; z-index: 1; }
+
+        /* Background: two soft lights that drift slowly across the field. */
+        .hx-glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+        .hx-glow::before, .hx-glow::after {
+            content: '';
+            position: absolute;
+            width: 75vmax;
+            height: 75vmax;
+            border-radius: 50%;
+            will-change: transform;
+        }
+        .hx-glow::before {
+            top: -45vmax;
+            left: 12%;
+            background: radial-gradient(closest-side, rgba(226, 32, 112, 0.6), transparent);
+            animation: hx-drift 16s ease-in-out infinite alternate;
+        }
+        .hx-glow::after {
+            bottom: -48vmax;
+            left: -22vmax;
+            background: radial-gradient(closest-side, rgba(122, 32, 160, 0.75), transparent);
+            animation: hx-drift 21s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes hx-drift {
+            from { transform: translate(-14%, -4%) scale(0.9); }
+            to { transform: translate(22%, 12%) scale(1.15); }
+        }
+
+        .hx-copy {
+            display: grid;
+            gap: 20px;
+            width: 100%;
+            max-width: 1720px;
+            margin: 0 auto;
+            padding-top: 30px;
+        }
+        .hx h1 {
+            font-size: clamp(2.3rem, 12vw, 5rem);
+            font-weight: 600;
+            line-height: 1.04;
+            letter-spacing: -0.04em;
+            color: #fff;
+        }
+        /* The padding leaves room for descenders inside the clipped line. */
+        .hx-line { display: block; overflow: hidden; padding-bottom: 0.18em; margin-bottom: -0.18em; }
+        .hx-rise { display: block; }
+        .hx-words { display: grid; color: #FFC2D8; }
+        .hx-words span { grid-area: 1 / 1; white-space: nowrap; transform: translateY(130%); }
+        .hx-words .on, .hx-words .out { transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1); }
+        .hx-words .on { transform: none; }
+        .hx-words .out { transform: translateY(-130%); }
+        .hx-side p {
+            max-width: 25em;
+            margin: 0 0 20px;
+            font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+            line-height: 1.6;
+            color: var(--soft);
+        }
+        .hx-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .hx-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 54px;
+            padding: 0 28px;
+            border: 1px solid #fff;
+            border-radius: 50px;
+            background: #fff;
+            color: #A30D49;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .hx-btn:hover { background: #2A0A33; border-color: #2A0A33; color: #fff; }
+        .hx-btn-line { border-color: #F08DB2; background: transparent; color: #fff; }
+        .hx-btn i { font-size: 1.25rem; }
+        .hx-btn:focus-visible, .hx-service:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+        /*
+         * A phone that stands behind the services, with client work flying out of its screen.
+         * The cards start far behind the screen and come forward, so perspective makes them grow.
+         */
+        .hx-scene {
+            --phone: clamp(170px, 17vw, 310px);
+            --card: clamp(150px, 16.5vw, 310px);
+            --reach: max(64vw, 340px);
+            position: relative;
+            flex: 1;
+            min-height: 400px;
+            margin: 18px calc(-1 * var(--pad)) 0;
+            clip-path: inset(-300px 0 0);
+        }
+        .hx-phone {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            width: var(--phone);
+            height: calc(var(--phone) * 2.05);
+            border: calc(var(--phone) * 0.034) solid #1c0620;
+            border-radius: calc(var(--phone) * 0.17);
+            outline: 2px solid #ff9cc4;
+            background: url(/img/logo.png) 50% 76% / 30% no-repeat, radial-gradient(circle at 50% 62%, #fff 0%, #ffd9e7 26%, #ff8db6 62%, #d61e69 100%);
+            box-shadow: 0 0 110px rgba(255, 150, 192, 0.55);
+            transform: translateX(-50%);
+        }
+        .hx-phone::before {
+            content: '';
+            position: absolute;
+            top: calc(var(--phone) * 0.04);
+            left: 50%;
+            width: 30%;
+            height: calc(var(--phone) * 0.075);
+            border-radius: 99px;
+            background: #1c0620;
+            transform: translateX(-50%);
+        }
+        /* The active service, at the top of the screen */
+        .hx-app {
+            position: absolute;
+            top: calc(var(--phone) * 0.17);
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5em;
+            color: #4A0A45;
+            font-size: calc(var(--phone) * 0.062);
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.3s, transform 0.4s;
+        }
+        .hx-app.on { opacity: 1; transform: none; transition-delay: 0.2s; }
+        .hx-app.out { transform: translateY(-8px); }
+        .hx-stream {
+            position: absolute;
+            inset: 0;
+            perspective: 60vw;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+        .hx-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: var(--card);
+            pointer-events: auto;
+            will-change: transform, opacity;
+            animation: hx-fly 21s linear calc(var(--i) * -3.5s) infinite;
+        }
+        .hx-card-site { width: calc(var(--card) * 1.35); }
+        .hx-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 4px solid #fff;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 18px 44px rgba(50, 0, 26, 0.4);
+        }
+        .hx-stream:hover .hx-card { animation-play-state: paused; }
+        @keyframes hx-fly {
+            0% { opacity: 0; transform: translate(-50%, -50%) translate3d(0, 0, -170vw) rotateY(0deg); }
+            7% { opacity: 1; }
+            100% { opacity: 1; transform: translate(-50%, -50%) translate3d(calc(var(--side) * var(--reach)), calc(var(--lane) * 5vw), 0) rotateY(calc(var(--side) * -24deg)); }
+        }
+
+        /* The services. The active one's line fills up, then the next takes over. */
+        .hx-services {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 18px;
+            margin: 0 calc(-1 * var(--pad));
+            padding: 14px var(--pad);
+            background: #2A0A33;
+        }
+        .hx-service {
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-height: 46px;
+            border-top: 2px solid #DB5F8E;
+            color: var(--soft);
+            font-size: clamp(0.8rem, 3.5vw, 0.98rem);
+            font-weight: 500;
+            line-height: 1.2;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .hx-service.on, .hx-service:hover { color: #fff; }
+        .hx-service.on { font-weight: 600; }
+        .hx-progress {
+            position: absolute;
+            inset: -2px 0 auto;
+            height: 2px;
+            background: #fff;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        .hx-service.on .hx-progress { animation: hx-fill 4.2s linear forwards; }
+        /* Wait for the intro to lift, and while the visitor is looking at a service. */
+        .intro-overlay:not([style*="display: none"]) ~ .hx .hx-progress,
+        .hx:has(.hx-services:hover, .hx-service:focus-visible) .hx-progress { animation-play-state: paused; }
+        @keyframes hx-fill { to { transform: scaleX(1); } }
+
+        @media (max-width: 640px) {
+            .hx-actions { gap: 8px; }
+            .hx-btn { min-height: 50px; padding: 0 clamp(11px, 4vw, 20px); font-size: clamp(0.82rem, 3.7vw, 1rem); }
+        }
+
+        @media (min-width: 768px) {
+            .hx-services { grid-template-columns: repeat(5, 1fr); }
+            .hx-service { font-size: clamp(0.78rem, 1.12vw, 1rem); }
+        }
+        @media (min-width: 1024px) {
+            .hx-copy { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3vw; }
+            .hx h1 { font-size: clamp(3.2rem, 5.6vw, 6.4rem); }
+            /* The lower part of the phone is hidden here, so the logo sits higher. */
+            .hx-phone { background-position: 50% 60%, 0 0; }
+            /* One row of ten. The space on the right is for the chat button. */
+            .hx-services { grid-template-columns: repeat(10, 1fr); gap: 14px; padding-right: max(var(--pad), 104px); }
+            .hx .hx-service { align-items: flex-start; min-height: 52px; padding-top: 10px; font-size: clamp(0.8rem, 0.95vw, 1.05rem); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hx-service.on .hx-progress,
+            .hx-glow::before, .hx-glow::after { animation: none; }
+            /* The cards stand still, spread out along their way. */
+            .hx-card { animation-play-state: paused; }
+            .hx-app, .hx-words .on, .hx-words .out { transition: none; }
+        }

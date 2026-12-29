@@ -1,0 +1,88 @@
+/* Five slides of 4 seconds. The negative delay starts the first one already in view. */
+.reel {
+  --turn: 4s;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.slide {
+  --wait: calc(var(--i) * var(--turn) - 5 * var(--turn) - 0.6s);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: show calc(5 * var(--turn)) linear var(--wait) infinite;
+}
+
+.slide .backdrop {
+  position: absolute;
+  inset: 0;
+  filter: blur(28px) brightness(0.6);
+  transform: scale(1.25);
+}
+
+.card {
+  position: relative;
+  width: min-content;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+  animation: arrive calc(5 * var(--turn)) var(--wait) infinite;
+}
+
+.slide .creative {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: min(72cqh, 96cqw);
+  transform: none;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 12px 18px 14px;
+  line-height: 1.35;
+  color: #2a0a33;
+}
+
+.caption span {
+  font-size: 0.85rem;
+  color: #5b4562;
+}
+
+.reel:hover .slide,
+.reel:hover .card {
+  animation-play-state: paused;
+}
+
+/* A slide stays until the next one has faded in over it. */
+@keyframes show {
+  0% { opacity: 0; }
+  3%, 23% { opacity: 1; }
+  26%, 100% { opacity: 0; }
+}
+
+@keyframes arrive {
+  0% { transform: translateY(40px) scale(0.94); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+  6% { transform: none; animation-timing-function: linear; }
+  26%, 100% { transform: scale(1.03); }
+}
+
+/* Without motion, only the first ad is shown. */
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .card {
+    animation: none;
+  }
+
+  .slide:not(:first-child) {
+    display: none;
+  }
+}

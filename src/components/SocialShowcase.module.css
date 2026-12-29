@@ -1,0 +1,197 @@
+.section {
+  position: relative;
+  z-index: 2; /* Above the page's fixed glow. */
+  padding: 64px 24px;
+  background: #07070b;
+  color: #fff;
+}
+
+.heading {
+  max-width: 1240px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.heading p {
+  margin: 14px 0 0;
+  color: #b6b8c3;
+  font-size: 1.1rem;
+}
+
+.client {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 28px 44px;
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.client + .client {
+  margin-top: 96px;
+}
+
+.video {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: #0d0d13;
+  box-shadow: 0 30px 90px -30px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+
+.industry {
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.info h3 {
+  margin: 12px 0 14px;
+  color: #fff;
+  font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.info p {
+  margin: 0 0 24px;
+  color: #b6b8c3;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.info a:hover,
+.info a:focus-visible {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* Each copy ends with a gap, so moving by half the track lands exactly on the second copy. */
+.posts {
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0 var(--gap) 0 0;
+  list-style: none;
+}
+
+.posts li {
+  flex: 0 0 var(--post);
+  width: var(--post);
+}
+
+.posts img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.35s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .posts img:hover {
+    transform: translateY(-8px) scale(1.04);
+  }
+}
+
+@media (min-width: 901px) {
+  .client:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  }
+
+  .client:nth-of-type(even) .video {
+    order: 2;
+  }
+
+  .client:nth-of-type(even) .moving {
+    order: 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 64px 20px;
+  }
+
+  .client {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .client + .client {
+    margin-top: 72px;
+  }
+}
+
+/* Posts that run past in a loop. The padding leaves room for a post to lift on hover. */
+.moving {
+  --gap: 16px;
+  --post: calc((100cqw - 5 * var(--gap)) / 6);
+  container-type: inline-size;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-block: -16px;
+  padding-block: 16px;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: run 32s linear infinite;
+}
+
+.track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .moving {
+    --gap: 12px;
+    --post: 44cqw;
+    margin-inline: -20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving {
+    overflow-x: auto;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .posts[aria-hidden] {
+    display: none;
+  }
+}

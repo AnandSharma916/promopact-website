@@ -1,0 +1,338 @@
+    :root {
+        --brand: #E91E63;
+        --dark: #0f172a;
+        --slate: #475569;
+        --light-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background-color: #ffffff;
+        color: var(--slate);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    /* --- ANIMATION KEYFRAMES --- */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* Simple scroll-triggered animation classes */
+    .animate-on-scroll {
+        opacity: 0; /* Hidden initially */
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .animate-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    /* Stagger delays if needed */
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+
+    /* --- 1. HERO SECTION --- */
+    .about-hero-section {
+        position: relative;
+        min-height: 80vh; 
+        display: flex;
+        align-items: center;
+        background: url('/img/opt/coder.webp') center/cover no-repeat;
+        color: white;
+        overflow: hidden;
+    }
+
+    .about-hero-section::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgb(15 23 29 / 62%));
+        z-index: 1;
+    }
+
+    .about-hero-content {
+        position: relative;
+        z-index: 10;
+        max-width: 800px;
+    }
+
+    .about-hero-content h1 {
+        font-size: clamp(3rem, 7vw, 3rem);
+        line-height: 1.1;
+        font-weight: 800;
+        margin-bottom: 25px;
+        /* Default animation on load */
+        animation: fadeInUp 1s ease-out;
+    }
+
+    .about-hero-content p {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        animation: fadeInUp 1s ease-out 0.3s backwards;
+    }
+
+    /* --- 2. INTRO / PHILOSOPHY --- */
+    .about-philosophy { 
+        padding: 100px 0; 
+        text-align: center;
+    }
+
+    .intro-text {
+        max-width: 900px;
+        margin: 0 auto 60px;
+    }
+    
+    .intro-text h2 {
+        font-size: 2.5rem;
+        color: var(--dark);
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+
+    /* --- 3. MASONRY GRID --- */
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+    }
+
+    .about-grid-item {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #eee;
+        opacity: 0; /* Hidden for scroll animation */
+        transform: translateY(20px);
+    }
+
+    .about-span-1 { grid-column: span 7; height: 500px; }
+    .about-span-2 { grid-column: span 5; height: 500px; margin-top: 40px; }
+    .about-span-3 { grid-column: span 5; height: 400px; }
+    .about-span-4 { grid-column: span 7; height: 400px; margin-top: -40px; }
+
+    .about-grid-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .about-grid-item:hover img {
+        transform: scale(1.05);
+    }
+
+    /* --- 4. FEATURE ROWS --- */
+    .feature-section {
+        padding: 100px 0;
+    }
+
+    .about-feature-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+        margin-bottom: 120px;
+    }
+
+    .about-feature-img {
+        border-radius: 40px;
+        overflow: hidden;
+        height: 500px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: all 0.8s ease-out;
+    }
+    
+    /* When visible */
+    .about-feature-img.is-visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .about-feature-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .about-feature-text { 
+        opacity: 0; 
+        transform: translateX(30px);
+        transition: all 0.8s ease-out; 
+    }
+
+    .about-feature-text.is-visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .about-feature-text h3 {
+        font-size: 2.5rem;
+        color: var(--dark);
+        margin-bottom: 24px;
+        line-height: 1.2;
+    }
+    
+    .about-feature-text p {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    /* --- 5. MISSION & VISION --- */
+    .about-mission-section {
+        padding-bottom: 100px;
+    }
+
+    .about-mission-wrap {
+        background: var(--dark);
+        border-radius: 40px;
+        padding: 80px 60px;
+        color: white;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: scale(0.95);
+        transition: all 0.8s ease-out;
+    }
+
+    .about-mission-wrap.is-visible {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .about-mission-card h2 { 
+        color: var(--brand); 
+        font-size: 2.5rem; 
+        margin-bottom: 25px; 
+    }
+    
+    .about-mission-card p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 20px;
+    }
+    
+    .about-mission-card ul {
+        list-style: none;
+        padding: 0;
+    }
+    
+    .about-mission-card li {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .about-mission-card li::before {
+        content: '•';
+        color: var(--brand);
+        font-weight: bold;
+    }
+
+    /* --- 6. CTA --- */
+    .about-cta {
+        padding: 100px 0;
+        text-align: center;
+        background: var(--light-bg);
+    }
+
+    .about-cta h2 {
+        font-size: 3rem;
+        color: var(--dark);
+        margin-bottom: 20px;
+    }
+
+    .about-btn {
+        background: var(--brand);
+        color: white;
+        padding: 18px 45px;
+        border-radius: 100px;
+        text-decoration: none;
+        font-weight: 800;
+        display: inline-block;
+        transition: transform 0.2s;
+    }
+    
+    .about-btn:hover {
+        transform: scale(1.05);
+    }
+
+    @media (max-width: 900px) {
+        .about-grid { grid-template-columns: 1fr; }
+        .about-grid-item { grid-column: span 1 !important; height: 350px !important; margin: 0 !important; }
+        .about-feature-row { grid-template-columns: 1fr; gap: 40px; margin-bottom: 80px; }
+        .about-feature-img { height: 300px; order: -1; } 
+        .about-mission-wrap { grid-template-columns: 1fr; padding: 40px 30px; gap: 40px; }
+        .about-hero-content h1 { font-size: 3rem; }
+    }
+
+    /* Tighter rhythm between sections */
+    .about-philosophy, .feature-section, .about-cta { padding: 72px 0; }
+    .intro-text { margin-bottom: 40px; }
+    .about-feature-row { margin-bottom: 72px; }
+    .about-feature-row:last-child { margin-bottom: 0; }
+    .about-feature-img { height: 420px; }
+    .about-mission-section { padding-bottom: 72px; }
+    @media (max-width: 900px) {
+        .about-philosophy, .feature-section, .about-cta { padding: 52px 0; }
+        .about-feature-row { gap: 24px; margin-bottom: 48px; }
+        .about-feature-img { height: 280px; }
+        .about-mission-section { padding-bottom: 52px; }
+    }
+    /* Keep the hero text clear of the fixed header */
+    .about-hero-section { padding: 120px 0 60px; }
+    @media (max-width: 900px) { .about-hero-content h1 { font-size: 2.3rem; } .about-hero-content p { font-size: 1.05rem; } }
+
+    /* Even collage rows, details under the texts and icons beside the closing call */
+    .about-span-2, .about-span-4 { margin-top: 0; }
+    .about-span-1, .about-span-2 { height: 460px; }
+    .about-philosophy, .feature-section, .about-cta { padding: 56px 0; }
+    .feature-section { padding-top: 16px; }
+    .about-feature-row { gap: 64px; margin-bottom: 52px; }
+    .about-mission-section { padding-bottom: 56px; }
+    .about-mission-wrap { padding: 56px; }
+    .about-feature-text ul.about-chips, .about-mission-card ul.about-chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; padding: 0; list-style: none; }
+    .about-chips li, .about-mission-card .about-chips li { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 20px; border-radius: 50px; background: #FDEAF2; color: #9D1450; font-weight: 700; }
+    .about-mission-card .about-chips li { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .about-mission-card .about-chips li::before { content: none; }
+    .about-cta { position: relative; overflow: hidden; background: linear-gradient(115deg, #FFF0F6, #F3E8FB); }
+    .about-cta-icons i { position: absolute; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: #fff; box-shadow: 0 16px 36px rgba(142, 36, 170, 0.16); color: #C2185B; font-size: 26px; animation: about-float 3.6s ease-in-out infinite alternate; }
+    .about-cta-icons i:nth-child(1) { top: 16%; left: 7%; }
+    .about-cta-icons i:nth-child(2) { top: 44%; left: 17%; animation-duration: 4.4s; }
+    .about-cta-icons i:nth-child(3) { top: 70%; left: 6%; animation-duration: 5s; }
+    .about-cta-icons i:nth-child(4) { top: 16%; right: 7%; animation-duration: 4.8s; }
+    .about-cta-icons i:nth-child(5) { top: 44%; right: 17%; animation-duration: 3.9s; }
+    .about-cta-icons i:nth-child(6) { top: 70%; right: 6%; animation-duration: 4.2s; }
+    @keyframes about-float { from { translate: 0 -6px; } to { translate: 0 8px; } }
+    @media (max-width: 1100px) { .about-cta-icons { display: none; } }
+    @media (max-width: 900px) {
+        .about-philosophy, .feature-section, .about-cta { padding: 44px 0; }
+        .about-feature-row { gap: 24px; margin-bottom: 40px; }
+        .about-mission-wrap { padding: 36px 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .about-cta-icons i { animation: none; } }

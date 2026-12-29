@@ -1,0 +1,4 @@
+        /* Essential styles for the Impact Tracker */
+        .reach-stats { font-family: 'Inter', sans-serif; padding: 15px; }
+        .impact-bar-container { margin-top: 20px; height: 10px; width: 100%; background: rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; }
+        .impact-progress { height: 100%; background: linear-gradient(90deg, #a855f7, #ec4899); width: 85%; border-radius: 20px; }

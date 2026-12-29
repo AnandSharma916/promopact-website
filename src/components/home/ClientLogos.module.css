@@ -1,0 +1,105 @@
+.section {
+  margin-bottom: 100px;
+}
+
+.heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* The logos fade out towards both edges. */
+.slider {
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 75s linear infinite;
+}
+
+/* Every second row runs the other way. */
+.slider:nth-of-type(odd) .track {
+  animation-direction: reverse;
+}
+
+.slider:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+  list-style: none;
+}
+
+/* The gap is a margin on every card, so both copies are exactly the same width. */
+.card {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 110px;
+  margin-right: 24px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(233, 30, 99, 0.14);
+}
+
+.dark {
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+}
+
+.card img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    margin-bottom: 60px;
+  }
+
+  .card {
+    width: 140px;
+    height: 80px;
+    margin-right: 14px;
+    padding: 12px 14px;
+  }
+
+  .slider {
+    padding: 6px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider {
+    overflow-x: auto;
+  }
+
+  .track {
+    animation: none;
+  }
+}

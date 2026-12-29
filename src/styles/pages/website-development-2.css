@@ -1,0 +1,39 @@
+        .full-img-section {
+            position: relative;
+            width: 100%;
+            height: 650px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Video Styles */
+        #bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit:  contain;
+            /* The transition creates the smooth animation effect */
+            transition: opacity 1.0s ease-in-out;
+            opacity: 1;
+        }
+
+        /* This class is toggled by JavaScript to create the animation */
+        .fade-out {
+            opacity: 0 !important;
+        }
+
+        /* Optional Overlay to make content on top readable */
+        .overlay {
+            position: absolute;
+            z-index: 1;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+        }

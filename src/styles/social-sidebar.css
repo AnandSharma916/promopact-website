@@ -1,0 +1,124 @@
+/* Floating Sidebar Icons Container */
+.social-sidebar-container {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1900; /* below the header and its mobile menu */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.social-sidebar-container.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Vertical Connector Line */
+.social-sidebar-container::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -60px;
+    bottom: -60px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.1), transparent);
+    transform: translateX(-50%);
+    z-index: -1;
+}
+
+.social-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--social);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.35rem;
+    box-shadow: 0 6px 18px rgba(42, 10, 51, 0.22);
+    /* Hidden past the right edge until the sidebar becomes visible. */
+    translate: 90px 0;
+    transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+/* Tooltip style labels */
+.social-icon::after {
+    content: attr(title);
+    position: absolute;
+    right: 60px;
+    background: #1A1A1A;
+    color: white;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    transform: translateX(10px);
+    white-space: nowrap;
+}
+
+.social-icon:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.social-icon:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 25px rgba(42, 10, 51, 0.32);
+}
+
+.social-icon.whatsapp { --social: #128C4B; }
+.social-icon.instagram { --social: linear-gradient(45deg, #E0662A, #D62976 50%, #962FBF); }
+.social-icon.linkedin { --social: #0A66C2; }
+.social-icon.youtube { --social: #E60000; }
+
+/* The icons slide in one after another. */
+.visible .social-icon { translate: 0 0; }
+.visible .social-icon:nth-child(2) { transition-delay: 0.08s, 0s, 0s; }
+.visible .social-icon:nth-child(3) { transition-delay: 0.16s, 0s, 0s; }
+.visible .social-icon:nth-child(4) { transition-delay: 0.24s, 0s, 0s; }
+
+/* WhatsApp sends out a soft ring to invite a chat. */
+.social-icon.whatsapp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: #25D366;
+    animation: social-ring 2.6s ease-out infinite;
+}
+@keyframes social-ring {
+    from { transform: scale(1); opacity: 0.6; }
+    60%, to { transform: scale(1.55); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .social-icon { transition: none; }
+    .social-icon.whatsapp::before { animation: none; opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .social-sidebar-container {
+        right: 10px;
+    }
+    .social-sidebar { gap: 10px; }
+    .social-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        font-size: 1.1rem;
+    }
+    .social-icon::after { display: none; }
+}

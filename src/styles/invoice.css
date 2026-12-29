@@ -1,0 +1,370 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 18px;
+    background: #fff;
+}
+.invoice {
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+    border: 1px solid #000;
+    box-sizing: border-box;
+}
+.title {
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 1px solid #000;
+}
+.header {
+    padding: 10px;
+}
+.header-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.header-table td {
+}
+.header-left {
+    width: 60%;
+}
+.header-right {
+    width: 40%;
+    text-align: right;
+}
+.header-right p {
+    margin: 0;
+}
+.buyer-info {
+    padding: 10px;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+.buyer-info p {
+    margin: 2px 0;
+}
+.buyer-info strong {
+    display: inline-block;
+    width: 125px;
+}
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.items-table th,
+.items-table td {
+    border: 1px solid #000;
+    padding: 5px;
+}
+.items-table th {
+    text-align: center;
+    font-weight: bold;
+    vertical-align: top;
+}
+.description-cell {
+    width: 50%;
+    text-align: left !important;
+}
+.total-row td {
+    font-weight: bold;
+}
+.bottom-info {
+    width: 100%;
+    border-collapse: collapse;
+}
+.bottom-info td {
+    vertical-align: top;
+    padding: 10px;
+}
+.ac-details {
+    padding: 0;
+}
+.qr-code {
+    text-align: center;
+}
+.qr-code img {
+    border: 5px solid #4F82BB;
+    width: 150px;
+    height: 150px;
+}
+.terms {
+    text-align: center;
+    background-color: #20bbcd;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 10px;
+    color: #000;
+    margin-top: -8px;
+}
+.editable {
+    background-color: #f0f8ff;
+    padding: 2px;
+    min-height: 18px;
+}
+.service-option {
+    margin-left: 20px;
+    position: relative;
+    padding-right: 20px;
+}
+.service-comment {
+    margin-left: 40px;
+    font-style: italic;
+    color: #666;
+}
+.remove-service {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: red;
+    cursor: pointer;
+    font-weight: bold;
+    background: white;
+    border: none;
+    font-size: 16px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+.remove-service:hover {
+    opacity: 1;
+}
+#print-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1000;
+}
+#print-btn:hover {
+    background: #45a049;
+}
+.tds-form {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px dashed #ccc;
+}
+.tds-form input {
+    margin: 5px 0;
+    width: 200px;
+}
+
+@media print {
+    body {
+        /* This FORCES the browser to print background colors and images */
+        -webkit-print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+    .remove-service, #service-controls, #print-btn {
+        display: none !important;
+    }
+    .editable {
+        background-color: transparent !important;
+        border: none;
+    }
+    [contenteditable][placeholder]:empty:before {
+        content: '' !important;
+    }
+    .service-comment:empty {
+        display: none !important;
+    }
+    .tds-form {
+        border: none;
+    }
+    .invoice.tds-inactive #tds-form {
+        display: none !important;
+    }
+    .bottom-info {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .terms-page {
+        page-break-before: always !important;
+        break-before: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        margin-top: 0 !important;
+        border: 1px solid #000 !important;
+    }
+    .terms-grid {
+        display: flex !important;
+        flex-direction: row !important;
+    }
+}
+
+/* Page 2 - Terms & Conditions */
+.terms-page {
+    margin-top: 30px;
+    background: #fff;
+    color: #4b5563;
+}
+.terms-title {
+    background-color: #20bbcd;
+    color: #000;
+    padding: 8px 10px;
+    font-size: 10.5px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid #000;
+    text-align: center;
+}
+.terms-grid {
+    display: flex;
+    gap: 10px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+}
+.terms-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.terms-section {
+    border: 1px solid #e2e8f0;
+    background: #fafafa;
+    padding: 6px 8px;
+    border-radius: 3px;
+    font-size: 8.5px;
+    line-height: 1.35;
+    color: #4b5563;
+}
+.terms-section strong {
+    color: #1f2937;
+}
+.section-badge {
+    font-size: 9px;
+    font-weight: bold;
+    color: #374151;
+    border-bottom: 1.5px solid #20bbcd;
+    padding-bottom: 2px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.section-intro {
+    margin: 0 0 3px 0;
+    font-style: italic;
+    color: #6b7280;
+    font-size: 8.5px;
+}
+.terms-list {
+    margin: 0;
+    padding-left: 14px;
+    color: #4b5563;
+}
+.terms-list li {
+    margin-bottom: 2px;
+}
+.jurisdiction-section {
+    background: #f8fafc;
+    border-left: 3px solid #cbd5e1;
+}
+.jurisdiction-text {
+    margin: 0;
+    font-size: 8.5px;
+    line-height: 1.35;
+    color: #4b5563;
+}
+.sub-block {
+    margin-bottom: 4px;
+}
+.sub-title {
+    font-weight: bold;
+    font-size: 8.8px;
+    color: #374151;
+    display: block;
+    margin-bottom: 1px;
+}
+.sub-list {
+    margin: 0 0 3px 0;
+    padding-left: 13px;
+    color: #4b5563;
+}
+.sub-list li {
+    margin-bottom: 1.5px;
+}
+.payment-alert {
+    background: #fefce8;
+    border-left: 3px solid #eab308;
+    padding: 3px 5px;
+    border-radius: 2px;
+    color: #713f12;
+}
+.terms-sign-block {
+    border-top: 1px solid #000;
+    background: #fafafa;
+    padding: 4px 0;
+}
+
+@media (max-width: 600px) {
+    .header-table, .bottom-info {
+        display: block;
+    }
+    .header-left, .header-right, .ac-details, .qr-code {
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+    .buyer-info strong {
+        display: block;
+        width: auto;
+    }
+    .qr-code img {
+        width: 100px;
+        height: 100px;
+    }
+    #print-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 8px 16px;
+    }
+}
+
+/* On phones each service stacks above its three amounts. Printing keeps the full table. */
+@media screen and (max-width: 600px) {
+    .ac-details, .qr-code {
+        box-sizing: border-box;
+    }
+    .items-table, .items-table thead, .items-table tbody {
+        display: block;
+    }
+    .items-table tr {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .items-table th, .items-table td {
+        min-width: 0;
+        box-sizing: border-box;
+    }
+    .items-table tr > :first-child,
+    #tds-row td, #final-amount-row td {
+        grid-column: 1 / -1;
+        width: auto;
+    }
+    .items-table th:not(:first-child) {
+        display: none;
+    }
+    .service-row td:not(:first-child)::before,
+    .total-row td:not(:first-child)::before {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 11px;
+        font-weight: normal;
+        color: #555;
+    }
+    .items-table td:nth-child(2)::before { content: "Taxable (Rs)"; }
+    .items-table td:nth-child(3)::before { content: "GST@18%"; }
+    .items-table td:nth-child(4)::before { content: "Total (Rs)"; }
+    #tds-row td::before, #final-amount-row td::before { content: none; }
+    .taxable-input, .total-input {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+}

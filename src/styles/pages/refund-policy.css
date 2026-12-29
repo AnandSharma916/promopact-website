@@ -1,0 +1,213 @@
+        :root {
+            --brand-pink: #E91E63;
+            --brand-purple: #8E24AA;
+            --brand-gradient: linear-gradient(135deg, #E91E63, #8E24AA);
+            --bg-main: #FFFFFF;
+            --bg-offset: #F9FAFB;
+            --text-heading: #1F1F1F;
+            --text-body: #4B5563;
+            --text-light: #9CA3AF;
+            --border-color: #F3F4F6;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-offset);
+            color: var(--text-body);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Utilities */
+        .gradient-bg { background: var(--brand-gradient); }
+        .gradient-text {
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Layout */
+        main {
+            max-width: 1200px;
+            margin: 48px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 48px;
+        }
+
+        /* Sidebar */
+        aside {
+            position: relative;
+        }
+
+        .sidebar-nav {
+            position: sticky;
+            top: 48px;
+        }
+
+        .sidebar-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+            padding-left: 16px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: var(--text-body);
+            font-size: 0.875rem;
+            border-left: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            color: var(--brand-pink);
+            background: rgba(233, 30, 99, 0.05);
+            padding-left: 20px;
+        }
+
+        .active-section {
+            color: var(--brand-pink);
+            font-weight: 600;
+            border-left-color: var(--brand-pink);
+            background: rgba(233, 30, 99, 0.05);
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--bg-main);
+            padding: 64px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            margin-bottom: 80px;
+        }
+
+        .title-section {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+        }
+
+        .last-updated {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .accent-bar {
+            height: 4px;
+            width: 80px;
+            border-radius: 2px;
+            margin-top: 16px;
+        }
+
+        /* Typography & Legal Text */
+        .legal-content section {
+            margin-bottom: 32px;
+            scroll-margin-top: 48px;
+        }
+
+        .legal-content p {
+            margin-bottom: 20px;
+            color: var(--text-body);
+        }
+
+        .legal-content h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 48px 0 24px 0;
+            color: var(--text-heading);
+        }
+
+        .legal-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 24px;
+        }
+
+        .legal-content li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 12px;
+        }
+
+        .legal-content li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--brand-purple);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .callout {
+            font-weight: 700;
+            color: var(--text-heading);
+            border-left: 4px solid var(--brand-pink);
+            padding: 16px 24px;
+            background: rgba(233, 30, 99, 0.03);
+            border-radius: 0 8px 8px 0;
+            margin: 32px 0;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-offset); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--brand-pink); 
+            border-radius: 10px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            aside { display: none; }
+            .content-card { padding: 40px 24px; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+        }
+
+        /* Clear the fixed header and tighten the gaps between clauses */
+        main { margin: 116px auto 56px; }
+        .sidebar-nav { top: 116px; }
+        .content-card { margin-bottom: 0; padding: 52px 56px; }
+        .legal-content section { margin-bottom: 0; scroll-margin-top: 110px; }
+        .legal-content section + section { margin-top: 32px; }
+        .divider { margin: 32px 0; }
+        @media (max-width: 1024px) {
+            main { margin: 104px auto 40px; }
+            .content-card { padding: 36px 24px; }
+        }
+
+        /* Less empty space around the text; the contact card fills the sidebar */
+        main { margin-bottom: 40px; }
+        .sidebar-nav .help-card { margin-top: 28px; }
+        .content-card { padding: 44px 52px; }
+        .legal-content h2 { margin: 28px 0 14px; }
+        .legal-content section + section { margin-top: 24px; }
+        @media (max-width: 1024px) { .content-card { padding: 32px 22px; } }

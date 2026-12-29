@@ -1,0 +1,143 @@
+.section {
+  position: relative;
+  z-index: 2; /* Above the page's fixed glow. */
+  padding: 64px 24px;
+  background: linear-gradient(135deg, #fdf0f5, #f3ecfb 55%, #eaf3ec);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 56px;
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.label {
+  display: block;
+  margin-bottom: 14px;
+  color: #a3195b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.intro h2 {
+  text-align: left;
+}
+
+.intro p {
+  margin: 20px 0 28px;
+  color: #4b4a57;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.intro ul {
+  display: grid;
+  gap: 20px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.intro li {
+  display: grid;
+  gap: 4px;
+}
+
+.intro li strong {
+  color: #1d1b26;
+  font-size: 1.08rem;
+}
+
+.intro li span {
+  color: #4b4a57;
+  line-height: 1.55;
+}
+
+.intro li a {
+  justify-self: start;
+  color: #a3195b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.intro li a:hover {
+  text-decoration: underline;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d81b60, #8e24aa);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.reel {
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 26px 60px -24px rgba(70, 20, 80, 0.4);
+}
+
+.reel > a {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #a3195b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reel iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(125cqw + 216px); /* Instagram shows reels at 4:5, plus its header and footer. */
+  border: 0;
+}
+
+@media (min-width: 1001px) {
+  .reel:last-child {
+    transform: translateY(32px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .section {
+    padding: 64px 20px;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .reels {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}

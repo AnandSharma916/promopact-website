@@ -1,0 +1,92 @@
+.track {
+  --height: clamp(130px, 18vh, 220px);
+  display: flex;
+  width: max-content;
+  padding: 14px 0;
+  animation: slide 70s linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* The gap is a margin on every card, so both copies are exactly the same width. */
+.group > * {
+  flex-shrink: 0;
+  height: var(--height);
+  margin: 0 14px;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(30, 10, 40, 0.14);
+}
+
+.post {
+  width: calc(var(--height) * 0.8333);
+  object-fit: cover;
+}
+
+.website {
+  width: calc(var(--height) * 1.6);
+  object-fit: cover;
+}
+
+.seo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: calc(var(--height) * 1.45);
+  padding: calc(var(--height) * 0.09);
+  color: #fff;
+}
+
+.seo b {
+  margin-block: auto 4px;
+  font-size: calc(var(--height) * 0.25);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.seo b i {
+  font-size: 0.55em;
+  vertical-align: middle;
+}
+
+.seo span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.seo strong {
+  font-size: calc(var(--height) * 0.105);
+  line-height: 1.2;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .track {
+    --height: 140px;
+    padding: 9px 0;
+  }
+
+  .group > * {
+    margin: 0 8px;
+    border-radius: 10px;
+  }
+
+  .seo {
+    padding: 12px;
+  }
+
+  .seo span {
+    font-size: 0.8rem;
+  }
+}

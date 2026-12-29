@@ -1,0 +1,44 @@
+/* Every layer is a full-size transparent picture, so stacking them rebuilds the mockup. */
+.stage {
+  position: relative;
+  width: 100%;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: float 5s ease-in-out infinite alternate;
+}
+
+.layer:nth-child(even) {
+  animation-name: float-back;
+  animation-duration: 4s;
+}
+
+.layer:nth-child(3n) {
+  animation-duration: 3.2s;
+}
+
+.layer.still {
+  animation: none;
+}
+
+@keyframes float {
+  from { transform: translate(-0.4%, 1.6%); }
+  to { transform: translate(0.4%, -1.6%); }
+}
+
+@keyframes float-back {
+  from { transform: translate(0.5%, -2%) rotate(0.4deg); }
+  to { transform: translate(-0.5%, 2%) rotate(-0.4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    animation: none;
+  }
+}

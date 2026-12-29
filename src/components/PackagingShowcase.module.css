@@ -1,0 +1,154 @@
+.section {
+  position: relative;
+  z-index: 2; /* Above the page's fixed glow. */
+  padding: 64px 24px;
+  background: #f5efe3;
+  color: #12352a;
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.heading {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.video {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  background: #0a1d16;
+  box-shadow: 0 34px 70px -28px rgba(18, 53, 42, 0.6);
+}
+
+.info span {
+  color: #8a6418;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.info h3 {
+  margin: 12px 0 14px;
+  color: #12352a;
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.info p {
+  margin: 0 0 26px;
+  color: #43574e;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.info a {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: #12352a;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s;
+}
+
+.info a:hover,
+.info a:focus-visible {
+  background: #1e5a46;
+}
+
+.packs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo {
+  overflow: hidden;
+  margin-bottom: 12px;
+  border-radius: 16px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.packs strong,
+.packs small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.packs strong {
+  font-size: 1rem;
+}
+
+.packs small {
+  color: #43574e;
+  font-size: 0.88rem;
+}
+
+.packs small i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo:hover img {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 64px 20px;
+  }
+
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  /* Swipe through the packs on small screens. */
+  .packs {
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    margin: 32px -20px 0;
+    padding: 0 20px 8px;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 20px;
+  }
+
+  .packs li {
+    flex: 0 0 46%;
+    scroll-snap-align: start;
+  }
+}

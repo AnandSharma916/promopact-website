@@ -1,0 +1,6 @@
+        /* Prestige Dashboard Styles - Using your brand palette */
+        .prestige-panel { font-family: 'Inter', sans-serif; padding: 12px; }
+        .authority-gauge { height: 8px; width: 100%; background: rgba(255,255,255,0.1); border-radius: 10px; margin: 10px 0; overflow: hidden; }
+        .authority-fill { height: 100%; width: 92%; background: linear-gradient(90deg, #a855f7, #ec4899); border-radius: 10px; box-shadow: 0 0 12px rgba(168, 85, 247, 0.5); }
+        .media-tag { display: inline-block; background: rgba(168, 85, 247, 0.15); color: #ec4899; padding: 2px 8px; border-radius: 4px; font-size: 0.6rem; font-weight: 800; margin-bottom: 8px; }
+        .press-metric { display: flex; justify-content: space-between; font-size: 0.7rem; color: #94a3b8; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; }

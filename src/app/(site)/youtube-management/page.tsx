@@ -1,0 +1,331 @@
+import { Accent, SectionTitle } from "@/components/SectionTitle";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
+import Link from "next/link";
+import { FaqGroup, FaqItem } from "@/components/Faq";
+import { HelpCard } from "@/components/HelpCard";
+import { PageStyle } from "@/components/PageStyle";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { ServiceClosing } from "@/components/ServiceClosing";
+import { YouTubeConcepts } from "@/components/YouTubeConcepts";
+
+export default function YoutubeManagementPage() {
+  return (
+    <>
+      <PageStyle name="youtube-management" />
+      <PageStyle name="youtube-management-2" />
+      <div id="glowCircle" className="bg-gradient-circle"></div>
+      <section className="hero-section">
+        <div className="container">
+          <div className="text-content">
+            <div className="reveal" style={{ transitionDelay: "0.1s" }}>
+              <span
+                className="badge"
+                style={{
+                  background: "rgba(239, 68, 68, 0.1)",
+                  color: "#ef4444",
+                  border: "1px solid rgba(239, 68, 68, 0.2)",
+                }}
+              >
+                YouTube Strategy Expert
+              </span>
+            </div>
+            <h1 className="main-title reveal" style={{ transitionDelay: "0.2s" }}>
+              <span className="scribble-wrapper">
+                <span className="gradient-text">YouTube Management</span>{" "}
+                <svg className="scribble-svg" viewBox="0 0 200 100">
+                  <path
+                    className="scribble-path"
+                    d="M15,45 C15,15 60,8 100,8 C155,8 185,30 185,50 C185,75 145,92 100,92 C45,92 15,75 17,50 C18,38 35,22 65,15"
+                  ></path>
+                </svg>
+              </span>
+              <br />
+              “Converting Views into Profit”
+            </h1>
+            <p className="description reveal" style={{ transitionDelay: "0.3s" }}>
+              We create YouTube strategies that help brands{" "}
+              <span className="highlight">expand, not just post videos</span>. Whether you're B2B or
+              D2C, we turn views into quantifiable results.
+              <br />
+              <br />
+              To make your channel stand out, we blend AI-driven insights, imaginative storytelling,
+              and SEO-focused tactics to turn your channel into a growth engine.
+            </p>
+            <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
+              <Link href="/contact-us" className="btn-primary" style={{ background: "#ef4444" }}>
+                {" "}
+                Grow My Channel{" "}
+                <svg
+                  className="btn-icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </Link>
+            </div>
+          </div>
+          <div className="image-container">
+            <div
+              className="image-wrapper reveal"
+              id="tiltImage"
+              style={{ transitionDelay: "0.5s" }}
+            >
+              <img src="/img/opt/y.webp" alt="YouTube Growth Strategy" className="featured-img" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        className="full-img-section reveal"
+        style={{
+          position: "relative",
+          width: "100%",
+          height: "100vh",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <BackgroundVideo src="/img/opt/youtube.mp4" />
+      </section>
+      <section className="benefits-section">
+        <div className="section-header fade-in">
+          <SectionTitle size="large">Our Service <Accent>Ecosystem</Accent></SectionTitle>
+        </div>
+        <div className="benefits-grid">
+          <div className="benefit-item fade-in">
+            <span className="benefit-number">01 / SETUP</span>
+            <h3 className="benefit-title">Channel Optimization</h3>
+            <p className="benefit-content">
+              Enhancing keyword placement, descriptions, and channel art to ensure your brand theme
+              is consistent and searchable.
+            </p>
+          </div>
+          <div className="benefit-item fade-in">
+            <span className="benefit-number">02 / SEO</span>
+            <h3 className="benefit-title">Video SEO &amp; Discovery</h3>
+            <p className="benefit-content">
+              Focused research on tags and titles to ensure your videos show up in suggested feeds
+              and search results.
+            </p>
+          </div>
+          <div className="benefit-item fade-in">
+            <span className="benefit-number">03 / CONTENT</span>
+            <h3 className="benefit-title">Strategy &amp; Scripting</h3>
+            <p className="benefit-content">
+              Captivating video ideas tailored to your audience, with performance forecasts using AI
+              prior to publication.
+            </p>
+          </div>
+          <div className="benefit-item fade-in">
+            <span className="benefit-number">04 / COMMUNITY</span>
+            <h3 className="benefit-title">Audience Involvement</h3>
+            <p className="benefit-content">
+              Monitoring interactions, responding to comments, and promoting community involvement
+              to build brand loyalty.
+            </p>
+          </div>
+          <div className="benefit-item fade-in">
+            <span className="benefit-number">05 / REVENUE</span>
+            <h3 className="benefit-title">Ads &amp; Marketing</h3>
+            <p className="benefit-content">
+              Managing YouTube Ad campaigns, from skippable video ads to discovery and bumper ads
+              for lead generation.
+            </p>
+          </div>
+        </div>
+      </section>
+      <YouTubeConcepts />
+      <section className="magic-code-section">
+        <div className="magic-container">
+          <div className="magic-grid">
+            <div className="magic-visual">
+              <div className="image-wrapper">
+                <img loading="lazy"
+                  src="/img/opt/reach.webp"
+                  alt="Professional Video Production"
+                  className="base-image"
+                />
+                <div className="code-window">
+                  <div className="window-header" style={{ background: "#282828" }}>
+                    <div className="dot red"></div>
+                    <div className="dot yellow"></div>
+                    <div className="dot green"></div>
+                    <span className="file-name">Channel_Growth.analytics</span>
+                  </div>
+                  <div className="code-content" style={{ background: "#0f0f0f" }}>
+                    <div className="yt-stats" style={{ color: "#fff" }}>
+                      <div className="live-indicator">
+                        <div className="red-dot"></div>Sample Dashboard
+                      </div>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          marginBottom: "10px",
+                        }}
+                      >
+                        <div>
+                          <span style={{ color: "#94a3b8", fontSize: "0.65rem" }}>
+                            Watch Time (Hrs)
+                          </span>
+                          <div style={{ fontSize: "1.4rem", fontWeight: "800" }}>
+                            42.8K{" "}
+                            <span style={{ color: "#22c55e", fontSize: "0.7rem" }}>↑ 18%</span>
+                          </div>
+                        </div>
+                        <div style={{ textAlign: "right" }}>
+                          <span style={{ color: "#94a3b8", fontSize: "0.65rem" }}>CTR</span>
+                          <div style={{ fontSize: "1.4rem", fontWeight: "800" }}>9.2%</div>
+                        </div>
+                      </div>
+                      <span
+                        style={{ color: "#94a3b8", fontSize: "0.6rem", textTransform: "uppercase" }}
+                      >
+                        Subscribers Growth Curve
+                      </span>
+                      <div className="subscriber-chart">
+                        <div className="chart-bar" style={{ height: "30%" }}></div>
+                        <div className="chart-bar" style={{ height: "45%" }}></div>
+                        <div className="chart-bar" style={{ height: "40%" }}></div>
+                        <div className="chart-bar" style={{ height: "65%" }}></div>
+                        <div
+                          className="chart-bar"
+                          style={{
+                            height: "90%",
+                            background: "#fff",
+                            boxShadow: "0 0 10px #ef4444",
+                          }}
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="magic-content">
+              <span className="sub-heading">Growth Engine</span>
+              <SectionTitle className="title">
+                The{" "}
+                <Accent>
+                  SEO + Creativity
+                </Accent>{" "}
+                Blend
+              </SectionTitle>
+              <p className="description">
+                Growth is fueled by consistency. We design posting schedules that fit your
+                audience's habits and brand objectives to ensure you remain top-of-mind.
+              </p>
+              <div className="feature-item">
+                <div className="feature-icon" style={{ color: "#ef4444" }}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                  </svg>
+                </div>
+                <div>
+                  <h4>B2B &amp; D2C Expertise</h4>
+                  <p>
+                    From corporate storytelling for B2B authority to high-impact product marketing
+                    for D2C sales.
+                  </p>
+                </div>
+              </div>
+              <div className="feature-item">
+                <div className="feature-icon" style={{ color: "#ef4444" }}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4>AI-Driven Optimization</h4>
+                  <p>
+                    Monitoring search trends and audience retention data in real-time to maximize
+                    ROI and engagement.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="container">
+        <section>
+          <SectionTitle>
+            YouTube <Accent>Insights</Accent>
+          </SectionTitle>
+          <FaqGroup>
+            <FaqItem>
+              <div className="faq-question">
+                What is included in your management service?{" "}
+                <svg
+                  className="faq-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </div>
+              <div className="faq-answer">
+                Full management includes channel setup, video SEO, publishing, paid promotions,
+                audience engagement, and detailed analytics reports.
+              </div>
+            </FaqItem>
+            <FaqItem>
+              <div className="faq-question">
+                Do you manage B2B and D2C channels?{" "}
+                <svg
+                  className="faq-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </div>
+              <div className="faq-answer">
+                Yes. we develop customized strategies for B2B businesses looking for authority and
+                D2C brands focusing on product visibility and sales.
+              </div>
+            </FaqItem>
+            <FaqItem>
+              <div className="faq-question">
+                Are you able to boost watch time and subscribers?{" "}
+                <svg
+                  className="faq-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </div>
+              <div className="faq-answer">
+                Definitely. We employ keyword-based optimization, focused advertising, and regular
+                content planning to drive organic subscriber growth.
+              </div>
+            </FaqItem>
+          </FaqGroup>
+          <HelpCard
+            title="Still have a question?"
+            text="Send it to our team and get an answer for your business."
+          />
+        </section>
+      </div>
+      <ServiceClosing />
+      <RevealOnScroll />
+    </>
+  );
+}

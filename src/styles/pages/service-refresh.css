@@ -1,0 +1,195 @@
+/* Shared spacing and polish for the nine service pages. Loaded last, by ServiceClosing. */
+h2 { line-height: 1.2; }
+
+/* Hero */
+.hero-section { min-height: 0; padding: 120px 24px 48px; }
+.hero-section .container { align-items: center; }
+.text-content { padding: 0; }
+.image-container { position: relative; top: 0; width: 100%; justify-content: center; }
+.hero-section .image-wrapper { max-width: 540px; }
+.main-title { font-size: clamp(2.1rem, 3.9vw, 3.5rem); }
+.hero-section .description { margin-bottom: 30px; font-size: 17px; }
+.btn-primary { background: var(--brand-gradient); box-shadow: 0 14px 30px rgba(233, 30, 99, 0.28); }
+.btn-primary:hover { background: var(--brand-gradient); }
+
+/* Video: a framed panel that is never an empty screen while the clip loads */
+.full-img-section {
+    width: min(1240px, calc(100% - 48px)) !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    max-height: 640px;
+    margin: 0 auto;
+    border-radius: 32px;
+    background: linear-gradient(135deg, #2A0A33, #84209A 60%, #D4175C);
+    box-shadow: 0 30px 70px rgba(74, 20, 90, 0.2);
+}
+#bg-video { object-fit: cover; }
+
+/* Benefits: three cards, then two wider ones */
+.benefits-section { max-width: 1288px; padding: 60px 24px; }
+.benefits-section .section-header {
+    display: block;
+    margin-bottom: 34px;
+    padding: 0;
+    border: 0;
+    text-align: center;
+}
+.section-header h2 { padding-bottom: 0.08em; font-size: clamp(2rem, 4vw, 3rem); }
+.benefits-section .section-header h2 { margin: 0; }
+.benefits-grid { grid-template-columns: repeat(6, 1fr); gap: 24px; }
+.benefit-item {
+    grid-column: span 2;
+    padding: 32px 30px;
+    border: 1px solid #F3E6EF;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #FFF7FA, #FFFFFF 55%);
+    box-shadow: 0 10px 30px rgba(74, 20, 90, 0.05);
+}
+.benefit-item:nth-child(n + 4) { grid-column: span 3; }
+/* Six cards make two full rows of three. */
+.benefits-grid:has(> :nth-child(6):last-child) > .benefit-item { grid-column: span 2; }
+.benefit-item.visible:hover {
+    border-color: rgba(233, 30, 99, 0.4);
+    box-shadow: 0 22px 46px rgba(142, 36, 170, 0.14);
+    transform: translateY(-6px);
+}
+.benefit-number {
+    width: fit-content;
+    margin-bottom: 16px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    background: rgba(233, 30, 99, 0.09);
+    color: #C2114F;
+    font-size: 12px;
+    opacity: 1;
+}
+.benefit-title { margin-bottom: 10px; font-size: 21px; }
+.benefit-content { font-size: 16px; line-height: 1.65; }
+
+/* Picture + points */
+.magic-code-section { padding: 56px 24px; background: #FBF7FC; }
+.magic-grid { gap: 70px; padding: 0; }
+.magic-content .title { margin-bottom: 18px; font-size: clamp(2rem, 3.6vw, 3rem); text-align: left; }
+.magic-content .description { margin: 0 0 30px; font-size: 17px; text-align: left; }
+.magic-content .sub-heading { margin-bottom: 12px; text-align: left; }
+.feature-item { margin-bottom: 24px; text-align: left; }
+.base-image { height: 480px; }
+.code-window { text-align: left; }
+.conclusion-box { margin-top: 30px; padding: 24px; text-align: left; }
+
+/* Portfolio */
+.portfolio-section { padding: 60px 24px; }
+.portfolio-section .section-header { margin-bottom: 40px; padding-bottom: 28px; }
+.portfolio-section .section-header h2 { margin-bottom: 10px; text-align: left; }
+.portfolio-section .section-desc { margin: 0; text-align: left; }
+.portfolio-grid { gap: 34px; }
+.image-box { margin-bottom: 1.1rem; }
+
+/* Tools strip */
+.container:has(> .marquee) { align-items: center; padding: 0 24px 60px; }
+.container > .marquee { min-width: 0; }
+.container > .header { margin: 0; padding: 0; }
+.container > .header h2 { margin-bottom: 8px; text-align: left; }
+.container > .header p { margin: 0; }
+
+/* Process, reasons, online store and FAQ. A section without a partner uses the full row. */
+.container:has(> section) { gap: 48px 60px; align-items: stretch; padding: 60px 24px; }
+.container > section { min-width: 0; }
+.container > section:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.container > section > h2 { margin-bottom: 2rem; font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
+.process-list { text-align: left; }
+.process-step { margin-bottom: 28px; }
+.process-step:last-child { margin-bottom: 0; }
+.step-number { background: var(--brand-gradient); }
+.process-step::before { background: #F0DCE8; }
+.value-card { padding: 28px; }
+.faq-item {
+    margin-bottom: 12px;
+    padding: 18px 22px;
+    border: 1px solid #EFE4EE;
+    border-radius: 16px;
+    background: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.faq-item:hover, .faq-item.active { border-color: rgba(233, 30, 99, 0.5); box-shadow: 0 10px 26px rgba(142, 36, 170, 0.09); }
+.faq-question { gap: 16px; font-size: 1.02rem; text-align: left; }
+.faq-answer { text-align: left; }
+.faq-icon { flex-shrink: 0; color: var(--brand-pink); }
+
+/* The help card sits beside a full-width FAQ, or fills the column under a narrow one. */
+.container > section:has(> .help-card) { display: flex; flex-direction: column; }
+.container > section > .help-card { flex: 1; margin-top: 12px; }
+.container > section:has(> .value-grid) { display: flex; flex-direction: column; }
+.container > section > .value-grid { flex: 1; }
+.container > section.ecommerce-box, .container > section > .ecommerce-box { height: 100%; margin: 0; }
+@media (min-width: 1025px) {
+    .container > section:last-child:nth-child(odd):has(> .help-card) {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 0 32px;
+    }
+    .container > section:last-child:nth-child(odd):has(> .help-card) > h2 { grid-column: 1 / -1; }
+    .container > section:last-child:nth-child(odd) > .faq-container { display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0; }
+    .container > section:last-child:nth-child(odd) > .faq-container > .faq-item { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: center; }
+    .container > section:last-child:nth-child(odd) > .help-card { margin: 0 0 12px; }
+}
+
+/* Closing call to action */
+.service-cta {
+    position: relative;
+    z-index: 2;
+    width: min(1240px, calc(100% - 48px));
+    margin: 0 auto 56px;
+    padding: 52px 24px;
+    border-radius: 32px;
+    background: linear-gradient(115deg, #D4175C 25%, #84209A);
+    color: #fff;
+    text-align: center;
+}
+.service-cta h2 { margin: 0 0 10px; color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+.service-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+.service-cta-actions a {
+    padding: 14px 30px;
+    border: 2px solid #fff;
+    border-radius: 50px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s;
+}
+.service-cta-actions a:first-child { background: #fff; color: #A3144F; }
+.service-cta-actions a:hover { transform: translateY(-3px); }
+
+@media (max-width: 1024px) {
+    .hero-section { padding: 110px 20px 50px; }
+    .hero-section .container { gap: 30px; }
+    .image-container { margin-top: 0; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+    .benefits-grid > .benefit-item.benefit-item:nth-child(n) { grid-column: auto; }
+    .benefits-grid > .benefit-item.benefit-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .container > .header h2 { text-align: center; }
+    .container:has(> section) { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 992px) {
+    .magic-grid { gap: 40px; }
+    .magic-visual { margin-top: 0; }
+    .base-image { height: 380px; }
+}
+
+@media (max-width: 768px) {
+    .full-img-section, .service-cta { width: calc(100% - 40px) !important; border-radius: 22px; }
+    .full-img-section { aspect-ratio: 4 / 3; }
+    .benefits-section, .portfolio-section, .container:has(> section) { padding: 56px 20px; }
+    .magic-code-section { padding: 50px 20px 60px; }
+    .benefits-section .section-header { margin-bottom: 30px; }
+    .base-image { height: 300px; }
+    .ecommerce-box { padding: 32px 22px; }
+    .container:has(> section) { gap: 48px; }
+    .service-cta { margin-bottom: 56px; padding: 44px 20px; }
+}
+
+@media (max-width: 640px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .benefit-item { padding: 24px 22px; }
+}

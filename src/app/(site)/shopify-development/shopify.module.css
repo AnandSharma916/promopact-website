@@ -1,0 +1,230 @@
+/* Client store showcase. Everything else comes from software.module.css. */
+.devices {
+  position: relative;
+  width: 100%;
+  padding: 0 0 36px 36px;
+}
+
+.browser {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #eef1ea;
+  color: #4b5563;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c3cbbb;
+}
+
+.bar span {
+  margin-left: 8px;
+}
+
+.desktopScreen {
+  aspect-ratio: 1440 / 900;
+}
+
+.phone {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 23%;
+  overflow: hidden;
+  border: 5px solid #17200f;
+  border-radius: 22px;
+  background: #17200f;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+}
+
+.phoneScreen {
+  overflow: hidden;
+  aspect-ratio: 390 / 844;
+  border-radius: 16px;
+}
+
+.work {
+  padding: 68px 5%;
+  background: #f6f9f2;
+}
+
+.store {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.store + .store {
+  margin-top: 100px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.intro > * {
+  min-width: 0;
+}
+
+.industry {
+  color: color-mix(in srgb, var(--a) 75%, #000);
+  font-weight: 600;
+}
+
+.intro h3 {
+  margin: 4px 0 14px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.intro ul {
+  margin: 20px 0 28px;
+  list-style: none;
+}
+
+.intro li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #2b2533;
+  font-weight: 500;
+}
+
+.intro li i {
+  color: var(--a);
+}
+
+.visit {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--a) 80%, #000);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s;
+}
+
+.visit:hover {
+  transform: translateY(-3px);
+}
+
+.collections {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  margin-top: 60px;
+}
+
+.collections a {
+  color: #2b2533;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.collections img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.collections a:hover img {
+  transform: translateY(-6px);
+}
+
+@media (max-width: 960px) {
+  .work {
+    padding: 70px 20px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .collections {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .devices {
+    padding: 0 0 24px 16px;
+  }
+
+  .phone {
+    border-width: 3px;
+    border-radius: 14px;
+  }
+
+  .phoneScreen {
+    border-radius: 10px;
+  }
+
+  .collections {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Hero: the first two stores, overlapping. */
+.duo {
+  width: 100%;
+}
+
+.duo .devices {
+  width: 84%;
+  padding: 0;
+}
+
+.duo .devices + .devices {
+  margin: -20% 0 0 16%;
+}
+
+.duo .phone {
+  bottom: -7%;
+  left: auto;
+  right: -9%;
+  width: 21%;
+}
+
+.duo .devices:first-child .phone {
+  display: none;
+}
+
+@media (min-width: 961px) {
+  .store:nth-of-type(even) .intro {
+    grid-template-columns: 1fr 1.25fr;
+  }
+
+  .store:nth-of-type(even) .intro > :first-child {
+    order: 2;
+  }
+}
+
+@media (max-width: 960px) {
+  .duo .phone {
+    right: 2%;
+  }
+}

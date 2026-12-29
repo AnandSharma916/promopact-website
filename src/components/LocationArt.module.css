@@ -1,0 +1,54 @@
+.art {
+  position: relative;
+  width: min(360px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.globe {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 24px 40px rgba(129, 34, 135, 0.28));
+}
+
+.orbit {
+  fill: none;
+  stroke: #d9a9d0;
+  stroke-width: 2;
+  stroke-dasharray: 6 10;
+  transform-origin: center;
+  animation: orbit 40s linear infinite;
+}
+
+.place {
+  position: absolute;
+  padding: 9px 16px;
+  border-radius: 50px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(74, 20, 90, 0.18);
+  color: #1f1f1f;
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  animation: float 3.4s ease-in-out infinite alternate;
+}
+
+.place i { color: #e22468; }
+.place:nth-of-type(1) { top: 10%; left: -4%; }
+.place:nth-of-type(2) { top: 26%; right: -6%; animation-duration: 4.2s; }
+.place:nth-of-type(3) { bottom: 24%; left: -8%; animation-duration: 4.8s; }
+.place:nth-of-type(4) { right: -2%; bottom: 8%; animation-duration: 3.8s; }
+
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes float { from { translate: 0 -5px; } to { translate: 0 6px; } }
+
+@media (max-width: 800px) {
+  .art { width: 250px; }
+  .place { padding: 7px 12px; font-size: 0.82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .place { animation: none; }
+}

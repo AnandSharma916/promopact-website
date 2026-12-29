@@ -1,0 +1,126 @@
+/* Spacing and polish for the homepage sections below the hero. Loaded after home.css. */
+
+/* Innovation */
+/* The picture is absolutely placed, so the section must be tall enough to hold it. */
+.reveal-container { min-height: calc(min(74vh, 640px) + 112px); }
+.image-side { height: min(74vh, 640px); }
+
+/* Services: cards on a soft tint; the title is readable as soon as it scrolls in */
+.services-section { background: linear-gradient(135deg, #FFF3F8, #F6EEFC); }
+.services-header { margin-right: 9vw; opacity: 1; transform: none; }
+.service-card {
+    margin-right: 40px;
+    padding: 16px 16px 20px;
+    border-radius: 32px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(74, 20, 90, 0.1);
+}
+.service-card:hover { transform: translateY(-8px); }
+.card-content { padding: 0 10px; }
+.card-content h3 { font-size: 1.8rem; }
+.scroll-progress { background: rgba(142, 36, 170, 0.12); }
+
+/* Rotating "Branding is" band */
+.branding-experience { height: 78vh; }
+
+/* Growth, clients and reviews */
+.arch-section-container { padding: 60px 60px 28px; }
+.arch-header-layout, .arch-grid, .arch-info { margin-bottom: 52px; }
+.arch-main-title { font-size: clamp(38px, 5.2vw, 74px); }
+.arch-image-stack { height: 500px; }
+.arch-card { height: 420px; }
+.arch-overlay { padding: 30px; }
+.arch-icon-box { color: var(--brand-pink); font-size: 1.2rem; }
+.arch-card:hover .arch-icon-box { color: #fff; }
+.arch-info { padding: 48px 56px; background: linear-gradient(115deg, #FFF0F6, #F5EAFB); border-color: #F3E0EC; }
+.arch-item { border-color: rgba(142, 36, 170, 0.15); }
+.arch-reviews-container { margin-top: 20px; }
+
+@media (max-width: 1024px) {
+    .reveal-container { min-height: 0; padding: 70px 5%; }
+    .image-side { height: 440px; margin-top: 30px; }
+}
+
+@media (max-width: 992px) {
+    .arch-section-container { padding: 60px 20px 40px; }
+    .arch-header-layout { padding: 0; }
+    .arch-grid { gap: 20px; padding: 0; }
+    .arch-info { align-items: flex-start; gap: 24px; padding: 36px 28px; border-radius: 32px; }
+    .arch-info h2 { font-size: 32px; }
+    .arch-header-layout, .arch-grid, .arch-info { margin-bottom: 56px; }
+}
+
+/* The pinned banner animation is desktop only, so the picture is shown in its place. */
+@media (max-width: 900px) {
+    .left-side { padding: 50px 20px 24px; }
+    .right-side { padding: 0 20px 40px; border: 0; background: #fff; }
+    #sonicLandingZone { border-radius: 24px; background: #fff url(/img/opt/bban.webp) center / cover; }
+    .details-wrapper { margin: 0; padding: 0; opacity: 1; transform: none; }
+}
+
+@media (max-width: 768px) {
+    .services-header { width: 78vw; }
+    .services-header p { font-size: 0.95rem; letter-spacing: 1.5px; }
+    .services-header br { display: none; }
+    .service-card { margin-right: 24px; padding: 12px 12px 18px; border-radius: 26px; }
+    .card-content h3 { font-size: 1.4rem; }
+    .image-side { height: 360px; }
+    .branding-experience { height: 62vh; }
+    .branding-experience .be-card { width: 130px; height: 130px; }
+    .arch-image-stack { height: 380px; }
+    .arch-card { height: 340px; }
+}
+
+@media (min-width: 901px) {
+    .left-side { padding: 0 40px 0 60px; }
+    /* Kept clear of the header and the social icons, and short enough for one screen. */
+    .right-side { padding: 0 100px 0 60px; }
+    .details-wrapper { margin-top: 100px; padding-bottom: 24px; }
+    .details-wrapper h3 { margin: 6px 0 14px; font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
+    .details-wrapper p { margin-bottom: 16px; line-height: 1.65; }
+    .feature-list { margin: 10px 0 0; }
+    .feature-list li { padding: 9px 0; }
+}
+
+/* The work in the rows stays visible, and a white glow keeps the title readable over it. */
+.branding-experience .be-scene-stage { opacity: 0.8; }
+.branding-experience .be-content-overlay::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: min(1000px, 130%);
+    height: 210%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.97) 45%, rgba(255, 255, 255, 0.8) 65%, transparent);
+}
+
+/* Every service fills the strategy band */
+.arch-info h2 { flex: 0 0 auto; max-width: 380px; }
+.arch-list { display: grid; flex: 1; grid-template-columns: 1fr 1fr; gap: 12px; }
+.arch-list a { height: 100%; }
+.arch-list a, .vision-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(142, 36, 170, 0.09);
+    color: #3B1246;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s, background 0.25s, color 0.25s;
+}
+.arch-list i, .vision-links i { color: #D4175C; }
+:is(.arch-list, .vision-links) a:hover { background: #A3186B; color: #fff; transform: translateY(-3px); }
+:is(.arch-list, .vision-links) a:hover i { color: #fff; }
+
+/* Service tiles under the vision picture */
+.vision-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.vision-links a { flex-direction: column; padding: 20px 10px; background: #FDF1F7; text-align: center; }
+.vision-links i { font-size: 1.5rem; }
+@media (max-width: 992px) { .arch-list { width: 100%; } .arch-info h2 { max-width: none; } }
+@media (max-width: 480px) { .arch-list a { flex-direction: column; padding: 14px 8px; font-size: 0.85rem; text-align: center; } .vision-links a { padding: 16px 6px; font-size: 0.85rem; } }

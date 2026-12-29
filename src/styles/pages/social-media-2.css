@@ -1,0 +1,4 @@
+        /* Essential styles to maintain layout (Add these to your existing CSS) */
+        .reach-stats { font-family: 'Inter', sans-serif; padding: 15px; }
+        .bar-container { margin-top: 20px; height: 50px; display: flex; align-items: flex-end; gap: 6px; }
+        .bar { background: var(--brand-pink, #a855f7); border-radius: 4px; transition: height 1s ease; }

@@ -1,0 +1,13 @@
+node_modules
+.next
+.vercel
+.env*
+!.env.example
+*.tsbuildinfo
+
+# Portfolio source file, not for visitors.
+/public/Frame 89.pdf
+
+# Full-size originals; the site plays the copies in public/img/opt, except brand.mp4.
+/public/img/*.mp4
+!/public/img/brand.mp4

@@ -1,0 +1,32 @@
+.window {
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Some pages resize and zoom their images, so this needs the extra class. */
+.window .page.page {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+/*
+ * From the top of the page until its last line reaches the bottom of the window, and back.
+ * Not with 100% for the height: a running animation can keep using an outdated one.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .window .page.running {
+    animation: scroll var(--seconds) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes scroll {
+  from, 4% { transform: translateY(0); }
+  96%, to { transform: translateY(min(0px, 100cqh - 100cqw * var(--ratio))); }
+}

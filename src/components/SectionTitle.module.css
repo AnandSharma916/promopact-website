@@ -1,0 +1,74 @@
+/*
+ * The pages restyle plain h2 elements under many different parents, so the
+ * class is doubled to win over rules such as ".section-header h2".
+ * Margins and alignment stay with the page.
+ */
+.title.title {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-wrap: balance;
+  color: #1f1f1f;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.title.large {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.title.small {
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+}
+
+.title.dark {
+  color: #fff;
+}
+
+.accent {
+  --from: #e91e63;
+  --to: #8e24aa;
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  background: linear-gradient(100deg, var(--from), var(--to));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .accent {
+  --from: #ff7eb0;
+  --to: #d9a6ff;
+}
+
+/* A brush stroke that is painted from left to right once it is on screen. */
+.accent::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: -0.16em;
+  width: 100%;
+  height: 0.26em;
+  background: linear-gradient(100deg, var(--from), var(--to));
+  opacity: 0.55;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M1 9.5C38 3.6 104 1.2 199 4.2c-1 .9-3 1.500-6 1.600C118 6 66 8.200 28 12.600 15 14 4 13.200 1 9.500Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.25s;
+}
+
+.accent.drawn::after {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accent::after {
+    clip-path: none;
+    transition: none;
+  }
+}

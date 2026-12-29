@@ -1,0 +1,280 @@
+/* Laptop, tablet and phone on a tinted stage. Sizes are in cqw, so it scales with the card. */
+.stage {
+  container-type: inline-size;
+  /* Skips drawing and animating mockups that are off screen. */
+  content-visibility: auto;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.25rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85), transparent 48%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--tint) 16%, #fff),
+      color-mix(in srgb, var(--tint) 46%, #fff)
+    );
+}
+
+.laptop,
+.tablet,
+.phone {
+  position: absolute;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.laptop {
+  top: 7cqw;
+  left: 15cqw;
+  width: 70cqw;
+}
+
+.laptop .screen {
+  aspect-ratio: 16 / 10;
+  border: 1.1cqw solid #15171c;
+  border-bottom-width: 1.5cqw;
+  border-radius: 1.9cqw 1.9cqw 0 0;
+  box-shadow: 0 0 0 0.2cqw #4a4e57;
+}
+
+/* Keyboard deck with the opening notch. */
+.base {
+  position: relative;
+  height: 1.9cqw;
+  margin: 0 -4.5cqw;
+  border-radius: 0.3cqw 0.3cqw 2cqw 2cqw;
+  background: linear-gradient(#e6e8ec, #b3b8c1 60%, #858b96);
+  box-shadow: 0 2.4cqw 3.4cqw -0.8cqw rgba(15, 23, 42, 0.45);
+}
+
+.base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 11cqw;
+  height: 0.8cqw;
+  border-radius: 0 0 0.8cqw 0.8cqw;
+  background: #9aa0ab;
+  transform: translateX(-50%);
+}
+
+.tablet {
+  right: 4cqw;
+  bottom: 4cqw;
+  width: 23cqw;
+  padding: 1.1cqw;
+  border-radius: 2.1cqw;
+  background: #15171c;
+  box-shadow:
+    inset 0 0 0 0.2cqw #565b66,
+    0 2cqw 3.6cqw rgba(15, 23, 42, 0.38);
+}
+
+.tablet .screen {
+  aspect-ratio: 3 / 4;
+  border-radius: 1.1cqw;
+}
+
+.phone {
+  bottom: 4cqw;
+  left: 6cqw;
+  width: 13.5cqw;
+  padding: 0.7cqw;
+  border-radius: 2.6cqw;
+  background: #15171c;
+  box-shadow:
+    inset 0 0 0 0.2cqw #565b66,
+    0 2cqw 3.6cqw rgba(15, 23, 42, 0.42);
+}
+
+.phone .screen {
+  aspect-ratio: 390 / 844;
+  border-radius: 2cqw;
+}
+
+/* The page's own styles also resize and zoom card images, so this needs the extra class. */
+.stage .screen img.logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  transform: none;
+}
+
+.stage .screen img.logo {
+  padding: 14%;
+  object-fit: contain;
+}
+
+/* Keeps the laptop logo clear of the phone and tablet in front of it. */
+.stage .laptop .screen img.logo {
+  padding: 6% 25% 16%;
+}
+
+.dark {
+  background: #14213d;
+}
+
+/* Fills its parent, which is closer to a square than the stage. */
+.stage.fill {
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+.fill .laptop {
+  top: 15cqw;
+  left: 9cqw;
+  width: 82cqw;
+}
+
+.fill .tablet {
+  bottom: 7cqw;
+  width: 27cqw;
+}
+
+.fill .phone {
+  bottom: 7cqw;
+  width: 17cqw;
+}
+
+.stage.bare {
+  margin: 0;
+  background: none;
+}
+
+.bare .laptop {
+  top: 2cqw;
+  left: 10cqw;
+  width: 80cqw;
+}
+
+/* The devices never stop drifting. This uses `translate`, so the hover `transform` below still adds to it. */
+@media (prefers-reduced-motion: no-preference) {
+  .laptop {
+    animation: drift 5s ease-in-out infinite alternate;
+  }
+
+  .tablet {
+    animation: drift 4s ease-in-out infinite alternate-reverse;
+  }
+
+  .phone {
+    animation: drift 3.2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift {
+  from { translate: 0 0.7cqw; }
+  to { translate: 0 -0.7cqw; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, div):hover > .stage .laptop {
+    transform: translateY(-0.8cqw);
+  }
+
+  :is(a, div):hover > .stage .tablet {
+    transform: translate(0.8cqw, -1.6cqw);
+  }
+
+  :is(a, div):hover > .stage .phone {
+    transform: translate(-0.8cqw, -2.2cqw);
+  }
+}
+
+/*
+ * Two large mockups per row; an odd one out leads at full width. In a long grid, which opens with
+ * "View more", it comes last, so the cards already on screen stay where they are.
+ */
+.grid.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  transition: opacity 0.2s ease;
+}
+
+:is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) {
+  grid-column: 1 / -1;
+}
+
+:is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) .stage {
+  aspect-ratio: 16 / 7.6;
+}
+
+:is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) .laptop {
+  top: 4cqw;
+  left: 24cqw;
+  width: 52cqw;
+}
+
+:is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) .tablet {
+  right: 9cqw;
+  width: 20cqw;
+}
+
+:is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) .phone {
+  left: 12cqw;
+  width: 12cqw;
+}
+
+@media (max-width: 760px) {
+  .grid.grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) .stage {
+    aspect-ratio: 16 / 10;
+  }
+
+  :is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) .laptop {
+    top: 7cqw;
+    left: 15cqw;
+    width: 70cqw;
+  }
+
+  :is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) .tablet {
+    right: 4cqw;
+    width: 23cqw;
+  }
+
+  :is(.grid:not(.long) > :first-child:nth-last-child(odd), .long > :last-child:nth-child(odd)) .phone {
+    left: 6cqw;
+    width: 13.5cqw;
+  }
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  margin: 44px auto 0;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #d4175c, #8e24aa);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.more:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(212, 23, 92, 0.3);
+}
+
+.more:focus-visible {
+  outline: 3px solid #2a0a33;
+  outline-offset: 4px;
+}
