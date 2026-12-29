@@ -28,7 +28,7 @@ const DETAILS: Record<string, Detail> = {
     word: "found.",
   },
   "/ads-management": {
-    label: "Ads Management",
+    label: "Performance Marketing",
     word: "clicked.",
   },
   "/youtube-management": {
@@ -61,8 +61,7 @@ const STREAMS = [
   [
     { src: "hero/site-rupika", href: "/website-development" },
     { src: "ads/rikaya-care", href: "/ads-management" },
-    { src: "hero/rupika/earrings", href: "/shopify-development" },
-    { src: "social-work/light-hut-1", href: "/social-media" },
+    { src: "social-work/light-hut-4", href: "/social-media" },
     { src: "hero/rupika/pendant", href: "/product-shoot" },
     { src: "opt/award2", href: "/awards-celebrity-management" },
   ],
@@ -70,7 +69,7 @@ const STREAMS = [
     { src: "packaging/rikaya-box-natural-black", href: "/brand-kit-designing" },
     { src: "hero/site-x-guard", href: "/website-development" },
     { src: "social-work/rikaya-2", href: "/influencer-marketing" },
-    { src: "social-work/apl-6", href: "/youtube-management" },
+    { src: "social-work/mediplus-1", href: "/youtube-management" },
     { src: "shopify/rikaya-natural-hair-colour-dark-brown-kit", href: "/shopify-development" },
     { src: "social-work/light-hut-5", href: "/google-ai-modeling" },
   ],
