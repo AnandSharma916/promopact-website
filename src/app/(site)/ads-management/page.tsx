@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { AdShowcase } from "@/components/AdShowcase";
 import { AdWork } from "@/components/AdWork";
@@ -80,7 +81,7 @@ export default function AdsManagementPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/ad.webp" alt="Performance Marketing Dashboard" className="featured-img" />
+              <img src="/img/opt/ad.webp" alt="Performance Marketing Dashboard" className="featured-img" fetchPriority="high" />
             </div>
           </div>
         </div>
@@ -133,6 +134,7 @@ export default function AdsManagementPage() {
           </div>
         </div>
       </section>
+      <PunchLine page="ads" />
       <AdWork />
       <AdShowcase />
       <section className="magic-code-section">

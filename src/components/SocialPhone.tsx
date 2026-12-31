@@ -24,6 +24,8 @@ export function SocialPhone() {
 
   // The next client is loaded ahead, and the last one stays while it fades out.
   const mounted = (i: number) => [0, 1, COUNT - 1].includes((i - current + COUNT) % COUNT);
+  // The client on screen loads before the hidden ones.
+  const priority = (i: number) => (i === current ? "high" : "low");
   const layer = (i: number) => (i === current ? `${styles.layer} ${styles.active}` : styles.layer);
 
   return (
@@ -43,7 +45,7 @@ export function SocialPhone() {
                   style={{ "--brand": work.color } as CSSProperties}
                 >
                   <div className={styles.profile}>
-                    <img src={logo(work.file)} alt="" />
+                    <img src={logo(work.file)} alt="" fetchPriority={priority(i)} />
                     <span>
                       <strong>{work.name}</strong>
                       <small>@{work.handle}</small>
@@ -52,7 +54,12 @@ export function SocialPhone() {
                   <p className={styles.industry}>{work.industry}</p>
                   <div className={styles.feed}>
                     {work.posts.map((post, n) => (
-                      <img key={post} src={`${DIR}/${work.file}-${n + 1}.webp`} alt="" />
+                      <img
+                        key={post}
+                        src={`${DIR}/${work.file}-${n + 1}.webp`}
+                        alt=""
+                        fetchPriority={priority(i)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -75,6 +82,7 @@ export function SocialPhone() {
                     key={work.file}
                     className={layer(i)}
                     src={`${DIR}/${work.file}-${card + 1}.webp`}
+                    fetchPriority={priority(i)}
                     alt=""
                   />
                 ),

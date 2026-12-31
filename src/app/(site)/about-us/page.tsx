@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
@@ -142,6 +143,7 @@ export default function AboutUsPage() {
           </div>
         </section>
         {/* 4. MISSION & VISION */}
+        <PunchLine page="about" />
         <section className="about-mission-section">
           <div className="container">
             <div className="about-mission-wrap">

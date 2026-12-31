@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import Link from "next/link";
@@ -70,7 +71,7 @@ export default function ProductShootPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/pro.webp" alt="High-End Product Photography" className="featured-img" />
+              <img src="/img/opt/pro.webp" alt="High-End Product Photography" className="featured-img" fetchPriority="high" />
             </div>
           </div>
         </div>
@@ -144,6 +145,7 @@ export default function ProductShootPage() {
           </div>
         </div>
       </section>
+      <PunchLine page="productShoot" />
       <section className="magic-code-section">
         <div className="magic-container">
           <div className="magic-grid">

@@ -1,0 +1,356 @@
+.track {
+  position: relative;
+  height: 640vh;
+  background: #2a0a33;
+  color: #fff;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(80% 75% at 50% 62%, #a3186b 0%, #5d0f55 48%, #2a0a33 100%);
+}
+
+/* Rings that keep flowing outwards, like a tunnel */
+.rings span {
+  position: absolute;
+  top: 61%;
+  left: 50%;
+  width: 60vmax;
+  height: 60vmax;
+  margin: -30vmax 0 0 -30vmax;
+  border: 2px solid #ff9cc4;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ring 9s linear infinite;
+}
+
+.rings span:nth-child(2) {
+  animation-delay: -3s;
+}
+
+.rings span:nth-child(3) {
+  animation-delay: -6s;
+}
+
+@keyframes ring {
+  from { opacity: 0.45; transform: scale(0.35); }
+  to { opacity: 0; transform: scale(1.9); }
+}
+
+.intro {
+  position: absolute;
+  inset: calc(80px + 2.5vh) 20px auto;
+  text-align: center;
+}
+
+.intro p {
+  margin-top: 10px;
+  color: #ffe0eb;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+}
+
+/* The device is as large as the stage; the animation starts it small. */
+.device {
+  position: absolute;
+  inset: 0;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow: 0 0 0 20px #16041a, 0 0 0 23px #ff9cc4, 0 60px 160px rgba(0, 0, 0, 0.5);
+}
+
+.base {
+  position: absolute;
+  top: calc(100% + 20px);
+  left: -11%;
+  width: 122%;
+  height: 34px;
+  border-radius: 6px 6px 40px 40px;
+  background: linear-gradient(#f6dbe8, #b98aa6);
+}
+
+.base::before {
+  content: "";
+  position: absolute;
+  left: 42%;
+  width: 16%;
+  height: 13px;
+  border-radius: 0 0 14px 14px;
+  background: #94657f;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  color: #2a0a33;
+}
+
+.google {
+  position: absolute;
+  inset: 11% 0 auto;
+  color: #4285f4;
+  font-size: clamp(3rem, 9vh, 5.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.google span:nth-child(2),
+.google span:nth-child(6) { color: #ea4335; }
+.google span:nth-child(3) { color: #fbbc05; }
+.google span:nth-child(5) { color: #34a853; }
+
+.bar {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(820px, 88%);
+  height: clamp(58px, 9vh, 76px);
+  padding: 0 28px;
+  border: 2px solid #dcd3df;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(74, 10, 69, 0.1);
+  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+  transform: translateX(-50%);
+}
+
+.bar i { color: #4285f4; }
+.query { position: relative; white-space: nowrap; }
+.ghost { visibility: hidden; }
+
+.typed {
+  position: absolute;
+  inset: 0 auto 0 0;
+  box-sizing: content-box;
+  overflow: hidden;
+  border-right: 3px solid #4285f4;
+}
+
+/* The centre of the stage is where the camera goes in. */
+.found {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  width: min(820px, 88%);
+  height: fit-content;
+  margin: auto;
+  padding: 24px 28px;
+  border: 3px solid #e91e63;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(233, 30, 99, 0.26);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.4;
+}
+
+.found img { width: clamp(80px, 11vw, 140px); height: auto; }
+.found div { display: grid; }
+.found strong { color: #1a0dab; font-size: 1.5em; }
+.url { color: #146c2e; }
+
+.above {
+  position: absolute;
+  bottom: calc(50% + 86px);
+  left: 50%;
+  width: min(820px, 88%);
+  transform: translateX(-50%);
+}
+
+.above .other { gap: 8px; margin: 0; }
+.above .other span:last-child { display: none; }
+
+.below {
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  width: min(820px, 88%);
+  transform: translateX(-50%);
+}
+
+.other { display: grid; gap: 12px; margin-bottom: 38px; }
+.other span { height: 13px; border-radius: 7px; background: #ece6ee; }
+.other span:first-child { width: 55%; height: 20px; background: #d9e4f8; }
+.other span:last-child { width: 80%; }
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Starts below the fixed header */
+.site, .growth { padding-top: 80px; background: #fff; }
+
+.site img, .growth > picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.growth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(42, 10, 51, 0.25), rgba(42, 10, 51, 0.78));
+}
+
+.stats {
+  position: absolute;
+  z-index: 1;
+  inset: 80px 20px 60px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.stats div {
+  width: min(330px, 100%);
+  padding: 30px 26px;
+  border-radius: 28px;
+  background: linear-gradient(125deg, #d4175c, #84209a);
+  box-shadow: 0 30px 70px rgba(42, 10, 51, 0.45);
+  text-align: center;
+}
+
+.stats strong { display: block; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.1; }
+
+.stats p {
+  width: 100%;
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+  text-shadow: 0 1px 6px #2a0a33;
+}
+
+.finale { background: radial-gradient(75% 85% at 50% 50%, #e3206f 0%, #b0125a 34%, #6a0d4c 68%, #3f0a3d 100%); }
+
+.work {
+  position: absolute;
+  width: clamp(150px, 23vw, 360px);
+  height: auto;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px rgba(42, 0, 26, 0.45);
+}
+
+.work:nth-child(1) { top: 13%; left: 4%; rotate: -6deg; }
+.work:nth-child(2) { top: 13%; right: 6%; rotate: 5deg; }
+.work:nth-child(3) { bottom: 6%; left: 7%; rotate: 5deg; }
+.work:nth-child(4) { right: 9%; bottom: 6%; rotate: -5deg; }
+.work:nth-child(5) { top: 42%; left: -9%; rotate: 3deg; }
+.work:nth-child(6) { top: 42%; right: -9%; rotate: -3deg; }
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  max-width: 860px;
+  margin: auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.message p { max-width: 30em; color: #ffe0eb; font-size: clamp(1rem, 1.4vw, 1.25rem); }
+
+.message a {
+  padding: 16px 36px;
+  border-radius: 50px;
+  background: #fff;
+  color: #a30d49;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.message a:hover { background: #2a0a33; color: #fff; }
+.message a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+.steps {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 6px;
+  border-radius: 50px;
+  background: #16041a;
+  list-style: none;
+  transform: translateX(-50%);
+}
+
+.steps li {
+  --fill: 0;
+  position: relative;
+  isolation: isolate;
+  padding: 7px clamp(12px, 2vw, 22px);
+  overflow: hidden;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.steps li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #d4175c, #9c27b0);
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+}
+
+/* Short screens have no room for the logo */
+@media (max-height: 700px) {
+  .google { display: none; }
+  .bar { top: 15%; }
+}
+
+/* Portrait screens: the device is a phone */
+@media (max-aspect-ratio: 1/1) {
+  .track { height: 560vh; }
+  .device { border-radius: 56px; }
+  /* Clear of the chat button */
+  .steps { left: calc(50% + 14px); }
+  .steps li { padding-inline: 11px; }
+  .base { display: none; }
+  .bar { padding: 0 20px; font-size: clamp(1.15rem, 5vw, 1.9rem); }
+  .found { gap: 16px; padding: 20px 18px; }
+  .stats { gap: 14px; }
+  .stats div { padding: 18px; border-radius: 22px; }
+  .work { width: 40vw; }
+  .work:nth-child(1) { left: -6%; }
+  .work:nth-child(2) { right: -6%; }
+  .work:nth-child(3) { bottom: 9%; left: -4%; }
+  .work:nth-child(4) { right: -4%; bottom: 9%; }
+  .work:nth-child(n + 5) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer { visibility: hidden; }
+}
+
+/* Without motion, the same story is shown as ordinary sections, one below the other. */
+@media (prefers-reduced-motion: reduce) {
+  .track, .stage { height: auto; }
+  .stage { position: static; }
+  .rings, .steps, .site { display: none; }
+  .intro { position: static; padding: 60px 20px 40px; }
+  .device, .layer { position: relative; height: 800px; }
+  .device { width: min(900px, 86%); margin: 0 auto 90px; }
+}

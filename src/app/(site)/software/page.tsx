@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import Link from "next/link";
 import { PageSchema } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pages";
@@ -40,6 +41,7 @@ export default function SoftwarePage() {
           </div>
         </div>
       </section>
+      <PunchLine page="software" />
       <section className={styles.section} id="solutions">
         <div className={styles.heading} data-reveal>
           <span className={styles.eyebrow}>Our Solutions</span>

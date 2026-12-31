@@ -22,6 +22,7 @@ export function BrandKitWindow() {
           <img
             key={file}
             loading="lazy"
+            fetchPriority={turn === 0 ? "auto" : "low"}
             src={`/img/packaging/rikaya-tube-${file}.webp`}
             alt={turn === 0 ? "Rikaya hair colour tube in three shades" : ""}
             className="base-image"

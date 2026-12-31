@@ -19,6 +19,7 @@ function Slides({ decorative = false }: { decorative?: boolean }) {
       src={`/img/ads/${image}.webp`}
       alt={decorative ? "" : alt}
       loading="lazy"
+      fetchPriority={turn === 0 ? "auto" : "low"}
       style={{ "--turn": turn } as CSSProperties}
     />
   ));

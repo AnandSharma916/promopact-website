@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import Link from "next/link";
 import { ClientSearch } from "@/components/ClientSearch";
@@ -191,6 +192,7 @@ export default function GoogleAiModelingPage() {
           </div>
         </div>
       </section>
+      <PunchLine page="google" />
       <PageStyle name="google-ai-modeling-3" />
       <SeoResults />
       <section className="seo-section">

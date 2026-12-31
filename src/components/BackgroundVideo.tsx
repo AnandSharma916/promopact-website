@@ -14,7 +14,7 @@ export function BackgroundVideo({ src, poster }: { src: string; poster?: string 
         if (entry.isIntersecting) video.play().catch(() => {});
         else video.pause();
       },
-      { rootMargin: "300px" },
+      { rootMargin: "800px" },
     );
     observer.observe(video);
     return () => observer.disconnect();

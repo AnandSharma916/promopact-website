@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import Link from "next/link";
 import { FaqGroup, FaqItem } from "@/components/Faq";
@@ -132,6 +133,7 @@ export default function InfluencerMarketingPage() {
           </div>
         </div>
       </section>
+      <PunchLine page="influencer" />
       <InfluencerShowcase />
       <ReelPhones />
       <div className="container">

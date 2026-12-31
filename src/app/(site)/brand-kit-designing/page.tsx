@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { BrandKitBox } from "@/components/BrandKitBox";
@@ -142,6 +143,7 @@ export default function BrandKitDesigningPage() {
           </div>
         </div>
       </section>
+      <PunchLine page="brandKit" />
       <PackagingShowcase />
       <section className="magic-code-section">
         <div className="magic-container">

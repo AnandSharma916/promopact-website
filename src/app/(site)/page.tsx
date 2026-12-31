@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { ClientSearch } from "@/components/ClientSearch";
 import { PageStyle } from "@/components/PageStyle";
@@ -9,6 +10,7 @@ import { AdReel } from "@/components/home/AdReel";
 import { Hero } from "@/components/home/Hero";
 import { HomeEffects } from "@/components/home/HomeEffects";
 import { ReviewTrack } from "@/components/home/ReviewTrack";
+import { SearchDive } from "@/components/home/SearchDive";
 import { clientSite } from "@/lib/clients";
 import { pageMetadata } from "@/lib/pages";
 import { RANKINGS, TRAFFIC } from "@/lib/seo";
@@ -96,6 +98,7 @@ export default function HomePage() {
           </span>
         </div>
       </div>
+      <SearchDive />
       <div className="bg-glow"></div>
       <section className="reveal-container" id="revealSection">
         <div className="content-side">
@@ -286,7 +289,7 @@ export default function HomePage() {
       </section>
       <div id="sonicPinSection">
         <div id="sonicTraveler">
-          <img src="/img/opt/bban.webp" alt="Promopact Banner" />
+          <img loading="lazy" src="/img/opt/bban.webp" alt="Promopact Banner" />
           <div id="heroContent"></div>
         </div>
         <div id="interfacePanel">
@@ -376,6 +379,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <PunchLine page="home" />
       <div className="arch-section-container">
         {/* HEADER */}
         <section className="arch-header-layout arch-gsap-reveal" id="arch-header">

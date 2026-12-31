@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import Link from "next/link";
@@ -83,7 +84,7 @@ export default function YoutubeManagementPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/y.webp" alt="YouTube Growth Strategy" className="featured-img" />
+              <img src="/img/opt/y.webp" alt="YouTube Growth Strategy" className="featured-img" fetchPriority="high" />
             </div>
           </div>
         </div>
@@ -149,6 +150,7 @@ export default function YoutubeManagementPage() {
           </div>
         </div>
       </section>
+      <PunchLine page="youtube" />
       <YouTubeChannels />
       <section className="magic-code-section">
         <div className="magic-container">

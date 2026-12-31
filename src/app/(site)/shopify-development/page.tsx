@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import Link from "next/link";
 import { FaqSchema, PageSchema } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pages";
@@ -116,6 +117,7 @@ export default function ShopifyDevelopmentPage() {
         </div>
       </section>
 
+      <PunchLine page="shopify" />
       <section className={styles.work} id="work">
         <div className={base.heading} data-reveal>
           <span className={base.eyebrow}>Our Shopify Work</span>

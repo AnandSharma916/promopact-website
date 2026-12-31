@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import Link from "next/link";
@@ -352,6 +353,7 @@ export default function SocialMediaPage() {
           </div>
         </div>
       </section>
+      <PunchLine page="social" />
       <section className="portfolio-section">
         <div className="section-header">
           <div className="header-content">

@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import Link from "next/link";
 import { PageSchema } from "@/components/JsonLd";
@@ -27,6 +28,7 @@ export default function MarketAreaPage() {
           <LocationArt places={["New Delhi", "Dubai", "London", "Singapore"]} />
         </div>
       </section>
+      <PunchLine page="marketArea" />
       <section className="ma-section">
         <div className="ma-wrap">
           <SectionTitle><Accent>India</Accent></SectionTitle>

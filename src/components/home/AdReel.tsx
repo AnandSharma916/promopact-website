@@ -21,6 +21,7 @@ export function AdReel() {
           src="/img/opt/post.webp"
           alt="Promopact ad: a woman reads a newspaper with the headline “Where is the best digital marketing agency?”"
           id="innerImg"
+          loading="lazy"
         />
       </div>
       {ADS.map(({ client, src, alt, work }, i) => (

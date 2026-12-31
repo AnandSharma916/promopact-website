@@ -1,0 +1,98 @@
+/*
+ * Scroll animations shared by every page of the main site.
+ *
+ * They follow the scroll position and need no JavaScript. Browsers without scroll-driven
+ * animations, and visitors who prefer less motion, simply see the finished page.
+ * Only `translate`, `scale` and `rotate` are used: they add to the `transform` animations
+ * the pages already have, and never hide text.
+ */
+.page-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes sm-fill { from { transform: scaleX(0); } }
+    @keyframes sm-rise { from { translate: 0 70px; scale: 0.94; } }
+    @keyframes sm-left { from { translate: -60px 0; } }
+    @keyframes sm-right { from { translate: 40px 0; } }
+    @keyframes sm-open { from { scale: 0.82; } }
+    @keyframes sm-pop { from { scale: 0.3; rotate: -90deg; } }
+    @keyframes sm-settle { from { scale: 1.22; } }
+    @keyframes sm-dive { to { scale: 1.14; translate: 0 50px; } }
+
+    /* How far down the page the visitor is */
+    .page-progress {
+      display: block;
+      position: fixed;
+      z-index: 2200;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, #e91e63, #9c27b0);
+      transform-origin: left;
+      pointer-events: none;
+      animation: sm-fill linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Cards rise one after another */
+    .benefit-item, .value-card, .seo-card, .eco-item, .portfolio-grid > *,
+    .ma-grid > li, .ct-channel, .about-mission-card {
+      animation: sm-rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    :is(.benefit-item, .value-card, .eco-item, .ma-grid > li, .ct-channel):nth-child(3n + 2) { animation-range: entry 10% entry 110%; }
+    :is(.benefit-item, .value-card, .eco-item, .ma-grid > li, .ct-channel):nth-child(3n) { animation-range: entry 20% entry 130%; }
+
+    /* Large panels open up like a camera moving in */
+    .full-img-section, .service-cta, .ma-cta {
+      animation: sm-open ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Lists slide in from the side, and step numbers roll in */
+    .process-step, .faq-item:nth-child(odd) {
+      animation: sm-left ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 120%;
+    }
+    .feature-item, .faq-item:nth-child(even) {
+      animation: sm-right ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 120%;
+    }
+    .step-number, .feature-icon {
+      animation: sm-pop ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    /* Pictures settle inside their frames. The frame clips, so it has to own the timeline. */
+    .image-box, .about-grid-item, .about-feature-img { view-timeline: --picture block; }
+    :is(.image-box, .about-grid-item, .about-feature-img) > img {
+      animation: sm-settle ease-out both;
+      animation-timeline: --picture;
+      animation-range: entry 0% cover 50%;
+    }
+
+    /* Leaving a service page's first screen, the picture comes towards the visitor */
+    .hero-section .image-wrapper {
+      animation: sm-dive ease-in both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* Software and Shopify pages */
+    [data-reveal] {
+      animation: sm-open ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .arch-footer-grid > div {
+      animation: sm-rise ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}

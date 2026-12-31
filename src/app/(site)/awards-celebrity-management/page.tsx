@@ -1,3 +1,4 @@
+import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import Link from "next/link";
@@ -75,7 +76,7 @@ export default function AwardsCelebrityManagementPage() {
               <img
                 src="/img/opt/award.webp"
                 alt="Awards &amp; Celebrity Management"
-                className="featured-img"
+                className="featured-img" fetchPriority="high"
               />
             </div>
           </div>
@@ -150,6 +151,7 @@ export default function AwardsCelebrityManagementPage() {
           </div>
         </div>
       </section>
+      <PunchLine page="awards" />
       <section className="magic-code-section">
         <div className="magic-container">
           <div className="magic-grid">
