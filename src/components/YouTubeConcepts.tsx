@@ -7,10 +7,9 @@ const CONCEPTS = [
   { file: "x-guard", name: "X-Guard PPF", industry: "Paint protection film", tint: "#e11d48" },
   { file: "mediplus", name: "Mediplus India", industry: "Medical devices", tint: "#1d4ed8" },
   { file: "light-hut", name: "Light-Hut", industry: "Decorative lighting", tint: "#b7793f" },
-  { file: "apl", name: "APL Print Pack", industry: "Adhesive tapes", tint: "#eab308" },
 ];
 
-/** Channel page, video page and Shorts designs for four client brands. */
+/** Channel page, video page and Shorts designs for three client brands. */
 export function YouTubeConcepts() {
   return (
     <section className={styles.section} id="channel-concepts">

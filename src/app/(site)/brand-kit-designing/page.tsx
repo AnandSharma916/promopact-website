@@ -1,17 +1,24 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
+import { BrandKitBox } from "@/components/BrandKitBox";
+import { BrandKitWindow } from "@/components/BrandKitWindow";
 import Link from "next/link";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { PackagingShowcase } from "@/components/PackagingShowcase";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
+
+export const metadata = pageMetadata("/brand-kit-designing");
 
 export default function BrandKitDesigningPage() {
   return (
     <>
       <PageStyle name="brand-kit-designing" />
+      <PageSchema path="/brand-kit-designing" />
       <PageStyle name="brand-kit-designing-2" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       <section className="hero-section">
@@ -69,11 +76,7 @@ export default function BrandKitDesigningPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img
-                src="/img/opt/brand.webp"
-                alt="Complete Brand Identity Kit"
-                className="featured-img"
-              />
+              <BrandKitBox />
             </div>
           </div>
         </div>
@@ -144,55 +147,7 @@ export default function BrandKitDesigningPage() {
         <div className="magic-container">
           <div className="magic-grid">
             <div className="magic-visual">
-              <div className="image-wrapper">
-                <img loading="lazy" src="/img/opt/brand11.webp" alt="Graphic Design Workspace" className="base-image" />
-                <div className="code-window">
-                  <div className="window-header">
-                    <div className="dot red"></div>
-                    <div className="dot yellow"></div>
-                    <div className="dot green"></div>
-                    <span className="file-name">Brand_Guidelines.spec</span>
-                  </div>
-                  <div className="code-content">
-                    <div className="brand-spec" style={{ color: "#fff" }}>
-                      <span
-                        style={{
-                          color: "#a855f7",
-                          fontSize: "0.65rem",
-                          fontWeight: "800",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        Primary Palette
-                      </span>
-                      <div className="color-palette">
-                        <div className="swatch" style={{ background: "#a855f7" }}></div>
-                        <div className="swatch" style={{ background: "#3b82f6" }}></div>
-                        <div className="swatch" style={{ background: "#1e293b" }}></div>
-                        <div className="swatch" style={{ background: "#f8fafc" }}></div>
-                      </div>
-                      <span
-                        style={{ color: "#94a3b8", fontSize: "0.6rem", textTransform: "uppercase" }}
-                      >
-                        Typography Stack
-                      </span>
-                      <div className="font-stack">
-                        <strong>Inter Bold</strong> (Headings)
-                        <br />
-                        <em>Inter Regular</em> (Body Copy)
-                      </div>
-                      <div className="logo-scale">
-                        <div className="scale-box" style={{ width: "15px", height: "15px" }}></div>
-                        <div className="scale-box" style={{ width: "25px", height: "25px" }}></div>
-                        <div className="scale-box" style={{ width: "40px", height: "40px" }}></div>
-                        <span style={{ fontSize: "0.6rem", color: "#94a3b8", marginLeft: "5px" }}>
-                          Responsive Logo Scaling
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <BrandKitWindow />
             </div>
             <div className="magic-content">
               <span className="sub-heading">Strategic Visual Identity</span>

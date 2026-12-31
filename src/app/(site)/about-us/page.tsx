@@ -1,7 +1,11 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import Link from "next/link";
+
+export const metadata = pageMetadata("/about-us");
 
 export default function AboutUsPage() {
   return (
@@ -13,6 +17,7 @@ export default function AboutUsPage() {
         precedence="default"
       />
       <PageStyle name="about-us" />
+      <PageSchema path="/about-us" />
       <main>
         {/* 1. HERO SECTION */}
         <section className="about-hero-section">

@@ -282,6 +282,54 @@
   }
 }
 
+/* The homepage service card: the same height as the other cards, with the whole scene scaled to fit. */
+.card {
+  container-type: size;
+  position: relative;
+  max-width: none;
+  height: min(400px, 46vh);
+  margin-bottom: 25px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffd3e4, #e6cdf8);
+}
+
+.card .stage {
+  position: absolute;
+  top: 16px;
+  left: calc(50% - 220px);
+  width: 440px;
+  transform: scale(0.5);
+  transform-origin: top center;
+}
+
+@container (min-width: 250px) and (min-height: 345px) {
+  .card .stage {
+    transform: scale(0.6);
+  }
+}
+
+@container (min-width: 330px) and (min-height: 390px) {
+  .card .stage {
+    transform: scale(0.68);
+  }
+}
+
+/* The homepage sizes every picture in a service card, so these are set again. */
+.card .stage .logo {
+  width: 124px;
+  height: auto;
+  margin-bottom: 12px;
+  border-radius: 0;
+}
+
+.card .stage .photo {
+  width: 32%;
+  height: 100%;
+  margin: 0;
+  border-radius: 14px;
+}
+
 /* Without motion, the finished search is shown. */
 @media (prefers-reduced-motion: reduce) {
   .typed,

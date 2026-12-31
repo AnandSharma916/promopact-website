@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { FaqSchema, PageSchema } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/pages";
 import type { CSSProperties } from "react";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ScrollingShot } from "@/components/ScrollingShot";
@@ -14,11 +15,7 @@ import {
 import base from "../software/software.module.css";
 import styles from "./shopify.module.css";
 
-export const metadata: Metadata = {
-  title: "Shopify Store Development | Promopact Marketing",
-  description:
-    "Shopify store setup, theme design, payments, shipping, migration and SEO. See two live stores and start yours with Promopact Marketing.",
-};
+export const metadata = pageMetadata("/shopify-development");
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
 
@@ -59,6 +56,8 @@ function StorePreview({ store, lazy }: { store: ShopifyStore; lazy?: boolean }) 
 export default function ShopifyDevelopmentPage() {
   return (
     <main className={base.page} style={{ "--a": "#5e8e3e", "--b": "#0f766e" } as CSSProperties}>
+      <PageSchema path="/shopify-development" />
+      <FaqSchema faqs={SHOPIFY_FAQS} />
       <section className={base.hero}>
         <div className={base.glow}></div>
         <div className={base.heroGrid}>

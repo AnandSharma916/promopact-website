@@ -15,10 +15,13 @@ function OtherResult() {
   );
 }
 
-/** A phone on which a client's keyword is typed into Google and their website comes up. */
-export function ClientSearch() {
+/**
+ * A phone on which a client's keyword is typed into Google and their website comes up.
+ * `card` is the small version for the homepage service card, without the note.
+ */
+export function ClientSearch({ card }: { card?: boolean }) {
   return (
-    <figure className={styles.figure}>
+    <figure className={card ? `${styles.figure} ${styles.card}` : styles.figure}>
       <div
         className={styles.stage}
         role="img"
@@ -72,10 +75,12 @@ export function ClientSearch() {
           </div>
         </div>
       </div>
-      <figcaption className={styles.note}>
-        Illustration of a real result. Keyword tracking, December 2026. Google Analytics,{" "}
-        {report.period}.
-      </figcaption>
+      {!card && (
+        <figcaption className={styles.note}>
+          Illustration of a real result. Keyword tracking, December 2026. Google Analytics,{" "}
+          {report.period}.
+        </figcaption>
+      )}
     </figure>
   );
 }

@@ -33,7 +33,6 @@ const ROWS: Client[][] = [
   [
     { file: "eurocon", name: "Eurocon Systems" },
     { file: "trehan", name: "Trehan Properties" },
-    { file: "apl", name: "APL Adhesive Tape" },
     { file: "janson-exports", name: "Janson Exports" },
     { file: "turbotech", name: "Turbotech Chemical" },
     { file: "sb-machinery", name: "SB Machinery" },

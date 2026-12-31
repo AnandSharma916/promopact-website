@@ -26,7 +26,7 @@ export function HoverSlideshow({ images }: { images: Slide[] }) {
       style={{
         position: "relative",
         width: "100%",
-        height: "400px",
+        height: "min(400px, 46vh)",
         overflow: "hidden",
         borderRadius: "20px",
         marginBottom: "25px",

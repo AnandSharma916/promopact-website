@@ -1,0 +1,164 @@
+.band {
+  position: relative;
+  z-index: 2; /* Above the page's fixed glow. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: center;
+  width: min(1240px, 100% - 40px);
+  min-height: 640px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 36px;
+  background: linear-gradient(120deg, #2a0a33 10%, #6a1048 60%, #a3195b);
+  color: #fff;
+}
+
+.copy {
+  padding-left: clamp(28px, 5vw, 80px);
+}
+
+.band .copy h2 {
+  margin: 0;
+  text-align: left;
+}
+
+.copy ol {
+  display: grid;
+  gap: 22px;
+  margin: 36px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copy li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.copy li i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: #fff;
+  color: #b3135a;
+  font-size: 1.25rem;
+}
+
+.copy li span {
+  color: #f3dcea;
+  line-height: 1.5;
+}
+
+.copy strong {
+  display: block;
+  color: #fff;
+  font-size: 1.12rem;
+}
+
+.copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: #a3195b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.copy a:focus-visible {
+  outline: 3px solid #ff7eb0;
+  outline-offset: 4px;
+}
+
+.view {
+  position: relative;
+  align-self: stretch;
+}
+
+.wall {
+  position: absolute;
+  inset: -14% -6% -14% 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+  rotate: 8deg;
+}
+
+/* The gap is a margin on every picture, so both copies are exactly the same height. */
+.column {
+  animation: climb 36s linear infinite;
+}
+
+.column:nth-child(2) {
+  animation-duration: 44s;
+  animation-direction: reverse;
+}
+
+.band .column img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  object-fit: cover;
+  opacity: 1;
+}
+
+.view:hover .column {
+  animation-play-state: paused;
+}
+
+@keyframes climb {
+  to { transform: translateY(-50%); }
+}
+
+@media (max-width: 900px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 380px;
+    gap: 36px;
+    min-height: 0;
+    border-radius: 28px;
+  }
+
+  .copy {
+    padding: 36px 24px 0;
+  }
+
+  .copy ol {
+    gap: 14px;
+    margin: 22px 0;
+  }
+
+  .copy li i {
+    width: 44px;
+    height: 44px;
+  }
+
+  .view {
+    overflow: hidden;
+  }
+
+  .wall {
+    inset: -10% -6%;
+    gap: 12px;
+  }
+
+  .band .column img {
+    margin-bottom: 12px;
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column { animation: none; }
+}

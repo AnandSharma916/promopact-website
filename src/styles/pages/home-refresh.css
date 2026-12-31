@@ -28,8 +28,11 @@
 .arch-header-layout, .arch-grid, .arch-info { margin-bottom: 52px; }
 .arch-main-title { font-size: clamp(38px, 5.2vw, 74px); }
 .arch-image-stack { height: 500px; }
+.arch-img-secondary { object-position: top; }
 .arch-card { height: 420px; }
-.arch-overlay { padding: 30px; }
+.arch-overlay { padding: 30px; background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 30%, transparent 75%); }
+/* Always visible: the client results must not depend on hover. */
+.arch-card p { color: rgba(255, 255, 255, 0.88); line-height: 1.5; opacity: 1; transform: none; }
 .arch-icon-box { color: var(--brand-pink); font-size: 1.2rem; }
 .arch-card:hover .arch-icon-box { color: #fff; }
 .arch-info { padding: 48px 56px; background: linear-gradient(115deg, #FFF0F6, #F5EAFB); border-color: #F3E0EC; }
@@ -124,3 +127,28 @@
 .vision-links i { font-size: 1.5rem; }
 @media (max-width: 992px) { .arch-list { width: 100%; } .arch-info h2 { max-width: none; } }
 @media (max-width: 480px) { .arch-list a { flex-direction: column; padding: 14px 8px; font-size: 0.85rem; text-align: center; } .vision-links a { padding: 16px 6px; font-size: 0.85rem; } }
+
+/* Compact sizes for the text bands, innovation, services title and reviews. */
+.marquee-content { padding: 10px 0; }
+.marquee-item { padding: 0 24px; font-size: clamp(0.95rem, 1.5vw, 1.5rem); }
+.marquee.rtl { margin-bottom: 10px; }
+.content-side h2 { margin-bottom: 20px; font-size: clamp(2.2rem, 3.9vw, 3.7rem); }
+.content-side p { margin-bottom: 28px; font-size: 1rem; }
+.services-header h2 { font-size: clamp(3.2rem, 7vw, 6.4rem); }
+.services-header p { margin-top: 14px; font-size: 1rem; letter-spacing: 2px; }
+.arch-review-card { width: min(330px, 84vw); padding: 28px; border-radius: 26px; }
+.arch-stars { margin-bottom: 14px; }
+.arch-quote { margin-bottom: 18px; font-size: 16px; }
+.arch-avatar { width: 38px; height: 38px; font-size: 13px; }
+
+@media (min-width: 1025px) {
+    .reveal-container { min-height: calc(min(62vh, 500px) + 96px); }
+    .image-side { width: 40%; height: min(62vh, 500px); }
+    /* Shrinks with the pictures inside, which are 46vh tall. */
+    .service-card { width: min(552px, 64vh); }
+    .hx-services { padding-block: 10px; }
+    .hx .hx-service { min-height: 44px; padding-top: 8px; font-size: clamp(0.78rem, 0.85vw, 0.95rem); }
+}
+
+/* Hero tagline, beside the headline. */
+.hx .hx-side .hx-tagline { color: #fff; font-size: clamp(1.3rem, 1.9vw, 1.9rem); font-weight: 600; line-height: 1.3; }

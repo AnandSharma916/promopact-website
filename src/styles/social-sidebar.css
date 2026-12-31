@@ -122,3 +122,18 @@
     }
     .social-icon::after { display: none; }
 }
+
+/* Phones: four icons would cover the text, so only WhatsApp stays, in the corner
+   opposite the chat button. The other three are in the footer. */
+@media (max-width: 600px) {
+    .social-sidebar-container {
+        top: auto;
+        right: auto;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        left: 14px;
+        transform: none;
+    }
+    .social-sidebar-container::before { display: none; }
+    .social-icon { width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem; translate: -90px 0; }
+    .social-icon:not(.whatsapp) { display: none; }
+}

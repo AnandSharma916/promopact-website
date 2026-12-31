@@ -1,0 +1,306 @@
+.section {
+  position: relative;
+  z-index: 2; /* Above the page's fixed glow. */
+  padding: 72px 0;
+  background: #fff;
+  color: #2a0a33;
+}
+
+.section p,
+.section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heading {
+  max-width: 680px;
+  margin: 0 auto 36px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.heading p {
+  color: #5b4562;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Five ads are 1540px, so the window must stay narrower than that. */
+.window {
+  max-width: 1400px;
+  margin: 0 auto 72px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 40s linear infinite;
+}
+
+.window:hover .track {
+  animation-play-state: paused;
+}
+
+/* The space is part of every item, so half the track is exactly one set. */
+.section .ads {
+  display: flex;
+  padding: 10px 0 24px;
+}
+
+.ads li {
+  width: 308px;
+  padding: 0 18px;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+  overflow: hidden;
+  border: 7px solid #1c0620;
+  border-radius: 36px;
+  background: #fff;
+  color: #111;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  box-shadow: 0 16px 28px -10px rgba(42, 10, 51, 0.35);
+}
+
+.phone .picture {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+.story {
+  background: #000;
+}
+
+/* Shown whole, with a black strip below, like a story on a tall phone. */
+.story .picture {
+  object-fit: contain;
+}
+
+.advertiser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px 10px;
+}
+
+.advertiser i {
+  margin-left: auto;
+}
+
+.advertiser small {
+  display: block;
+  color: #65676b;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2a0a33;
+  color: #fff;
+  font-weight: 700;
+}
+
+.section .text {
+  padding: 0 14px 10px;
+}
+
+.message ~ .text {
+  padding-top: 10px;
+  padding-bottom: 18px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f0f2f5;
+}
+
+.link span {
+  flex: none;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #dcdfe4;
+  font-weight: 700;
+}
+
+.message {
+  border-bottom: 1px solid #e4e6ea;
+  background: #fff;
+}
+
+.message span {
+  padding: 4px 0;
+  background: none;
+}
+
+.counts {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px 16px;
+  color: #65676b;
+}
+
+.counts i {
+  color: #0866ff;
+}
+
+.client {
+  display: block;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 22px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.sales,
+.campaign {
+  padding: clamp(24px, 2.6vw, 36px);
+  border-radius: 26px;
+  background: #fff0f6;
+}
+
+.sales {
+  background: #2a0a33;
+  color: #fff;
+}
+
+.campaign {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.figure {
+  font-size: clamp(2.8rem, 4.6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #d4175c;
+}
+
+.sales .figure {
+  color: #ff8db6;
+}
+
+.label {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.section .detail {
+  margin-top: 12px;
+  color: #5b4562;
+  line-height: 1.5;
+}
+
+.section .sales .detail {
+  color: #e3cfea;
+  font-size: 0.875rem;
+}
+
+.section .sales ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.sales li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 14px;
+}
+
+/* The full width is the whole total. */
+.bar {
+  grid-column: 1 / -1;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #54305f;
+}
+
+.bar::before {
+  content: "";
+  display: block;
+  width: calc(var(--share) * 100%);
+  height: 100%;
+  border-radius: 5px;
+  background: #ff5c98;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--i) * 0.12s);
+}
+
+.results:global(.active) .bar::before {
+  transform: none;
+}
+
+.section .note {
+  max-width: 1240px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+  color: #6b5671;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ads li {
+    width: 276px;
+    padding: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    overflow-x: auto;
+  }
+
+  .track {
+    animation: none;
+  }
+
+  .ads[aria-hidden] {
+    display: none;
+  }
+
+  .bar::before {
+    transition: none;
+  }
+}

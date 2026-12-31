@@ -1,7 +1,8 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
-import { HoverSlideshow } from "@/components/HoverSlideshow";
+import { ClientSearch } from "@/components/ClientSearch";
 import { PageStyle } from "@/components/PageStyle";
 import { SiteSlideshow } from "@/components/SiteSlideshow";
+import { WorkSlideshow } from "@/components/WorkSlideshow";
 import { BrandTrack } from "@/components/home/BrandTrack";
 import { ClientLogos } from "@/components/home/ClientLogos";
 import { AdReel } from "@/components/home/AdReel";
@@ -9,8 +10,47 @@ import { Hero } from "@/components/home/Hero";
 import { HomeEffects } from "@/components/home/HomeEffects";
 import { ReviewTrack } from "@/components/home/ReviewTrack";
 import { clientSite } from "@/lib/clients";
+import { pageMetadata } from "@/lib/pages";
+import { RANKINGS, TRAFFIC } from "@/lib/seo";
+import { SERVICE_WORK } from "@/lib/serviceWork";
 import { SERVICES } from "@/lib/services";
 import Link from "next/link";
+
+const X_GUARD = RANKINGS.find((client) => client.name === "X-Guard PPFilm")!;
+const MEDIPLUS = TRAFFIC.find((report) => report.name === "Mediplus India")!;
+
+/** Real client work and results behind each promise. The figures come from lib/seo. */
+const PROMISES = [
+  {
+    title: "Committed to Your Growth",
+    icon: "fa-solid fa-handshake",
+    image: "/img/social-work/x-guard-1.webp",
+    alt: "Social media post we designed for X-Guard PPF",
+    position: "top",
+    client: X_GUARD.name,
+    text: `${X_GUARD.before} to ${X_GUARD.after} of ${X_GUARD.tracked} tracked keywords on page 1 of Google, from Aug–Sep to December 2026.`,
+  },
+  {
+    title: "Focused on Results",
+    icon: "fa-solid fa-chart-line",
+    image: `/img/seo/${MEDIPLUS.file}.webp`,
+    alt: "Google Analytics report for Mediplus India",
+    position: "left top",
+    client: MEDIPLUS.name,
+    text: `${MEDIPLUS.users} active users and ${MEDIPLUS.organic} visits from organic search. Google Analytics, ${MEDIPLUS.period}.`,
+  },
+  {
+    title: "Our Promise to You",
+    icon: "fa-solid fa-heart",
+    image: "/img/packaging/rikaya-box-dark-brown.webp",
+    alt: "Rikaya hair colour box in dark brown",
+    position: "50% 75%",
+    client: "Rikaya Care",
+    text: "One team for the packaging, online store, social media and ads.",
+  },
+];
+
+export const metadata = pageMetadata("/");
 
 export default function HomePage() {
   return (
@@ -85,11 +125,11 @@ export default function HomePage() {
       <section className="services-section" id="services">
         <div className="horizontal-container" id="horizontal-scroll">
           <div className="services-header" id="main-header">
-            <h1>
+            <h2>
               Exclusive{" "}
               <br />
               Services
-            </h1>
+            </h2>
             <p>
               We are experts in a broad range of IT services designed{" "}
               <br />
@@ -130,14 +170,7 @@ export default function HomePage() {
               href="/social-media"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <HoverSlideshow
-                images={[
-                  { src: "/img/opt/sm1.webp", alt: "SMO 1" },
-                  { src: "/img/opt/smo.webp", alt: "SMO 2" },
-                  { src: "/img/opt/sm2.webp", alt: "SMO 3" },
-                  { src: "/img/opt/sm4.webp", alt: "SMO 4" },
-                ]}
-              />
+              <WorkSlideshow slides={SERVICE_WORK.social} />
               <div className="card-content">
                 <h3>Social Media</h3>
                 <p>
@@ -152,13 +185,7 @@ export default function HomePage() {
               href="/influencer-marketing"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <HoverSlideshow
-                images={[
-                  { src: "/img/opt/pr.webp", alt: "PR 1" },
-                  { src: "/img/opt/infu.webp", alt: "PR 2" },
-                  { src: "/img/opt/infu1.webp", alt: "PR 3" },
-                ]}
-              />
+              <WorkSlideshow slides={SERVICE_WORK.influencer} />
               <div className="card-content">
                 <h3>Influencer Marketing</h3>
                 <p>
@@ -173,14 +200,7 @@ export default function HomePage() {
               href="/google-ai-modeling"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <HoverSlideshow
-                images={[
-                  { src: "/img/opt/ai-modeling.webp", alt: "AI 1" },
-                  { src: "/img/opt/gm1.webp", alt: "AI 2" },
-                  { src: "/img/opt/gm2.webp", alt: "AI 3" },
-                  { src: "/img/opt/rob.webp", alt: "AI 4" },
-                ]}
-              />
+              <ClientSearch card />
               <div className="card-content">
                 <h3>Google Ai Modeling</h3>
                 <p>
@@ -195,16 +215,9 @@ export default function HomePage() {
               href="/ads-management"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <HoverSlideshow
-                images={[
-                  { src: "/img/opt/meta.webp", alt: "Meta 1" },
-                  { src: "/img/opt/s2.webp", alt: "Meta 2" },
-                  { src: "/img/opt/s1.webp", alt: "Meta 3" },
-                  { src: "/img/opt/s4.webp", alt: "Meta 4" },
-                ]}
-              />
+              <WorkSlideshow slides={SERVICE_WORK.ads} />
               <div className="card-content">
-                <h3>Ads Management</h3>
+                <h3>Performance Marketing</h3>
                 <p>
                   Maximize ROI with data-driven ads on Meta (Facebook, Instagram) and Google,
                   ensuring high reach and impact.
@@ -217,14 +230,7 @@ export default function HomePage() {
               href="/youtube-management"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <HoverSlideshow
-                images={[
-                  { src: "/img/opt/y.webp", alt: "YT 1" },
-                  { src: "/img/opt/youtube.webp", alt: "YT 2" },
-                  { src: "/img/opt/y1.webp", alt: "YT 3" },
-                  { src: "/img/opt/reach.webp", alt: "YT 4" },
-                ]}
-              />
+              <WorkSlideshow slides={SERVICE_WORK.youtube} />
               <div className="card-content">
                 <h3>Youtube Management</h3>
                 <p>
@@ -239,15 +245,7 @@ export default function HomePage() {
               href="/brand-kit-designing"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <HoverSlideshow
-                images={[
-                  { src: "/img/opt/marketing.webp", alt: "Brand 1" },
-                  { src: "/img/packaging/rikaya-poster.webp", alt: "Rikaya packaging design" },
-                  { src: "/img/opt/b.webp", alt: "Brand 2" },
-                  { src: "/img/opt/bb.webp", alt: "Brand 3" },
-                  { src: "/img/opt/bbb.webp", alt: "Brand 4" },
-                ]}
-              />
+              <WorkSlideshow slides={SERVICE_WORK.brand} />
               <div className="card-content">
                 <h3>Brand Kit Designing</h3>
                 <p>Your brand is the visual language of your company, not just a logo...</p>
@@ -259,14 +257,7 @@ export default function HomePage() {
               href="/awards-celebrity-management"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <HoverSlideshow
-                images={[
-                  { src: "/img/opt/award2.webp", alt: "Award 1" },
-                  { src: "/img/opt/a.webp", alt: "Award 2" },
-                  { src: "/img/opt/aa.webp", alt: "Award 3" },
-                  { src: "/img/opt/award.webp", alt: "Award 4" },
-                ]}
-              />
+              <WorkSlideshow slides={SERVICE_WORK.awards} />
               <div className="card-content">
                 <h3>Awards/ Celebrity Management</h3>
                 <p>
@@ -281,14 +272,7 @@ export default function HomePage() {
               href="/product-shoot"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <HoverSlideshow
-                images={[
-                  { src: "/img/opt/p.webp", alt: "Product 1" },
-                  { src: "/img/opt/pp.webp", alt: "Product 2" },
-                  { src: "/img/opt/ppp.webp", alt: "Product 3" },
-                  { src: "/img/opt/pro.webp", alt: "Product 4" },
-                ]}
-              />
+              <WorkSlideshow slides={SERVICE_WORK.product} />
               <div className="card-content">
                 <h3>Product Shoot</h3>
                 <p>Your product should have a narrative that engages, motivates, and converts...</p>
@@ -397,11 +381,11 @@ export default function HomePage() {
         <section className="arch-header-layout arch-gsap-reveal" id="arch-header">
           <div className="arch-content">
             <span className="arch-tagline"> Promopact Marketing</span>
-            <h1 className="arch-main-title">
+            <h2 className="arch-main-title">
               Committed to Your
               <br />
               <span style={{ color: "var(--arch-pink)" }}>Growth.</span>
-            </h1>
+            </h2>
             <p className="arch-description">
               At Promopact Marketing, client success is our top priority. We stay ahead of digital
               trends, adapt to changing market dynamics, and continuously refine our strategies to
@@ -409,39 +393,26 @@ export default function HomePage() {
             </p>
           </div>
           <div className="arch-image-stack">
-            <img loading="lazy" src="/img/opt/marketing.webp" className="arch-img-primary" alt="Modern Architecture" />{" "}
-            <img loading="lazy" src="/img/opt/newspaper.webp" className="arch-img-secondary" alt="Interior Detail" />
+            <img loading="lazy" src="/img/hero/rupika/festive.webp" className="arch-img-primary" alt="Gold and silver jewellery from our client Rupika Store" />{" "}
+            <img loading="lazy" src="/img/social-work/rikaya-2.webp" className="arch-img-secondary" alt="Colour Beyond Ordinary, a social media post for our client Rikaya Care" />
           </div>
         </section>
         {/* SERVICES */}
         <section className="arch-grid">
-          <div className="arch-card arch-gsap-reveal">
-            <img loading="lazy" src="/img/opt/q2.webp" alt="Office" />
-            <div className="arch-overlay">
-              <div className="arch-icon-box">
-                <i className="fa-solid fa-handshake" aria-hidden="true"></i>
+          {PROMISES.map(({ title, icon, image, alt, position, client, text }) => (
+            <div key={title} className="arch-card arch-gsap-reveal">
+              <img loading="lazy" src={image} alt={alt} style={{ objectPosition: position }} />
+              <div className="arch-overlay">
+                <div className="arch-icon-box">
+                  <i className={icon} aria-hidden="true"></i>
+                </div>
+                <h3>{title}</h3>
+                <p>
+                  <strong>{client}:</strong> {text}
+                </p>
               </div>
-              <h3>Committed to Your Growth</h3>
             </div>
-          </div>
-          <div className="arch-card arch-gsap-reveal">
-            <img loading="lazy" src="/img/opt/pr.webp" alt="Home" />
-            <div className="arch-overlay">
-              <div className="arch-icon-box">
-                <i className="fa-solid fa-chart-line" aria-hidden="true"></i>
-              </div>
-              <h3>Focused on Results</h3>
-            </div>
-          </div>
-          <div className="arch-card arch-gsap-reveal">
-            <img loading="lazy" src="/img/opt/q4.webp" alt="Green" />
-            <div className="arch-overlay">
-              <div className="arch-icon-box">
-                <i className="fa-solid fa-heart" aria-hidden="true"></i>
-              </div>
-              <h3>Our Promise to You</h3>
-            </div>
-          </div>
+          ))}
         </section>
         {/* INFO */}
         <section className="arch-info arch-gsap-reveal">

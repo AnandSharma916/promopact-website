@@ -3,14 +3,19 @@ import { BackgroundVideo } from "@/components/BackgroundVideo";
 import Link from "next/link";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
+
+export const metadata = pageMetadata("/product-shoot");
 
 export default function ProductShootPage() {
   return (
     <>
       <PageStyle name="product-shoot" />
+      <PageSchema path="/product-shoot" />
       <PageStyle name="product-shoot-2" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       <section className="hero-section">
@@ -160,7 +165,7 @@ export default function ProductShootPage() {
                         <span>8K RES</span>
                       </div>
                       <span
-                        style={{ color: "#94a3b8", fontSize: "0.6rem", textTransform: "uppercase" }}
+                        style={{ color: "#94a3b8", fontSize: "0.7rem", textTransform: "uppercase" }}
                       >
                         Color Accuracy Index
                       </span>
@@ -168,7 +173,7 @@ export default function ProductShootPage() {
                         <div className="quality-fill"></div>
                       </div>
                       <span
-                        style={{ color: "#94a3b8", fontSize: "0.6rem", textTransform: "uppercase" }}
+                        style={{ color: "#94a3b8", fontSize: "0.7rem", textTransform: "uppercase" }}
                       >
                         Luminance Histogram
                       </span>

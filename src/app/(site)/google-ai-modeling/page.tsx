@@ -4,16 +4,22 @@ import { ClientSearch } from "@/components/ClientSearch";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { InquiryButton } from "@/components/InquiryButton";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
+import { RankingGrowth } from "@/components/RankingGrowth";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { SeoResults } from "@/components/SeoResults";
 import { ServiceClosing } from "@/components/ServiceClosing";
 import { YouTubeBackground } from "@/components/YouTubeBackground";
 
+export const metadata = pageMetadata("/google-ai-modeling");
+
 export default function GoogleAiModelingPage() {
   return (
     <>
       <PageStyle name="google-ai-modeling" />
+      <PageSchema path="/google-ai-modeling" />
       <PageStyle name="google-ai-modeling-2" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       <section className="hero-section">
@@ -69,7 +75,7 @@ export default function GoogleAiModelingPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/gm1.webp" alt="Google AI Modeling" className="featured-img" />
+              <RankingGrowth />
             </div>
           </div>
         </div>

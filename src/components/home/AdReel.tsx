@@ -6,7 +6,7 @@ import styles from "./AdReel.module.css";
 const ADS = [
   { client: "rikaya", src: "/img/ads/rikaya-sale.webp", alt: "Rikaya winter sale, 50% off" },
   { client: "x-guard", src: "/img/social-work/x-guard-1.webp", alt: "X-Guard: luxury looks, everyday protection" },
-  { client: "light-hut", src: "/img/social-work/light-hut-1.webp", alt: "Light-Hut: illuminate your space with luxury" },
+  { client: "light-hut", src: "/img/social-work/light-hut-5.webp", alt: "Light-Hut: lighting that elevates every moment" },
   { client: "mediplus", src: "/img/social-work/mediplus-1.webp", alt: "Mediplus: engineered for smooth cannulation" },
 ].map((ad) => ({ ...ad, work: SOCIAL_WORK.find(({ file }) => file === ad.client)! }));
 

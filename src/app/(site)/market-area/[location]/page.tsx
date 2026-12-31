@@ -2,9 +2,11 @@ import { Accent, SectionTitle } from "@/components/SectionTitle";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BreadcrumbSchema, ServiceSchema } from "@/components/JsonLd";
 import { LocationArt } from "@/components/LocationArt";
 import { PageStyle } from "@/components/PageStyle";
 import { getLocation, LOCATIONS } from "@/lib/locations";
+import { buildMetadata } from "@/lib/pages";
 
 type Props = { params: Promise<{ location: string }> };
 
@@ -30,11 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const location = getLocation((await params).location);
   if (!location) return {};
   const place = location.inText ?? location.name;
-  return {
-    title: `Google AI Modeling & Digital Marketing in ${place} | Promopact`,
-    description: `Google AI modeling, websites, social media and ads for businesses in ${place}, including ${listFormat.format(location.areas.slice(0, 3))}.`,
-    alternates: { canonical: `https://promopact.in/market-area/${location.slug}` },
-  };
+  return buildMetadata(
+    `/market-area/${location.slug}`,
+    `Google AI Modeling & Marketing in ${place} | Promopact`,
+    `Google AI modeling, websites, social media and ads for businesses in ${place}, including ${listFormat.format(location.areas.slice(0, 3))}.`,
+  );
 }
 
 export default async function LocationPage({ params }: Props) {
@@ -46,6 +48,18 @@ export default async function LocationPage({ params }: Props) {
   return (
     <main className="ma-page">
       <PageStyle name="market-area" />
+      <BreadcrumbSchema
+        trail={[
+          { name: "AI Modeling Locations", path: "/market-area" },
+          { name: location.name, path: `/market-area/${location.slug}` },
+        ]}
+      />
+      <ServiceSchema
+        name="Google AI Modeling"
+        path={`/market-area/${location.slug}`}
+        description={`Google AI modeling and digital marketing for businesses in ${place}.`}
+        areaServed={location.name}
+      />
       <section className="ma-hero">
         <div className="ma-wrap ma-split">
           <div>

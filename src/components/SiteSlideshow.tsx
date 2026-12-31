@@ -33,7 +33,7 @@ export function SiteSlideshow({ sites }: { sites: ClientProject[] }) {
   return (
     <div
       ref={box}
-      style={{ height: 400, overflow: "hidden", borderRadius: 20, marginBottom: 25 }}
+      style={{ height: "min(400px, 46vh)", overflow: "hidden", borderRadius: 20, marginBottom: 25 }}
     >
       {sites.map((site, i) => (
         <div key={site.name} style={{ height: "100%", display: i === active ? "block" : "none" }}>

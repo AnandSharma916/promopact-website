@@ -1,5 +1,7 @@
 import { ContactForm } from "@/components/ContactForm";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 
@@ -57,6 +59,8 @@ const SOCIALS = [
 const newTab = (href: string) =>
   href.startsWith("https") ? { target: "_blank", rel: "noopener" } : {};
 
+export const metadata = pageMetadata("/contact-us");
+
 export default function ContactUsPage() {
   return (
     <main className="ct-page">
@@ -66,6 +70,7 @@ export default function ContactUsPage() {
         precedence="default"
       />
       <PageStyle name="contact-us" />
+      <PageSchema path="/contact-us" />
 
       <section className="ct-hero">
         <div className="ct-container ct-hero-grid">

@@ -1,17 +1,19 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import styles from "./InfluencerShowcase.module.css";
 
-/** Creator reels made with Rikaya. `id` is the last part of the reel's Instagram address. */
-const REELS = [
+/** Creator reels made with Rikaya. `id` is the last part of the reel's Instagram address. `likes` were read on 31 December 2026. */
+export const REELS = [
   {
     id: "DekJITIhVkt",
     handle: "amay_tyagi2024",
+    likes: 958,
     title: "From one order to a family favourite",
     text: "Ordered for one person, then borrowed by mum: how one hair colour ended up shared at home.",
   },
   {
     id: "DebBuzRxi-O",
     handle: "skindoc_jyotsna",
+    likes: 38,
     title: "A doctor on choosing hair colour",
     text: "Why the ingredients matter as much as the shade, especially for a sensitive scalp.",
   },

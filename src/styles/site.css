@@ -16,7 +16,7 @@
             color: var(--text-body);
             font-family: 'Poppins', sans-serif;
             overflow-x: hidden;
-            width: 100vw;
+            width: 100%; /* 100vw would include the scrollbar */
             min-height: 100vh;
         }
 
@@ -110,7 +110,7 @@
         }
 
         .nav-brand-name small {
-            font-size: 0.68rem;
+            font-size: 0.69rem;
             font-weight: 500;
             letter-spacing: 3.2px;
             text-transform: uppercase;
@@ -267,7 +267,7 @@
             .nav-brand { gap: 9px; }
             .nav-brand img { width: 42px; height: 44px; }
             .nav-brand-name { font-size: 1.05rem; }
-            .nav-brand-name small { font-size: 0.6rem; letter-spacing: 2.6px; }
+            .nav-brand-name small { font-size: 0.69rem; letter-spacing: 1.6px; }
             .nav-pay { padding: 9px 14px; font-size: 0.8rem; }
             .nav-pay-extra { display: none; }
         }
@@ -317,11 +317,19 @@
             display: flex;
             flex-direction: column;
             padding: 100px 8% 40px;
-            transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            /* Hidden while closed, so its links cannot be reached with the keyboard. */
+            visibility: hidden;
+            transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.5s;
             overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
-        .mobile-menu.active { right: 0; }
+        /* Follows the visible screen as a phone's address bar shows and hides. */
+        @supports (height: 100dvh) {
+            .mobile-menu { height: 100dvh; }
+        }
+
+        .mobile-menu.active { right: 0; visibility: visible; }
 
         .mobile-menu-section-label {
             font-size: 0.75rem;
@@ -645,7 +653,7 @@
             transform: translateY(50px);
         }
 
-        .services-header h1 {
+        .services-header h2 {
             font-family: 'Oswald', sans-serif;
             font-size: clamp(4rem, 15vw, 10rem);
             line-height: 1;
@@ -733,7 +741,7 @@
             .service-card img {
                 height: 250px;
             }
-            .services-header h1 {
+            .services-header h2 {
                 font-size: 4rem;
             }
             .card-content h3 {
@@ -1492,3 +1500,13 @@
             .left-side, .right-side { width: 100%; height: auto; }
             #sonicTraveler { display: none; }
         }
+
+/* Tablets: the footer keeps two columns instead of one long list. */
+@media (min-width: 600px) and (max-width: 992px) {
+    .arch-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Touch screens cannot hover, so the card texts are always shown. */
+@media (hover: none) {
+    .arch-card p { opacity: 1; transform: none; }
+}

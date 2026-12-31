@@ -1,17 +1,26 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
-import { BackgroundVideo } from "@/components/BackgroundVideo";
 import Link from "next/link";
 import { FaqGroup, FaqItem } from "@/components/Faq";
-import { InfluencerShowcase } from "@/components/InfluencerShowcase";
+import { InfluencerPhone } from "@/components/InfluencerPhone";
+import { InfluencerShowcase, REELS } from "@/components/InfluencerShowcase";
+import { InfluencerWall } from "@/components/InfluencerWall";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
+import { ReelPhones } from "@/components/ReelPhones";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
+
+const TOTAL_LIKES = REELS.reduce((sum, { likes }) => sum + likes, 0);
+
+export const metadata = pageMetadata("/influencer-marketing");
 
 export default function InfluencerMarketingPage() {
   return (
     <>
       <PageStyle name="influencer-marketing" />
+      <PageSchema path="/influencer-marketing" />
       <PageStyle name="influencer-marketing-2" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       <section className="hero-section">
@@ -70,25 +79,12 @@ export default function InfluencerMarketingPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/infu.webp" alt="Influencer Collaboration" className="featured-img" />
+              <InfluencerPhone />
             </div>
           </div>
         </div>
       </section>
-      <section
-        className="full-img-section reveal"
-        style={{
-          position: "relative",
-          width: "100%",
-          height: "100vh",
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <BackgroundVideo src="/img/opt/infu.mp4" />
-      </section>
+      <InfluencerWall />
       <section className="benefits-section">
         <div className="section-header fade-in">
           <SectionTitle size="large">What Will <Accent>You Get?</Accent></SectionTitle>
@@ -137,6 +133,7 @@ export default function InfluencerMarketingPage() {
         </div>
       </section>
       <InfluencerShowcase />
+      <ReelPhones />
       <div className="container">
         <div className="header">
           <SectionTitle>Our <Accent>Influence Network</Accent></SectionTitle>
@@ -202,13 +199,18 @@ export default function InfluencerMarketingPage() {
           <div className="magic-grid">
             <div className="magic-visual">
               <div className="image-wrapper">
-                <img loading="lazy" src="/img/opt/infu1.webp" alt="Influencer Impact" className="base-image" />
+                <img loading="lazy"
+                  src="/img/influencers/amay-tyagi.webp"
+                  alt="Reel by @amay_tyagi2024 for Rikaya Care"
+                  className="base-image"
+                  style={{ objectFit: "cover", objectPosition: "center 65%" }}
+                />
                 <div className="code-window">
                   <div className="window-header">
                     <div className="dot red"></div>
                     <div className="dot yellow"></div>
                     <div className="dot green"></div>
-                    <span className="file-name">Creator_Impact.report</span>
+                    <span className="file-name">Instagram, December 2026</span>
                   </div>
                   <div className="code-content">
                     <div className="reach-stats" style={{ color: "#fff" }}>
@@ -221,35 +223,33 @@ export default function InfluencerMarketingPage() {
                             textTransform: "uppercase",
                           }}
                         >
-                          Sample Report: Campaign ROI
+                          Rikaya Care: Creator reels
                         </span>
                         <div style={{ fontSize: "1.8rem", fontWeight: "800" }}>
-                          5.8x{" "}
-                          <span style={{ fontSize: "0.8rem", opacity: "0.6" }}>Revenue Lift</span>
+                          {TOTAL_LIKES}{" "}
+                          <span style={{ fontSize: "0.8rem", opacity: "0.6" }}>
+                            likes on {REELS.length} reels
+                          </span>
                         </div>
                       </div>
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          margin: "15px 0",
-                        }}
-                      >
-                        <div>
-                          <span style={{ color: "#94a3b8", fontSize: "0.65rem" }}>Brand Trust</span>
-                          <div style={{ fontWeight: "700" }}>+92%</div>
+                      {REELS.map(({ id, handle, likes }) => (
+                        <div key={id} style={{ marginTop: "12px", fontSize: "0.75rem" }}>
+                          <div style={{ display: "flex", justifyContent: "space-between" }}>
+                            <span>@{handle}</span>
+                            <strong>{likes} likes</strong>
+                          </div>
+                          <div
+                            className="impact-bar-container"
+                            style={{ marginTop: "4px", height: "6px" }}
+                            aria-hidden="true"
+                          >
+                            <div
+                              className="impact-progress"
+                              style={{ width: `${(likes / TOTAL_LIKES) * 100}%` }}
+                            ></div>
+                          </div>
                         </div>
-                        <div>
-                          <span style={{ color: "#94a3b8", fontSize: "0.65rem" }}>Conversions</span>
-                          <div style={{ fontWeight: "700" }}>12.4K</div>
-                        </div>
-                      </div>
-                      <span style={{ color: "#94a3b8", fontSize: "0.65rem" }}>
-                        Campaign Completion
-                      </span>
-                      <div className="impact-bar-container">
-                        <div className="impact-progress"></div>
-                      </div>
+                      ))}
                     </div>
                   </div>
                 </div>

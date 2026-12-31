@@ -52,13 +52,4 @@ export const SOCIAL_WORK: SocialWork[] = [
     color: "#e8b36a",
     posts: ["Illuminate your space with luxury", "Soft light, safer steps", "Timeless comfort", "Illuminate every corner with elegance", "Lighting that elevates every moment", "Light that transforms every space"],
   },
-  {
-    file: "apl",
-    name: "APL Print Pack",
-    handle: "apl_printpack",
-    industry: "Adhesive Tapes",
-    about: "Bold black and yellow posts that turn packaging tape into something worth stopping for.",
-    color: "#f7c600",
-    posts: ["Myths vs facts about packaging tapes", "Built to stick, designed to perform", "Stretch film", "Crepe paper masking tape", "Heavy-duty performance", "Every perfect finish begins here"],
-  },
 ];

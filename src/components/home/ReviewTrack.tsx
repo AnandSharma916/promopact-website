@@ -39,7 +39,7 @@ export function ReviewTrack() {
         <div
           key={i}
           className="arch-review-card"
-          style={{ display: "flex", flexDirection: "column", minHeight: "300px" }}
+          style={{ display: "flex", flexDirection: "column", minHeight: "220px" }}
         >
           <div className="arch-stars">★★★★★</div>
           <p className="arch-quote" style={{ flexGrow: 1 }}>

@@ -1,11 +1,16 @@
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { SectionSpy } from "@/components/SectionSpy";
+
+export const metadata = pageMetadata("/terms-and-condition");
 
 export default function TermsAndConditionPage() {
   return (
     <>
       <PageStyle name="terms-and-condition" />
+      <PageSchema path="/terms-and-condition" />
       <main>
         <aside>
           <div className="sidebar-nav">

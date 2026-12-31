@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   // Links to the old PHP/HTML addresses (search results, printed QR codes) keep working.
   async redirects() {
     return [
+      { source: "/index.html", destination: "/", permanent: true },
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/contact.php", destination: "/contact-us", permanent: true },
       { source: `/:page(${PAGES}).php`, destination: "/:page", permanent: true },
@@ -51,6 +52,10 @@ const nextConfig: NextConfig = {
         destination: "/:person/:page",
         permanent: true,
       },
+      // Common guesses and the .html form of the old addresses.
+      { source: `/:page(${PAGES}).html`, destination: "/:page", permanent: true },
+      { source: "/contact", destination: "/contact-us", permanent: true },
+      { source: "/about", destination: "/about-us", permanent: true },
       { source: "/form-handler.php", destination: "/contact-us", permanent: true },
       // Any other .php address goes to the homepage. Temporary, so it can still be changed.
       { source: "/:path(.*\\.php)", destination: "/", permanent: false },

@@ -1,11 +1,16 @@
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { SectionSpy } from "@/components/SectionSpy";
+
+export const metadata = pageMetadata("/privacy-policy");
 
 export default function PrivacyPolicyPage() {
   return (
     <>
       <PageStyle name="privacy-policy" />
+      <PageSchema path="/privacy-policy" />
       <main>
         <aside>
           <div className="sidebar-nav">

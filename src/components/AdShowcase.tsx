@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import styles from "./AdShowcase.module.css";
 
@@ -16,7 +17,51 @@ function Advertiser({ name }: { name: string }) {
   );
 }
 
-/** Rikaya's creatives previewed in three Meta ad placements. */
+const PRODUCTS = [
+  "natural-hair-colour-natural-black",
+  "natural-hair-colour-dark-brown-kit",
+  "natural-hair-colour-medium-brown-kit",
+  "premium-value-pack-natural-black",
+];
+
+/**
+ * Covers the phone while a search is typed and the brand is tapped, then opens onto the ad behind
+ * it, in a loop. Decorative: with reduced motion only the ad is shown.
+ */
+function SearchScreen({ query, name, turn, dark }: { query: string; name: string; turn: number; dark?: boolean }) {
+  return (
+    <div
+      className={dark ? `${styles.search} ${styles.dark}` : styles.search}
+      style={{ "--letters": query.length, "--turn": turn } as CSSProperties}
+      aria-hidden="true"
+    >
+      <div className={styles.field}>
+        <i className="fa-solid fa-magnifying-glass"></i>
+        <span className={styles.query}>
+          <span className={styles.typed}>{query}</span>
+          <span className={styles.caret}></span>
+        </span>
+      </div>
+      <div className={styles.found}>
+        <div className={styles.account}>
+          <img src={LOGO} alt="" width={40} height={40} loading="lazy" />
+          <span>
+            <strong>{name}</strong>
+            <small>Natural Hair Colour</small>
+          </span>
+          <span className={styles.tap}></span>
+        </div>
+        <div className={styles.products}>
+          {PRODUCTS.map((product) => (
+            <img key={product} src={`/img/shopify/rikaya-${product}.webp`} alt="" loading="lazy" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Rikaya's creatives in three Meta ad placements, each opened from a search. */
 export function AdShowcase() {
   return (
     <section className={styles.section} id="ad-work">
@@ -34,6 +79,7 @@ export function AdShowcase() {
       <div className={styles.placements}>
         <figure>
           <div className={styles.phone}>
+            <SearchScreen query="natural hair colour" name="rikayacare" turn={0} />
             <div className={`${styles.bar} ${styles.instagram}`}>Instagram</div>
             <Advertiser name="rikayacare" />
             <img
@@ -60,6 +106,7 @@ export function AdShowcase() {
 
         <figure>
           <div className={`${styles.phone} ${styles.story}`}>
+            <SearchScreen query="black hair colour" name="rikayacare" turn={1} dark />
             <img className={styles.blur} src="/img/ads/rikaya-black.webp" alt="" loading="lazy" />
             <div className={styles.progress}></div>
             <Advertiser name="rikayacare" />
@@ -79,6 +126,7 @@ export function AdShowcase() {
 
         <figure>
           <div className={styles.phone}>
+            <SearchScreen query="rikaya care" name="Rikaya Care" turn={2} />
             <div className={`${styles.bar} ${styles.facebook}`}>facebook</div>
             <Advertiser name="Rikaya Care" />
             <img

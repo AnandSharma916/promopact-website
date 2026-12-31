@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
+import { BreadcrumbSchema, FaqSchema, ServiceSchema } from "@/components/JsonLd";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { Mockup } from "@/components/software/Mockup";
 import { SoftwareCards } from "@/components/software/SoftwareCards";
-import { SOFTWARE } from "@/lib/software";
+import { buildMetadata } from "@/lib/pages";
+import { SOFTWARE, softwareHref } from "@/lib/software";
 import styles from "../software.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,7 +32,9 @@ const find = async (params: Props["params"]) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = await find(params);
-  return item ? { title: `${item.label} | Promopact Marketing`, description: item.intro } : {};
+  if (!item) return {};
+  const title = `${item.label} for Your Business | Promopact Marketing`;
+  return buildMetadata(softwareHref(item.slug), title, item.intro);
 }
 
 /** Highlights the last two words of a title that comes from the software list. */
@@ -55,6 +59,18 @@ export default async function SoftwareDetailPage({ params }: Props) {
       className={styles.page}
       style={{ "--a": item.colors[0], "--b": item.colors[1] } as CSSProperties}
     >
+      <BreadcrumbSchema
+        trail={[
+          { name: "Software", path: "/software" },
+          { name: item.label, path: softwareHref(item.slug) },
+        ]}
+      />
+      <ServiceSchema
+        name={item.label}
+        path={softwareHref(item.slug)}
+        description={item.intro}
+      />
+      <FaqSchema faqs={item.faqs} />
       <section className={styles.hero}>
         <div className={styles.glow}></div>
         <div className={styles.heroGrid}>

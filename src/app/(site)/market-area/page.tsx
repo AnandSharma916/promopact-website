@@ -1,19 +1,17 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
-import type { Metadata } from "next";
 import Link from "next/link";
+import { PageSchema } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/pages";
 import { LocationGrid } from "@/components/LocationGrid";
 import { LocationArt } from "@/components/LocationArt";
 import { PageStyle } from "@/components/PageStyle";
 
-export const metadata: Metadata = {
-  title: "AI Modeling Locations | Promopact Marketing",
-  description:
-    "Google AI modeling, website development, social media and ads for businesses across India, the Middle East, Asia-Pacific and Europe.",
-};
+export const metadata = pageMetadata("/market-area");
 
 export default function MarketAreaPage() {
   return (
     <main className="ma-page">
+      <PageSchema path="/market-area" />
       <PageStyle name="market-area" />
       <section className="ma-hero">
         <div className="ma-wrap ma-split">

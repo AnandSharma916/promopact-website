@@ -195,6 +195,168 @@
   font-size: 1.15rem;
 }
 
+/*
+ * The search screen in front of each ad. Every part shares one 10s loop, so they stay in step:
+ * type (4-24%), result (27%), tap (36%), open (40-45%), ad on screen, back to search (95%).
+ */
+.search {
+  --loop: 10s;
+  --start: calc(var(--turn) * -3.3s);
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  visibility: hidden;
+  padding: 26px 14px 14px;
+  background: #fff;
+  color: #111;
+}
+
+.search.dark {
+  background: #0b0b0d;
+  color: #fff;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #eceef1;
+  font-size: 0.95rem;
+}
+
+.dark .field {
+  background: #26272b;
+}
+
+.query {
+  position: relative;
+  white-space: nowrap;
+}
+
+.typed {
+  display: block;
+}
+
+.caret {
+  position: absolute;
+  top: 10%;
+  left: 100%;
+  width: 2px;
+  height: 80%;
+  background: #0866ff;
+}
+
+.found {
+  margin-top: 14px;
+}
+
+.account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.account img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.account small {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.tap {
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  background: rgba(8, 102, 255, 0.45);
+  opacity: 0;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.products img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .search {
+    animation: open var(--loop) ease-in-out var(--start) infinite;
+  }
+
+  .typed {
+    animation: type var(--loop) steps(var(--letters)) var(--start) infinite;
+  }
+
+  .caret {
+    animation: caret var(--loop) steps(var(--letters)) var(--start) infinite;
+  }
+
+  .found {
+    animation: found var(--loop) ease-out var(--start) infinite;
+  }
+
+  .tap {
+    animation: tap var(--loop) ease-out var(--start) infinite;
+  }
+}
+
+@keyframes open {
+  0%, 40% { visibility: visible; opacity: 1; transform: none; }
+  45% { visibility: hidden; opacity: 0; transform: scale(1.18); }
+  46%, 95% { visibility: hidden; opacity: 0; transform: none; }
+  98%, 100% { visibility: visible; opacity: 1; transform: none; }
+}
+
+@keyframes type {
+  0%, 4% { clip-path: inset(0 100% 0 0); }
+  24%, 90% { clip-path: inset(0); }
+  90.01%, 100% { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes caret {
+  0%, 4% { left: 0; }
+  24%, 90% { left: 100%; }
+  90.01%, 100% { left: 0; }
+}
+
+@keyframes found {
+  0%, 24% { opacity: 0; transform: translateY(14px); }
+  28%, 90% { opacity: 1; transform: none; }
+  90.01%, 100% { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes tap {
+  0%, 34% { opacity: 0; transform: scale(1.5); }
+  36% { opacity: 1; transform: scale(0.8); }
+  40%, 100% { opacity: 0; transform: scale(1.3); }
+}
+
 /* Swipe through the phones on small screens. */
 @media (max-width: 860px) {
   .section {

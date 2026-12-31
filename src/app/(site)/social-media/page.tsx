@@ -4,17 +4,22 @@ import Link from "next/link";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { MouseEffects } from "@/components/MouseEffects";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { SocialPhone } from "@/components/SocialPhone";
 import { PortfolioFilter, PortfolioGrid, PortfolioProvider } from "@/components/Portfolio";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
 import { SocialShowcase } from "@/components/SocialShowcase";
 
+export const metadata = pageMetadata("/social-media");
+
 export default function SocialMediaPage() {
   return (
     <PortfolioProvider variant="social">
       <PageStyle name="social-media" />
+      <PageSchema path="/social-media" />
       <PageStyle name="social-media-2" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       <section className="hero-section">

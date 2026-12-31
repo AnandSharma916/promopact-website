@@ -1,32 +1,29 @@
-"use client";
+import { Children, isValidElement, type ReactNode } from "react";
+import { FaqAccordion } from "./FaqAccordion";
+import { FaqSchema } from "./JsonLd";
 
-import { createContext, use, useId, useState, type ReactNode } from "react";
+export { FaqItem } from "./FaqAccordion";
 
-const FaqContext = createContext<{
-  openId: string | null;
-  toggle: (id: string) => void;
-} | null>(null);
+const childrenOf = (node: ReactNode) =>
+  isValidElement<{ children?: ReactNode }>(node) ? Children.toArray(node.props.children) : [];
 
-/** Accordion container: only one question is open at a time. */
+const textOf = (node: ReactNode): string =>
+  typeof node === "string" || typeof node === "number"
+    ? String(node)
+    : childrenOf(node).map(textOf).join("");
+
+const clean = (node: ReactNode) => textOf(node).replace(/\s+/g, " ").trim();
+
+/** Accordion of <FaqItem>s, each holding a question and an answer. Also lists them for search engines. */
 export function FaqGroup({ children }: { children: ReactNode }) {
-  const [openId, setOpenId] = useState<string | null>(null);
-  const toggle = (id: string) => setOpenId((open) => (open === id ? null : id));
+  const faqs = Children.toArray(children).map((item) => {
+    const [question, answer] = childrenOf(item);
+    return { q: clean(question), a: clean(answer) };
+  });
   return (
-    <FaqContext value={{ openId, toggle }}>
-      <div className="faq-container">{children}</div>
-    </FaqContext>
-  );
-}
-
-export function FaqItem({ children }: { children: ReactNode }) {
-  const id = useId();
-  const faq = use(FaqContext);
-  return (
-    <div
-      className={faq?.openId === id ? "faq-item active" : "faq-item"}
-      onClick={() => faq?.toggle(id)}
-    >
-      {children}
-    </div>
+    <>
+      <FaqSchema faqs={faqs} />
+      <FaqAccordion>{children}</FaqAccordion>
+    </>
   );
 }

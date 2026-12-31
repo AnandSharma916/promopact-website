@@ -1,11 +1,16 @@
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { SectionSpy } from "@/components/SectionSpy";
+
+export const metadata = pageMetadata("/refund-policy");
 
 export default function RefundPolicyPage() {
   return (
     <>
       <PageStyle name="refund-policy" />
+      <PageSchema path="/refund-policy" />
       <main>
         <aside>
           <div className="sidebar-nav">

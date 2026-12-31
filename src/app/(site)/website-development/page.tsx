@@ -5,17 +5,22 @@ import { FaqGroup, FaqItem } from "@/components/Faq";
 import { MouseEffects } from "@/components/MouseEffects";
 import { DeviceMockup } from "@/components/DeviceMockup";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { PortfolioFilter, PortfolioGrid, PortfolioProvider } from "@/components/Portfolio";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
 import { VideoCarousel } from "@/components/VideoCarousel";
 import { clientSite } from "@/lib/clients";
 
+export const metadata = pageMetadata("/website-development");
+
 export default function WebsiteDevelopmentPage() {
   return (
     <PortfolioProvider variant="web">
       <PageStyle name="website-development" />
+      <PageSchema path="/website-development" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       {/* 1. HERO */}
       <section className="hero-section">

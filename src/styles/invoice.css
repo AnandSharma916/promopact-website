@@ -368,3 +368,21 @@ body {
         box-sizing: border-box;
     }
 }
+
+/* Phones: readable terms in one column, and inputs large enough that iPhones do not zoom in. */
+@media screen and (max-width: 600px) {
+    body { padding: 10px; }
+    .invoice input, .invoice select, .invoice textarea, #service-controls :is(input, select) {
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+    .terms-grid { flex-direction: column; }
+    .terms-title { font-size: 13px; }
+    .section-badge { font-size: 12.5px; }
+    .terms-page p { font-size: 12px !important; } /* one line has an inline size */
+    .terms-section, .sub-title { font-size: 12px; line-height: 1.5; }
+}
+@media screen and (min-width: 601px) and (max-width: 1023px) {
+    .invoice input, .invoice select { font-size: 16px; }
+}

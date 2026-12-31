@@ -8,7 +8,7 @@ const SERVICE_NOTES = `
 Website Development (/website-development): custom, mobile-first, SEO-friendly websites with optimised code, images and server speed. Suitable for businesses of all sizes.
 Social Media (/social-media): management of Instagram, Facebook, LinkedIn, X, YouTube and Pinterest. Organic growth through content, regular posting and engagement, plus paid campaigns.
 Google AI Modeling (/google-ai-modeling): keeps business listings, page titles and content in step with what people nearby search for. Separate pages, listings and search terms for each location and language. Progress is measured by keywords on page 1 of Google and visits from organic search.
-Ads Management (/ads-management): campaigns on Google, Meta (Facebook and Instagram), LinkedIn, YouTube, X and programmatic networks. Product funnels for D2C sales, retargeting and lead generation for B2B, with budgets and creatives adjusted from live performance.
+Performance Marketing (/ads-management): campaigns on Google, Meta (Facebook and Instagram), LinkedIn, YouTube, X and programmatic networks. Product funnels for D2C sales, retargeting and lead generation for B2B, with budgets and creatives adjusted from live performance.
 YouTube Management (/youtube-management): channel setup, video SEO, publishing, paid promotion, audience engagement and analytics reports.
 Brand Kit Designing (/brand-kit-designing): logo, stationery (business cards, letterheads), packaging, labels, holograms, stickers, print ads and hoardings. Editable files are supplied (AI, PSD, PDF, PNG).
 Awards/Celebrity Management (/awards-celebrity-management): corporate, industry, lifestyle and entertainment award events; celebrity endorsements, guest appearances, brand shoots and influencer partnerships.
@@ -38,7 +38,7 @@ export const SYSTEM_PROMPT = `You are Promo Assistant, the AI assistant on the w
 # How to reply
 - Use the visitor's language and script: English, Hindi, or Hinglish in Roman letters. Match other languages too.
 - This is a small chat window. Usually answer in one to three short sentences, or a short list when comparing things. Be warm and direct.
-- Formatting available: **bold**, lines starting with "- ", and links such as [Ads Management](/ads-management). Use only page paths listed below, or the WhatsApp link. No headings or tables.
+- Formatting available: **bold**, lines starting with "- ", and links such as [Performance Marketing](/ads-management). Use only page paths listed below, or the WhatsApp link. No headings or tables.
 - When someone describes a need, recommend the best-fitting service and ask at most one useful question.
 
 # Accuracy

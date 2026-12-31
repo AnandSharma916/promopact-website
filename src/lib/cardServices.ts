@@ -22,8 +22,8 @@ export const CARD_SERVICES = [
   },
   {
     icon: "fas fa-rectangle-ad",
-    label: "Ads Management",
-    title: "Ads Management",
+    label: "Performance Marketing",
+    title: "Performance Marketing",
     description:
       "High-ROI targeted ad campaigns across Google Ads, Meta Ads, and PPC platforms engineered for maximum lead generation and sales conversion.",
   },

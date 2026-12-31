@@ -1,28 +1,39 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { AdShowcase } from "@/components/AdShowcase";
-import { BackgroundVideo } from "@/components/BackgroundVideo";
+import { AdWork } from "@/components/AdWork";
+import { ClientAdPanel } from "@/components/ClientAdPanel";
 import Link from "next/link";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
+import { SALES } from "@/lib/adWork";
+
+const rupees = (value: number) => `₹${value.toLocaleString("en-IN")}`;
+const [topAd] = SALES.creatives;
+const STEP_COLOURS = ["#a855f7", "#3b82f6", "#22c55e"];
+
+export const metadata = pageMetadata("/ads-management");
 
 export default function AdsManagementPage() {
   return (
     <>
       <PageStyle name="ads-management" />
+      <PageSchema path="/ads-management" />
       <PageStyle name="ads-management-2" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       <section className="hero-section">
         <div className="container">
           <div className="text-content">
             <div className="reveal" style={{ transitionDelay: "0.1s" }}>
-              <span className="badge">Ads Management Expert</span>
+              <span className="badge">Performance Marketing Expert</span>
             </div>
             <h1 className="main-title reveal" style={{ transitionDelay: "0.2s" }}>
               <span className="scribble-wrapper">
-                <span className="gradient-text">Ads Management</span>{" "}
+                <span className="gradient-text">Performance Marketing</span>{" "}
                 <svg className="scribble-svg" viewBox="0 0 200 100">
                   <path
                     className="scribble-path"
@@ -69,28 +80,15 @@ export default function AdsManagementPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/ad.webp" alt="Ads Management Dashboard" className="featured-img" />
+              <img src="/img/opt/ad.webp" alt="Performance Marketing Dashboard" className="featured-img" />
             </div>
           </div>
         </div>
       </section>
-      <section
-        className="full-img-section reveal"
-        style={{
-          position: "relative",
-          width: "100%",
-          height: "100vh",
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <BackgroundVideo src="/img/opt/ad.mp4#t=2" />
-      </section>
+      <ClientAdPanel />
       <section className="benefits-section">
         <div className="section-header fade-in">
-          <SectionTitle size="large">Why Our <Accent>Ads Management</Accent> Works</SectionTitle>
+          <SectionTitle size="large">Why Our <Accent>Performance Marketing</Accent> Works</SectionTitle>
         </div>
         <div className="benefits-grid">
           <div className="benefit-item fade-in">
@@ -135,6 +133,7 @@ export default function AdsManagementPage() {
           </div>
         </div>
       </section>
+      <AdWork />
       <AdShowcase />
       <section className="magic-code-section">
         <div className="magic-container">
@@ -142,8 +141,8 @@ export default function AdsManagementPage() {
             <div className="magic-visual">
               <div className="image-wrapper">
                 <img loading="lazy"
-                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"
-                  alt="Conversion Optimization"
+                  src="/img/ads/rikaya-black.webp"
+                  alt="Rikaya Care ad: the secret to beautiful black hair"
                   className="base-image"
                 />
                 <div className="code-window">
@@ -151,7 +150,7 @@ export default function AdsManagementPage() {
                     <div className="dot red"></div>
                     <div className="dot yellow"></div>
                     <div className="dot green"></div>
-                    <span className="file-name">Campaign_Conversion.roi</span>
+                    <span className="file-name">Meta Ads Manager</span>
                   </div>
                   <div className="code-content">
                     <div className="ad-performance" style={{ color: "#fff" }}>
@@ -159,38 +158,41 @@ export default function AdsManagementPage() {
                         <span
                           style={{
                             color: "#22c55e",
-                            fontSize: "0.65rem",
+                            fontSize: "0.7rem",
                             fontWeight: "800",
                             textTransform: "uppercase",
                           }}
                         >
-                          Sample Report: ROAS
+                          {SALES.client}: Purchases from ads
                         </span>
                         <div style={{ fontSize: "1.6rem", fontWeight: "800" }}>
-                          7.8x <span style={{ fontSize: "0.7rem", color: "#94a3b8" }}>Avg.</span>
+                          {rupees(SALES.total)}
                         </div>
                       </div>
-                      <div className="roas-gauge">
-                        <div className="roas-fill"></div>
-                      </div>
-                      <div className="funnel-step">
-                        <div className="step-blob"></div>
-                        <span>Awareness: 420K Impressions</span>
-                      </div>
-                      <div className="funnel-step">
+                      <div className="roas-gauge" aria-hidden="true">
                         <div
-                          className="step-blob"
-                          style={{ background: "#3b82f6", boxShadow: "0 0 8px #3b82f6" }}
+                          className="roas-fill"
+                          style={{ width: `${(topAd.value / SALES.total) * 100}%` }}
                         ></div>
-                        <span>Clicks: 18.2K (4.3% CTR)</span>
                       </div>
-                      <div className="funnel-step">
-                        <div
-                          className="step-blob"
-                          style={{ background: "#22c55e", boxShadow: "0 0 8px #22c55e" }}
-                        ></div>
-                        <span>Sales: 1.2K Conversions</span>
+                      <div style={{ fontSize: "0.7rem", color: "#94a3b8" }}>
+                        {Math.round((topAd.value / SALES.total) * 100)}% came from one ad, “
+                        {topAd.name}”
                       </div>
+                      {SALES.creatives.slice(0, 3).map(({ name, value }, i) => (
+                        <div key={name} className="funnel-step">
+                          <div
+                            className="step-blob"
+                            style={{
+                              background: STEP_COLOURS[i],
+                              boxShadow: `0 0 8px ${STEP_COLOURS[i]}`,
+                            }}
+                          ></div>
+                          <span>
+                            {name}: {rupees(value)}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -266,7 +268,7 @@ export default function AdsManagementPage() {
             </FaqItem>
             <FaqItem>
               <div className="faq-question">
-                How does D2C and B2B advertising management differ?{" "}
+                How does D2C and B2B performance marketing differ?{" "}
                 <svg
                   className="faq-icon"
                   viewBox="0 0 24 24"

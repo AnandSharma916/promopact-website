@@ -3,8 +3,10 @@ import { RANKINGS, TRAFFIC } from "@/lib/seo";
 import styles from "./BrandTrack.module.css";
 
 /** Posts designed for social media clients, from public/img/social-work. */
-const POSTS = [1, 2, 3].flatMap((n) =>
-  ["light-hut", "mediplus", "x-guard", "apl"].map((client) => `/img/social-work/${client}-${n}.webp`),
+const POSTS = [1, 2, 3, 4].flatMap((n) =>
+  ["light-hut", "mediplus", "x-guard"].map(
+    (client) => `/img/social-work/${client}-${client === "light-hut" && n === 1 ? 5 : n}.webp`,
+  ),
 );
 
 /** Client websites, from public/img/work. */
@@ -30,7 +32,7 @@ const picture = (src: string, className: string) => (
 const TRACKS: Record<"social" | "websites" | "seo", ReactNode[]> = {
   social: POSTS.map((src) => picture(src, styles.post)),
   websites: WEBSITES.map((file) => picture(`/img/work/${file}.webp`, styles.website)),
-  // Page 1 growth of SEO clients, with an analytics report after every fourth card.
+  // Page 1 growth of SEO clients, with an analytics report after every fourth card and the last one.
   seo: RANKINGS.flatMap(({ name, before, after }, i) => {
     const card = (
       <div key={name} className={styles.seo} style={{ background: SEO_COLORS[i % SEO_COLORS.length] }}>
@@ -41,7 +43,7 @@ const TRACKS: Record<"social" | "websites" | "seo", ReactNode[]> = {
         <strong>keywords on page 1 of Google</strong>
       </div>
     );
-    const report = i % 4 === 3 && TRAFFIC[(i - 3) / 4];
+    const report = (i % 4 === 3 || i === RANKINGS.length - 1) && TRAFFIC[Math.floor(i / 4)];
     return report ? [card, picture(`/img/seo/${report.file}.webp`, styles.website)] : [card];
   }),
 };

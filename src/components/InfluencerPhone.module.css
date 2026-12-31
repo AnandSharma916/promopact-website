@@ -1,0 +1,209 @@
+/* Sizes are in cqw, so the whole mockup scales with its column. */
+.stage {
+  --turn: 3.5s;
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+}
+
+.glow {
+  position: absolute;
+  inset: 9cqw 7cqw;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffc2da, #dcb8f7);
+}
+
+.phone {
+  position: absolute;
+  top: 0;
+  left: 27cqw;
+  width: 46cqw;
+  height: 96cqw;
+  padding: 1.5cqw;
+  border-radius: 7.5cqw;
+  background: #15171c;
+  box-shadow:
+    inset 0 0 0 0.4cqw #5b606b,
+    0 5cqw 9cqw rgba(74, 20, 90, 0.32);
+  rotate: -4deg;
+  animation: drift 5s ease-in-out infinite alternate;
+}
+
+.screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6cqw;
+  background: #14281c;
+  color: #fff;
+}
+
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(10, 5, 14, 0.4), transparent 16%, transparent 66%, rgba(10, 5, 14, 0.8));
+}
+
+.stage .slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  opacity: 0;
+  animation: slide calc(4 * var(--turn)) linear calc((var(--i) - 4) * var(--turn)) infinite;
+}
+
+.bars {
+  position: absolute;
+  z-index: 2;
+  top: 3.6cqw;
+  right: 4cqw;
+  left: 4cqw;
+  display: flex;
+  gap: 1cqw;
+}
+
+.bars span {
+  flex: 1;
+  height: 0.7cqw;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.bars span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fill calc(4 * var(--turn)) linear calc((var(--i) - 4) * var(--turn)) infinite;
+}
+
+.actions {
+  position: absolute;
+  z-index: 2;
+  right: 3cqw;
+  bottom: 42cqw;
+  display: grid;
+  gap: 4cqw;
+  justify-items: center;
+  font-size: 4.2cqw;
+  filter: drop-shadow(0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.5));
+}
+
+.actions i:first-child {
+  color: #ff3d7f;
+  animation: beat 1.75s ease-in-out infinite;
+}
+
+.brand {
+  position: absolute;
+  z-index: 2;
+  bottom: 4.5cqw;
+  left: 4cqw;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+
+.stage .brand img {
+  width: 8.5cqw;
+  height: 8.5cqw;
+  border: 0.4cqw solid #fff;
+  border-radius: 50%;
+}
+
+.stage strong,
+.stage small {
+  display: block;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.brand strong { font-size: 3.1cqw; }
+.brand small { font-size: 2.3cqw; }
+
+.creator {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  padding: 2cqw 3.4cqw 2cqw 2cqw;
+  border-radius: 4cqw;
+  background: #fff;
+  color: #2a0a33;
+  box-shadow: 0 2.6cqw 6cqw rgba(42, 10, 51, 0.24);
+  animation: drift 4s ease-in-out infinite alternate-reverse;
+}
+
+.creator:nth-child(3) { top: 17cqw; left: 0; }
+.creator:nth-child(4) { right: 0; bottom: 25cqw; animation-duration: 3.4s; }
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 9.5cqw;
+  height: 9.5cqw;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e91e63, #8e24aa);
+  color: #fff;
+  font-size: 4cqw;
+}
+
+.creator strong { font-size: 3cqw; }
+.creator small { color: #6b5671; font-size: 2.4cqw; }
+
+.hearts i {
+  position: absolute;
+  z-index: 2;
+  bottom: 20cqw;
+  left: calc(77cqw + var(--i) * 3.6cqw);
+  color: #e91e63;
+  font-size: calc(3cqw + var(--i) * 0.6cqw);
+  opacity: 0;
+  animation: rise 5s ease-out calc(var(--i) * -1s) infinite;
+}
+
+.hearts i:nth-child(even) { color: #8e24aa; }
+
+@keyframes drift {
+  from { translate: 0 1.1cqw; }
+  to { translate: 0 -1.1cqw; }
+}
+
+/* A picture stays until the next one has faded in over it. */
+@keyframes slide {
+  0% { opacity: 0; transform: scale(1.08); }
+  4%, 25% { opacity: 1; }
+  29%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes fill {
+  0% { transform: scaleX(0); }
+  25%, 99% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+@keyframes beat {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: scale(1.25); }
+}
+
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-58cqw) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * { animation: none !important; }
+  .stage .slide:first-child { opacity: 1; }
+}

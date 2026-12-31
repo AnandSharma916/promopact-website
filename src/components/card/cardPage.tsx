@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPerson } from "@/lib/people";
+import { SITE_URL } from "@/lib/pages";
 import { DigitalCard, type CardView } from "./DigitalCard";
 
 type Props = { params: Promise<{ person: string }> };
@@ -18,7 +19,12 @@ export function cardPage(view: CardView, title: string) {
     if (!person) return {};
     const icon = `/${person.slug}/img/${person.favicon}`;
     return {
+      metadataBase: new URL(SITE_URL),
       title: `${person.name} | ${title}`,
+      description: `${person.name}, ${person.designation} at Promopact Marketing India Pvt Ltd. Contact details and services.`,
+      alternates: { canonical: view === "profile" ? `/${person.slug}` : `/${person.slug}/${view}` },
+      // The other views repeat the same content for every person, so only the profile is listed.
+      ...(view !== "profile" && { robots: { index: false, follow: true } }),
       icons: { icon, shortcut: icon, apple: icon },
     };
   }

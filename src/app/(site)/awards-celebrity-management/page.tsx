@@ -3,14 +3,19 @@ import { BackgroundVideo } from "@/components/BackgroundVideo";
 import Link from "next/link";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
+
+export const metadata = pageMetadata("/awards-celebrity-management");
 
 export default function AwardsCelebrityManagementPage() {
   return (
     <>
       <PageStyle name="awards-celebrity-management" />
+      <PageSchema path="/awards-celebrity-management" />
       <PageStyle name="awards-celebrity-management-2" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       <section className="hero-section">
@@ -165,7 +170,7 @@ export default function AwardsCelebrityManagementPage() {
                         <span
                           style={{
                             color: "#94a3b8",
-                            fontSize: "0.65rem",
+                            fontSize: "0.7rem",
                             textTransform: "uppercase",
                           }}
                         >
@@ -178,14 +183,14 @@ export default function AwardsCelebrityManagementPage() {
                       </div>
                       <div className="press-metric">
                         <div>
-                          <span style={{ display: "block", fontSize: "0.5rem" }}>
+                          <span style={{ display: "block", fontSize: "0.7rem" }}>
                             PRESS OUTLETS
                           </span>
                           <strong>140+ Sites</strong>
                         </div>
                         <div>
                           <span
-                            style={{ display: "block", fontSize: "0.5rem", textAlign: "right" }}
+                            style={{ display: "block", fontSize: "0.7rem", textAlign: "right" }}
                           >
                             SENTIMENT
                           </span>

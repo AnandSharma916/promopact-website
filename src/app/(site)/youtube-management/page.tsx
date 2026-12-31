@@ -3,15 +3,21 @@ import { BackgroundVideo } from "@/components/BackgroundVideo";
 import Link from "next/link";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { HelpCard } from "@/components/HelpCard";
+import { PageSchema } from "@/components/JsonLd";
 import { PageStyle } from "@/components/PageStyle";
+import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
-import { YouTubeConcepts } from "@/components/YouTubeConcepts";
+import { YouTubeChannels } from "@/components/YouTubeChannels";
+import { CHANNEL_STATS } from "@/lib/youtube";
+
+export const metadata = pageMetadata("/youtube-management");
 
 export default function YoutubeManagementPage() {
   return (
     <>
       <PageStyle name="youtube-management" />
+      <PageSchema path="/youtube-management" />
       <PageStyle name="youtube-management-2" />
       <div id="glowCircle" className="bg-gradient-circle"></div>
       <section className="hero-section">
@@ -143,28 +149,30 @@ export default function YoutubeManagementPage() {
           </div>
         </div>
       </section>
-      <YouTubeConcepts />
+      <YouTubeChannels />
       <section className="magic-code-section">
         <div className="magic-container">
           <div className="magic-grid">
             <div className="magic-visual">
               <div className="image-wrapper">
                 <img loading="lazy"
-                  src="/img/opt/reach.webp"
-                  alt="Professional Video Production"
+                  src="/img/youtube/jb-microscope-channel.webp"
+                  alt="JB Microscope YouTube channel page"
                   className="base-image"
+                  style={{ objectFit: "cover", objectPosition: "left top" }}
                 />
                 <div className="code-window">
                   <div className="window-header" style={{ background: "#282828" }}>
                     <div className="dot red"></div>
                     <div className="dot yellow"></div>
                     <div className="dot green"></div>
-                    <span className="file-name">Channel_Growth.analytics</span>
+                    <span className="file-name">YouTube, {CHANNEL_STATS.period}</span>
                   </div>
                   <div className="code-content" style={{ background: "#0f0f0f" }}>
                     <div className="yt-stats" style={{ color: "#fff" }}>
                       <div className="live-indicator">
-                        <div className="red-dot"></div>Sample Dashboard
+                        <div className="red-dot"></div>
+                        {CHANNEL_STATS.client}
                       </div>
                       <div
                         style={{
@@ -174,38 +182,41 @@ export default function YoutubeManagementPage() {
                         }}
                       >
                         <div>
-                          <span style={{ color: "#94a3b8", fontSize: "0.65rem" }}>
-                            Watch Time (Hrs)
+                          <span style={{ color: "#94a3b8", fontSize: "0.7rem" }}>
+                            Subscribers
                           </span>
                           <div style={{ fontSize: "1.4rem", fontWeight: "800" }}>
-                            42.8K{" "}
-                            <span style={{ color: "#22c55e", fontSize: "0.7rem" }}>↑ 18%</span>
+                            {CHANNEL_STATS.subscribers}
                           </div>
                         </div>
                         <div style={{ textAlign: "right" }}>
-                          <span style={{ color: "#94a3b8", fontSize: "0.65rem" }}>CTR</span>
-                          <div style={{ fontSize: "1.4rem", fontWeight: "800" }}>9.2%</div>
+                          <span style={{ color: "#94a3b8", fontSize: "0.7rem" }}>Videos</span>
+                          <div style={{ fontSize: "1.4rem", fontWeight: "800" }}>
+                            {CHANNEL_STATS.videos}
+                          </div>
                         </div>
                       </div>
                       <span
-                        style={{ color: "#94a3b8", fontSize: "0.6rem", textTransform: "uppercase" }}
+                        style={{ color: "#94a3b8", fontSize: "0.7rem", textTransform: "uppercase" }}
                       >
-                        Subscribers Growth Curve
+                        Views on popular Shorts
                       </span>
-                      <div className="subscriber-chart">
-                        <div className="chart-bar" style={{ height: "30%" }}></div>
-                        <div className="chart-bar" style={{ height: "45%" }}></div>
-                        <div className="chart-bar" style={{ height: "40%" }}></div>
-                        <div className="chart-bar" style={{ height: "65%" }}></div>
-                        <div
-                          className="chart-bar"
-                          style={{
-                            height: "90%",
-                            background: "#fff",
-                            boxShadow: "0 0 10px #ef4444",
-                          }}
-                        ></div>
-                      </div>
+                      {CHANNEL_STATS.shorts.map(({ name, views, label }) => (
+                        <div key={name} style={{ marginTop: "8px", fontSize: "0.7rem" }}>
+                          <div style={{ display: "flex", justifyContent: "space-between" }}>
+                            <span>{name}</span>
+                            <strong>{label}</strong>
+                          </div>
+                          <div
+                            className="chart-bar"
+                            aria-hidden="true"
+                            style={{
+                              height: "4px",
+                              width: `${(views / CHANNEL_STATS.shorts[0].views) * 100}%`,
+                            }}
+                          ></div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>

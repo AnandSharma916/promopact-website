@@ -1,0 +1,58 @@
+/* Three tubes share one 9s loop, 3s each. */
+.tubes {
+  display: grid;
+}
+
+.tubes img {
+  grid-area: 1 / 1;
+}
+
+/* The first tube always stays underneath; the others fade in over it. */
+.tubes img + img {
+  opacity: 0;
+  animation: show 9s ease-in-out calc(var(--step) * 3s) infinite backwards;
+}
+
+.shade {
+  animation: pick 9s ease-in-out calc(var(--step) * 3s) infinite backwards;
+}
+
+.logo {
+  animation: hop 3s ease-in-out calc(var(--step) * 0.25s) infinite;
+}
+
+.window {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Stays until the next tube has fully covered it, so the first never shows through. */
+@keyframes show {
+  0% { opacity: 0; }
+  8%, 42% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pick {
+  0% { scale: 1; box-shadow: 0 0 0 0 transparent; }
+  8%, 32% { scale: 1.2; box-shadow: 0 0 0 2px #deb268; }
+  40%, 100% { scale: 1; box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes hop {
+  0%, 40%, 100% { translate: 0 0; }
+  20% { translate: 0 -7px; }
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tubes img + img,
+  .shade,
+  .logo,
+  .window {
+    animation: none;
+  }
+}

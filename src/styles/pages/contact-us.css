@@ -343,8 +343,12 @@ body {
     .ct-services span { padding: 8px 13px; font-size: 0.88rem; }
     .ct-form-card .ct-button { width: 100%; justify-content: center; }
 }
+/* reCAPTCHA is always 304px wide, so it is scaled to fit inside the form card. */
 @media (max-width: 400px) {
-    .captcha-group .g-recaptcha { transform: scale(0.95); }
+    .captcha-group .g-recaptcha { width: 304px; transform: scale(0.9); }
+}
+@media (max-width: 359px) {
+    .captcha-group .g-recaptcha { transform: scale(0.76); }
 }
 @media (prefers-reduced-motion: reduce) {
     .ct-ring-inner, .ct-plane, .ct-dot { animation-play-state: paused; }

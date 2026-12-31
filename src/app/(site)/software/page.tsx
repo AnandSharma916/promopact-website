@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { PageSchema } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { Mockup } from "@/components/software/Mockup";
@@ -7,15 +8,12 @@ import { SOFTWARE } from "@/lib/software";
 import { SoftwareCards } from "@/components/software/SoftwareCards";
 import styles from "./software.module.css";
 
-export const metadata: Metadata = {
-  title: "Business Software: CRM, ERP, AI Chatbot & More | Promopact Marketing",
-  description:
-    "CRM, ERP, AI chatbot, WhatsApp automation, HRMS and mobile apps designed around the way your business works.",
-};
+export const metadata = pageMetadata("/software");
 
 export default function SoftwarePage() {
   return (
     <main className={styles.page}>
+      <PageSchema path="/software" />
       <section className={styles.hero}>
         <div className={styles.glow}></div>
         <div className={styles.heroGrid}>

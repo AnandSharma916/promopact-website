@@ -87,21 +87,23 @@ export function Hero() {
       <div className="hx-copy">
         <h1 aria-label="Get your brand online, found, followed and remembered.">
           <span className="hx-line" aria-hidden="true">
-            <span className="hx-rise">Get your brand</span>
+            <span className="hx-rise">Get your brand </span>
           </span>
           <span className="hx-line" aria-hidden="true">
             <span className="hx-rise hx-words">
               {SERVICES.map((s, i) => (
                 <span key={s.word} className={state(i)}>
-                  {s.word}
+                  {s.word}{" "}
                 </span>
               ))}
             </span>
           </span>
         </h1>
         <div className="hx-side hx-fade">
-          <p>
-            Websites, social media, ads and branding, planned and run by one team.
+          <p className="hx-tagline">
+            Don&apos;t chase customers.
+            <br />
+            Make them chase you.
           </p>
           <div className="hx-actions">
             <Link href="/contact-us" className="hx-btn">

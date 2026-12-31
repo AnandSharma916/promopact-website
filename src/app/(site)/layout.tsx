@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { ChatWidget } from "@/components/ChatWidget";
 import { Footer } from "@/components/Footer";
+import { OrganizationSchema } from "@/components/JsonLd";
 import { Header } from "@/components/Header";
 import { SocialSidebar } from "@/components/SocialSidebar";
+import { SITE_URL } from "@/lib/pages";
 import "@/styles/site.css";
 import "@/styles/social-sidebar.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
@@ -11,6 +13,7 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 const GA_ID = "G-LNN93P731V";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Promopact Marketing",
   verification: { google: "jLPbY_wf_Lrg_2tU4hxEDvvilKHjJbdSXo4xn4G5EwE" },
 };
@@ -24,6 +27,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
           precedence="default"
         />
+        <OrganizationSchema />
         <Header />
         {children}
         <Footer />
@@ -38,10 +42,8 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_ID}');`}
         </Script>
-        <Script
-          src="https://embed.tawk.to/69ba3cd0f1726d1c37ece968/1jjvnr4lq"
-          crossOrigin="anonymous"
-        />
+        {/* No crossOrigin: Tawk.to sometimes omits the CORS header, which would block the chat. */}
+        <Script src="https://embed.tawk.to/69ba3cd0f1726d1c37ece968/1jjvnr4lq" />
       </body>
     </html>
   );

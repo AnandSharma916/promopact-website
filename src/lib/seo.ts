@@ -17,7 +17,6 @@ export type RankingResult = {
 export const RANKINGS: RankingResult[] = [
   { name: "KEI Heaters", tracked: 810, before: 0, after: 545 },
   { name: "Atal Hose", tracked: 693, before: 84, after: 534 },
-  { name: "APL Print Pack", tracked: 600, before: 172, after: 433 },
   { name: "Anamika Engineering", tracked: 432, before: 78, after: 334 },
   { name: "AIPH Playing Cards", tracked: 400, before: 32, after: 332 },
   { name: "SB Machinery", tracked: 297, before: 0, after: 284 },
@@ -30,7 +29,6 @@ export const PAGE_ONE_SEARCHES = [
   { search: "IV cannula in Brazil", client: "Mediplus India" },
   { search: "Headlights manufacturer in Sri Lanka", client: "Kinny" },
   { search: "Tube axial fans manufacturer in Delhi", client: "Fan Air India" },
-  { search: "Masking tape supplier in Kanpur", client: "APL Print Pack" },
   { search: "Clicker machine manufacturer in Delhi", client: "SB Machinery" },
   { search: "Hose cutting machine exporters in Noida", client: "Atal Hose" },
 ];

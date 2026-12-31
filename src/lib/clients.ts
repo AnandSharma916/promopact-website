@@ -28,6 +28,7 @@ const site = (file: string): Screens => ({
 /** Client websites shown on /website-development. */
 export const WEBSITE_CLIENTS: ClientProject[] = [
   { category: "automotive", industry: "Auto Parts", name: "Autologic Industries", tint: "#dc2626", desc: "Clutch kits and precision parts for two and three wheelers.", url: "https://autologicindustries.com/", screens: site("autologic") },
+  { category: "industrial", industry: "Playing Cards", name: "A India Print House", tint: "#c02125", desc: "Custom playing cards, promotional decks and educational cards.", url: "https://a-print-house-promopact.vercel.app/", screens: site("a-india-print-house") },
   { category: "industrial", industry: "Kitchen Equipment", name: "Jyoti Equipments", tint: "#b91c1c", desc: "Commercial kitchen equipment for hotels and restaurants.", url: "https://jyotiequipments.com/", screens: site("jyoti-equipment") },
   { category: "industrial", industry: "Kitchen Chimneys", name: "ASVA India", tint: "#1f6b63", desc: "Kitchen chimneys and vacuum cleaners, made for other brands too.", url: "https://www.asvaindia.co.in/", screens: site("asva") },
   { category: "industrial", industry: "Decorative Lighting", name: "Light-Hut", tint: "#dc2626", desc: "Chandeliers, pendants, wall lamps and outdoor lights.", url: "https://www.lighthutdecorative.in/", screens: site("light-hut") },
@@ -54,7 +55,6 @@ export const SOCIAL_CLIENTS: ClientProject[] = [
   { category: "industrial", industry: "Microscopes", name: "JB Microscope", tint: "#1d4ed8", desc: "Digital and PCB inspection microscopes.", url: "https://jbmicroscope.com/", screens: site("jb-microscope") },
   { category: "automotive", industry: "Paint Protection Film", name: "X-Guard PPFilm", tint: "#e11d48", desc: "Paint protection film for vehicles.", url: "https://xguardppf.com/", screens: site("x-guard") },
   { category: "healthcare", industry: "Medical Devices", name: "Mediplus India", tint: "#14213d", desc: "I.V. cannulas, blood collection and healthcare products.", url: "https://www.mediplusindialtd.com/", screens: site("mediplus") },
-  { category: "industrial", industry: "Adhesive Tapes", name: "APL Print Pack", tint: "#eab308", desc: "BOPP, masking and hot melt tapes and packing films.", url: "https://apladhesivetape.com/", screens: site("apl") },
   { category: "industrial", industry: "Decorative Lighting", name: "Light-Hut", tint: "#dc2626", desc: "Chandeliers, pendants, wall lamps and outdoor lights.", url: "https://www.lighthutdecorative.in/", screens: site("light-hut") },
   { category: "industrial", industry: "Switchgear", name: "S-Esco Switch Gears", tint: "#ea3a2f", desc: "MCBs, changeover switches, busbar chambers and panel accessories.", url: "https://www.s-escoelectricals.com/", screens: site("s-esco") },
 ];

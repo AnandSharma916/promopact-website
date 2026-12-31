@@ -336,3 +336,6 @@
         .about-mission-wrap { padding: 36px 26px; }
     }
     @media (prefers-reduced-motion: reduce) { .about-cta-icons i { animation: none; } }
+
+    /* The texts slide in from the side, which must not widen the page. */
+    .feature-section { overflow-x: clip; }
