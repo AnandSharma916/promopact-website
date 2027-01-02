@@ -121,6 +121,16 @@
     50% { translate: 0 -4px; }
 }
 
+.social-icon.mail {
+    background: #ea4335;
+    color: #fff;
+}
+
+.social-sidebar-left {
+    left: 16px;
+    right: auto;
+}
+
 /* WhatsApp sends out a soft ring to invite a chat. */
 .social-icon.whatsapp::before {
     content: '';
