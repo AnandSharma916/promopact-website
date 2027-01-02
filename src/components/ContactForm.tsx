@@ -83,11 +83,27 @@ export function ContactForm({ compact = false, service = "" }: { compact?: boole
 
     setSending(true);
     try {
-      const res = await fetch("/api/contact", { method: "POST", body: new FormData(form) });
+      const formData = new FormData(form);
+      const res = await fetch("/api/contact", { method: "POST", body: formData });
       const data: { status: string; message: string } = await res.json();
       const ok = data.status === "success";
       setToast({ message: data.message, type: ok ? "success" : "error" });
-      if (ok) form.reset();
+      if (ok) {
+        const text = [
+          `Name: ${formData.get("name") ?? ""}`,
+          `Company: ${formData.get("companyName") ?? ""}`,
+          `Email: ${formData.get("email") ?? ""}`,
+          `Mobile: ${formData.get("mobile") ?? ""}`,
+          `Service: ${formData.get("productService") ?? ""}`,
+          `Message: ${formData.get("message") ?? ""}`,
+        ].join("\n");
+        window.open(
+          `https://wa.me/919211990110?text=${encodeURIComponent(text)}`,
+          "_blank",
+          "noopener,noreferrer",
+        );
+        form.reset();
+      }
     } catch {
       setToast({
         message: "Something went wrong. Please try again or call +91-9211990110.",
