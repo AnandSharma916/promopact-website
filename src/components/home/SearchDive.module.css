@@ -331,7 +331,7 @@
 
 /* Portrait screens: the device is a phone */
 @media (max-aspect-ratio: 1/1) {
-  .track { height: 560vh; }
+  .track { height: 100vh; height: 100svh; }
   .device { border-radius: 56px; }
   /* Clear of the chat button */
   .steps { left: calc(50% + 14px); }

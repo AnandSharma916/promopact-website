@@ -50,16 +50,37 @@ export function SearchDive() {
         const steps = gsap.utils.toArray<HTMLElement>(`${part("steps")} li`);
         const stage = root.current!.querySelector<HTMLElement>(part("stage"))!;
 
+        const isLaptop = Boolean(conditions!.laptop);
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-          },
+          ...(isLaptop
+            ? {
+                scrollTrigger: {
+                  trigger: root.current,
+                  start: "top top",
+                  end: "bottom bottom",
+                  scrub: 0.6,
+                  invalidateOnRefresh: true,
+                },
+              }
+            : {
+                repeat: -1,
+                repeatDelay: 1.5,
+                paused: true,
+              }),
         });
+
+        if (!isLaptop) {
+          ScrollTrigger.create({
+            trigger: root.current,
+            start: "top 75%",
+            end: "bottom 25%",
+            onEnter: () => timeline.play(),
+            onEnterBack: () => timeline.play(),
+            onLeave: () => timeline.pause(),
+            onLeaveBack: () => timeline.pause(),
+          });
+        }
         /** Moves through `from` while `to` grows out of its centre until it fills the stage. */
         const dive = (from: string, to: string, at: number) =>
           timeline
