@@ -44,6 +44,40 @@
     .image-side { height: 440px; margin-top: 30px; }
 }
 
+@media (max-width: 900px) {
+    .services-section {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+    .services-section::-webkit-scrollbar {
+        display: none;
+    }
+    .horizontal-container {
+        height: auto;
+        padding: 40px 20px 56px;
+        transform: none !important;
+    }
+    .services-header {
+        scroll-snap-align: start;
+        margin-right: 24px;
+    }
+    .service-card {
+        scroll-snap-align: center;
+        width: 82vw;
+        max-width: 340px;
+        margin-right: 16px;
+    }
+    .scroll-progress {
+        position: sticky;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+    }
+}
+
 @media (max-width: 992px) {
     .arch-section-container { padding: 60px 20px 40px; }
     .arch-header-layout { padding: 0; }

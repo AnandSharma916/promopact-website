@@ -148,31 +148,49 @@ function wordRotator(signal: AbortSignal) {
   signal.addEventListener("abort", () => clearInterval(timer));
 }
 
-/** Pins the services section and scrolls its cards sideways. */
-function horizontalServices() {
+/** Pins the services section on desktop; on mobile uses native touch swipe and updates the progress bar. */
+function horizontalServices(signal: AbortSignal) {
+  const section = $<HTMLElement>(".services-section");
   const container = $("#horizontal-scroll");
-  const scrollTrigger = {
-    trigger: ".services-section",
-    start: "top top",
-    end: () => `+=${container.offsetWidth * 0.7}`,
-  };
+  const bar = $("#p-bar");
+  const media = gsap.matchMedia();
 
-  gsap
-    .timeline({
-      scrollTrigger: { ...scrollTrigger, pin: true, scrub: 1, invalidateOnRefresh: true },
-    })
-    .to("#main-header", { opacity: 1, y: 0, duration: 1.5, ease: "power3.out" })
-    .to(
-      container,
-      { x: () => -(container.offsetWidth - window.innerWidth), duration: 8, ease: "none" },
-      "+=0.3",
-    );
+  media.add("(min-width: 901px)", () => {
+    const scrollTrigger = {
+      trigger: section,
+      start: "top top",
+      end: () => `+=${container.offsetWidth * 0.7}`,
+    };
 
-  gsap.to("#p-bar", {
-    width: "100%",
-    ease: "none",
-    scrollTrigger: { ...scrollTrigger, scrub: 1 },
+    gsap
+      .timeline({
+        scrollTrigger: { ...scrollTrigger, pin: true, scrub: 1, invalidateOnRefresh: true },
+      })
+      .to("#main-header", { opacity: 1, y: 0, duration: 1.5, ease: "power3.out" })
+      .to(
+        container,
+        { x: () => -(container.offsetWidth - window.innerWidth), duration: 8, ease: "none" },
+        "+=0.3",
+      );
+
+    gsap.to(bar, {
+      width: "100%",
+      ease: "none",
+      scrollTrigger: { ...scrollTrigger, scrub: 1 },
+    });
   });
+
+  media.add("(max-width: 900px)", () => {
+    const onScroll = () => {
+      const max = section.scrollWidth - section.clientWidth;
+      bar.style.width = max > 0 ? `${(section.scrollLeft / max) * 100}%` : "0%";
+    };
+    onScroll();
+    section.addEventListener("scroll", onScroll, { passive: true, signal });
+    return () => section.removeEventListener("scroll", onScroll);
+  });
+
+  return () => media.revert();
 }
 
 /** Where the vision section is a scroll story. Keep it the same as in VisionStory.module.css. */
@@ -244,6 +262,8 @@ function visionEntrance() {
 export function HomeEffects({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    // The phone's address bar sliding in and out must not re-measure the page mid-scroll.
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const controller = new AbortController();
     const { signal } = controller;
     const ctx = gsap.context(() => {});
@@ -261,7 +281,7 @@ export function HomeEffects({ children }: { children: ReactNode }) {
 
     pageLoaded(signal).then(() => {
       if (signal.aborted) return;
-      ctx.add(horizontalServices);
+      ctx.add(() => horizontalServices(signal));
       vision.add(VISION_STORY, () => visionStory({ start: "top top", end: "+=240%", pin: true }));
       vision.add("(prefers-reduced-motion: no-preference)", visionEntrance);
       // Small screens are not pinned: the steps change as the section passes.
