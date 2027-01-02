@@ -17,7 +17,6 @@ const STATS = [
   { figure: "300+", label: "clients" },
   { figure: "600+", label: "projects" },
   { figure: "9,000+", label: "keywords on page 1 of Google" },
-  { figure: String(SERVICES.length), label: "services, one team" },
 ];
 
 const WORK = [
