@@ -10,6 +10,7 @@ const TURN_MS = 6000;
 const CLIENTS = [
   { name: "Atal Hose", logo: "atal-hose" },
   { name: "SB Machinery", logo: "sb-machinery" },
+  { name: "Fan Air India", logo: "fan-air" },
 ].map((client) => ({
   ...client,
   search: PAGE_ONE_SEARCHES.find((s) => s.client === client.name)!.search,

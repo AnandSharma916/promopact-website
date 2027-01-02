@@ -22,6 +22,7 @@ const WEBSITES = [
   "kinny",
   "kee-diagnostics",
   "eurocon",
+  "fan-air",
   "quintessence-atelier",
   "raw",
   "sn-partners",

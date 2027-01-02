@@ -28,6 +28,7 @@ const site = (file: string): Screens => ({
 /** Client websites shown on /website-development. */
 export const WEBSITE_CLIENTS: ClientProject[] = [
   { category: "automotive", industry: "Auto Parts", name: "Autologic Industries", tint: "#dc2626", desc: "Clutch kits and precision parts for two and three wheelers.", url: "https://autologicindustries.com/", screens: site("autologic") },
+  { category: "industrial", industry: "Industrial Fans", name: "Fan Air India", tint: "#d9261c", desc: "Centrifugal, axial and jet fans, scrubbers and ducts for industrial HVAC.", url: "https://fanair.in/", screens: site("fan-air") },
   { category: "industrial", industry: "Playing Cards", name: "A India Print House", tint: "#c02125", desc: "Custom playing cards, promotional decks and educational cards.", url: "https://www.aiphplayingcards.in/", screens: site("a-india-print-house") },
   { category: "industrial", industry: "Kitchen Equipment", name: "Jyoti Equipments", tint: "#b91c1c", desc: "Commercial kitchen equipment for hotels and restaurants.", url: "https://jyotiequipments.com/", screens: site("jyoti-equipment") },
   { category: "industrial", industry: "Kitchen Chimneys", name: "ASVA India", tint: "#1f6b63", desc: "Kitchen chimneys and vacuum cleaners, made for other brands too.", url: "https://www.asvaindia.co.in/", screens: site("asva") },

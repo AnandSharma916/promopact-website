@@ -1,3 +1,5 @@
+import styles from "./ReviewTrack.module.css";
+
 const REVIEWS = [
   {
     initials: "RK",
@@ -24,35 +26,22 @@ const REVIEWS = [
 /** Client reviews, rendered twice so the slider can loop seamlessly. */
 export function ReviewTrack() {
   return (
-    <div
-      className="arch-reviews-track"
-      id="reviewTrack"
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "center",
-        gap: "20px",
-        alignItems: "stretch",
-      }}
-    >
-      {[...REVIEWS, ...REVIEWS].map((review, i) => (
-        <div
-          key={i}
-          className="arch-review-card"
-          style={{ display: "flex", flexDirection: "column", minHeight: "220px" }}
-        >
-          <div className="arch-stars">★★★★★</div>
-          <p className="arch-quote" style={{ flexGrow: 1 }}>
-            &quot;{review.quote}&quot;
-          </p>
-          <div className="arch-user" style={{ marginTop: "auto", paddingTop: "15px" }}>
-            <div className="arch-avatar">{review.initials}</div>
-            <div>
-              <strong>{review.name}</strong>
-            </div>
-          </div>
-        </div>
-      ))}
+    <div className={styles.window}>
+      <div className={styles.track}>
+        {[...REVIEWS, ...REVIEWS].map((review, i) => (
+          <figure key={i} className={styles.card} aria-hidden={i >= REVIEWS.length || undefined}>
+            <i className="fa-solid fa-quote-left" aria-hidden="true"></i>
+            <blockquote>{review.quote}</blockquote>
+            <figcaption>
+              <span aria-hidden="true">{review.initials}</span>
+              <span>{review.name}</span>
+              <span className={styles.stars} role="img" aria-label="5 out of 5 stars">
+                ★★★★★
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   );
 }

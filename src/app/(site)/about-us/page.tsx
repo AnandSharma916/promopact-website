@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AboutClimb } from "@/components/AboutClimb";
 import { StartProject } from "@/components/StartProject";
 import { ClientLogos } from "@/components/home/ClientLogos";
 import { PageSchema } from "@/components/JsonLd";
@@ -55,15 +56,7 @@ export default function AboutUsPage() {
                 </StartProject>
               </div>
             </div>
-            <img
-              className="ab-hero-art"
-              src="/img/catalog/who-we-are.webp"
-              alt="Promopact Marketing — who we are"
-              title="About Promopact Marketing"
-              width={980}
-              height={965}
-              fetchPriority="high"
-            />
+            <AboutClimb />
           </div>
           <dl className="ab-wrap ab-stats">
             {STATS.map(({ figure, label }) => (

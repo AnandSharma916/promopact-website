@@ -1,0 +1,35 @@
+.window {
+  overflow: hidden;
+  padding: 10px 0 18px;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.track { display: flex; width: max-content; animation: slide 28s linear infinite; }
+.window:hover .track { animation-play-state: paused; }
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 82vw);
+  margin: 0 20px 0 0;
+  padding: 26px 28px;
+  border: 1px solid #f0dfea;
+  border-radius: 26px;
+  background: #fff;
+  transition: border-color 0.3s;
+}
+.card:hover { border-color: #e91e63; }
+.card > i { color: #f7c6da; font-size: 1.7rem; }
+.card blockquote { flex: 1; margin: 12px 0 20px; color: #2b1a30; font-size: 1rem; font-weight: 500; line-height: 1.6; }
+.card figcaption { display: flex; align-items: center; gap: 12px; color: #1f1f1f; font-weight: 700; }
+.card figcaption > span:first-child { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #e91e63, #8e24aa); color: #fff; font-size: 0.85rem; }
+.stars { margin-left: auto; color: #ffb400; font-size: 0.85rem; letter-spacing: 1px; white-space: nowrap; }
+
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Without motion the cards are swiped by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .window { overflow-x: auto; }
+  .track { animation: none; }
+  .card[aria-hidden="true"] { display: none; }
+}

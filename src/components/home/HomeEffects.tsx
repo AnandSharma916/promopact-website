@@ -148,31 +148,6 @@ function wordRotator(signal: AbortSignal) {
   signal.addEventListener("abort", () => clearInterval(timer));
 }
 
-/** Endless review slider; the cards are rendered twice, so half the width is one loop. */
-function reviewSlider(signal: AbortSignal) {
-  const track = $("#reviewTrack");
-  const loopWidth = track.scrollWidth / 2;
-  let x = 0;
-  let frame = 0;
-
-  const step = () => {
-    x -= 0.9;
-    if (Math.abs(x) >= loopWidth) x = 0;
-    gsap.set(track, { x });
-    frame = requestAnimationFrame(step);
-  };
-  const stop = () => cancelAnimationFrame(frame);
-  const start = () => {
-    stop();
-    frame = requestAnimationFrame(step);
-  };
-
-  start();
-  track.addEventListener("mouseenter", stop, { signal });
-  track.addEventListener("mouseleave", start, { signal });
-  signal.addEventListener("abort", stop);
-}
-
 /** Pins the services section and scrolls its cards sideways. */
 function horizontalServices() {
   const container = $("#horizontal-scroll");
@@ -282,7 +257,6 @@ export function HomeEffects({ children }: { children: ReactNode }) {
     ctx.add(() => marquees(signal));
     imageParallax(ctx, signal);
     wordRotator(signal);
-    reviewSlider(signal);
     playIntro(ctx, signal);
 
     pageLoaded(signal).then(() => {

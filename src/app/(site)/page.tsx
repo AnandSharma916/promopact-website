@@ -10,6 +10,7 @@ import { AdReel } from "@/components/home/AdReel";
 import { Enquiry } from "@/components/home/Enquiry";
 import { Hero } from "@/components/home/Hero";
 import { HomeEffects } from "@/components/home/HomeEffects";
+import { FeaturedReview } from "@/components/home/FeaturedReview";
 import { ReviewTrack } from "@/components/home/ReviewTrack";
 import { SearchDive } from "@/components/home/SearchDive";
 import { VisionStory } from "@/components/home/VisionStory";
@@ -384,6 +385,7 @@ export default function HomePage() {
               What Our <Accent>Clients Say</Accent>
             </SectionTitle>
           </div>
+          <FeaturedReview />
           <ReviewTrack />
         </section>
       </div>
