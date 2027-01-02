@@ -1,6 +1,6 @@
 import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { PageSchema } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pages";
 import { LocationGrid } from "@/components/LocationGrid";
@@ -49,7 +49,7 @@ export default function MarketAreaPage() {
               <p>Tell us where your customers are and what you want to promote.</p>
             </div>
             <div className="ma-cta-actions">
-              <Link href="/contact-us">Contact us</Link>
+              <StartProject>Contact us</StartProject>
               <a href="https://wa.me/919211990110" target="_blank" rel="noopener">
                 <i className="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
               </a>

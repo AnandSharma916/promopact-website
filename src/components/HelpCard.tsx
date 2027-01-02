@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import styles from "./HelpCard.module.css";
 
 /** Animated contact card that fills the space beside FAQs and policies. */
@@ -19,7 +19,7 @@ export function HelpCard({ title, text }: { title: string; text: string }) {
           <a href="https://wa.me/919211990110" target="_blank" rel="noopener">
             <i className="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
           </a>
-          <Link href="/contact-us">Contact us</Link>
+          <StartProject>Contact us</StartProject>
         </div>
       </div>
     </div>

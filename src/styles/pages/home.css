@@ -295,11 +295,11 @@
             100% { opacity: 1; transform: translate(-50%, -50%) translate3d(calc(var(--side) * var(--reach)), calc(var(--lane) * 5vw), 0) rotateY(calc(var(--side) * -24deg)); }
         }
 
-        /* The services. The active one's line fills up, then the next takes over. */
+        /* The services. A ring fills up around the active one's icon, then the next takes over. */
         .hx-services {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4px 18px;
+            gap: 8px 18px;
             margin: 0 calc(-1 * var(--pad));
             padding: 14px var(--pad);
             background: #2A0A33;
@@ -308,8 +308,8 @@
             position: relative;
             display: flex;
             align-items: center;
+            gap: 10px;
             min-height: 46px;
-            border-top: 2px solid #DB5F8E;
             color: var(--soft);
             font-size: clamp(0.8rem, 3.5vw, 0.98rem);
             font-weight: 500;
@@ -319,19 +319,37 @@
         }
         .hx-service.on, .hx-service:hover { color: #fff; }
         .hx-service.on { font-weight: 600; }
+        .hx-badge {
+            position: relative;
+            display: grid;
+            flex: none;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D81B60, #8E24AA);
+            color: #fff;
+            font-size: 0.95rem;
+            transition: background 0.3s, color 0.3s, transform 0.3s;
+        }
+        .hx-service.on .hx-badge, .hx-service:hover .hx-badge { background: #fff; color: #C2185B; }
+        .hx-service.on .hx-badge { transform: scale(1.08); }
+        /* The ring: a circle that fills up clockwise, with its middle cut out. */
+        @property --hx-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
         .hx-progress {
             position: absolute;
-            inset: -2px 0 auto;
-            height: 2px;
-            background: #fff;
-            transform: scaleX(0);
-            transform-origin: left;
+            inset: -5px;
+            border-radius: 50%;
+            background: conic-gradient(#FF8FB8 var(--hx-turn), rgba(255, 255, 255, 0.2) 0);
+            mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+            opacity: 0;
         }
+        .hx-service.on .hx-progress { opacity: 1; }
         .hx-service.on .hx-progress { animation: hx-fill 4.2s linear forwards; }
         /* Wait for the intro to lift, and while the visitor is looking at a service. */
         .intro-overlay:not([style*="display: none"]) ~ .hx .hx-progress,
         .hx:has(.hx-services:hover, .hx-service:focus-visible) .hx-progress { animation-play-state: paused; }
-        @keyframes hx-fill { to { transform: scaleX(1); } }
+        @keyframes hx-fill { to { --hx-turn: 360deg; } }
 
         @media (max-width: 640px) {
             .hx-actions { gap: 8px; }
@@ -349,7 +367,7 @@
             .hx-phone { background-position: 50% 60%, 0 0; }
             /* One row of ten. The space on the right is for the chat button. */
             .hx-services { grid-template-columns: repeat(10, 1fr); gap: 14px; padding-right: max(var(--pad), 104px); }
-            .hx .hx-service { align-items: flex-start; min-height: 52px; padding-top: 10px; font-size: clamp(0.8rem, 0.95vw, 1.05rem); }
+            .hx .hx-service { flex-direction: column; align-items: flex-start; gap: 9px; font-size: clamp(0.8rem, 0.95vw, 1.05rem); }
         }
         @media (prefers-reduced-motion: reduce) {
             .hx-service.on .hx-progress,

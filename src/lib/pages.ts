@@ -26,11 +26,23 @@ export const PAGES = {
     description:
       "Meet Promopact Marketing India Pvt Ltd, a New Delhi team combining creativity, technology and AI-driven insights to help brands grow online.",
   },
+  "/catalog": {
+    name: "Catalog",
+    title: "Catalog of Our Work | Promopact Marketing",
+    description:
+      "Browse the Promopact Marketing catalog: websites, social media, logos, packaging and product shoots made for our clients. View online or download the PDF.",
+  },
   "/contact-us": {
     name: "Contact Us",
     title: "Contact Us | Promopact Marketing, New Delhi",
     description:
       "Call +91-9211990110, message us on WhatsApp or visit our office at Pearls Business Park, Netaji Subhash Place, New Delhi. Tell us what your brand needs.",
+  },
+  "/services": {
+    name: "Services",
+    title: "Digital Marketing Services in Delhi | Promopact",
+    description:
+      "Website and Shopify development, social media, Google AI modeling, ads, YouTube, branding, influencers, events and product shoots from one New Delhi team.",
   },
   "/website-development": {
     name: "Website Development",

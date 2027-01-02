@@ -46,7 +46,7 @@ export function ReelPhones() {
                     {video ? (
                       <BackgroundVideo src={`${file}.mp4`} poster={`${file}.webp`} />
                     ) : (
-                      <img className={styles.cover} src={`${file}.webp`} alt="" loading="lazy" />
+                      <img className={styles.cover} src={`${file}.webp`} alt={`Instagram reel by @${handle}: ${topic}`} title={`@${handle} — ${topic}`} loading="lazy" />
                     )}
                     <span className={styles.actions} aria-hidden="true">
                       <i className="fa-solid fa-heart"></i>

@@ -25,7 +25,7 @@ export function YouTubeChannels() {
             rel="noopener"
           >
             <span className={styles.shot}>
-              <img src={`/img/youtube/${file}.webp`} alt={`${name} YouTube channel page`} loading="lazy" />
+              <img src={`/img/youtube/${file}.webp`} alt={`${name} YouTube channel page`} title={`${name} YouTube Channel`} loading="lazy" />
             </span>
             <h3>{name}</h3>
             <p>{industry}</p>

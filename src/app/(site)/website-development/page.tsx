@@ -11,6 +11,7 @@ import { PageStyle } from "@/components/PageStyle";
 import { pageMetadata } from "@/lib/pages";
 import { PortfolioFilter, PortfolioGrid, PortfolioProvider } from "@/components/Portfolio";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { StartProject } from "@/components/StartProject";
 import { ServiceClosing } from "@/components/ServiceClosing";
 import { VideoCarousel } from "@/components/VideoCarousel";
 import { clientSite } from "@/lib/clients";
@@ -55,7 +56,7 @@ export default function WebsiteDevelopmentPage() {
               India—trustworthy and reliable for all.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary">
+              <StartProject className="btn-primary">
                 {" "}
                 Start Your Project{" "}
                 <svg
@@ -72,7 +73,7 @@ export default function WebsiteDevelopmentPage() {
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           {/* Sticky Image Wrapper */}
@@ -240,7 +241,7 @@ export default function WebsiteDevelopmentPage() {
             {/* Visual Side: The "Magic" Code Editor */}
             <div className="magic-visual">
               <div className="image-wrapper">
-                <img loading="lazy" src="/img/opt/temp.webp" alt="Web Development Magic" className="base-image" />
+                <img loading="lazy" src="/img/opt/temp.webp" alt="Web Development Magic" title="Custom Web Development" className="base-image" />
                 {/* Floating Code Window Overlay */}
                 <div className="code-window">
                   <div className="window-header">

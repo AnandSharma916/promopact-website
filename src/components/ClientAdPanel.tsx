@@ -17,7 +17,8 @@ function Slides({ decorative = false }: { decorative?: boolean }) {
     <img
       key={image}
       src={`/img/ads/${image}.webp`}
-      alt={decorative ? "" : alt}
+      alt={alt}
+      title={alt}
       loading="lazy"
       fetchPriority={turn === 0 ? "auto" : "low"}
       style={{ "--turn": turn } as CSSProperties}
@@ -40,7 +41,7 @@ export function ClientAdPanel() {
       </div>
       <div className={styles.phone}>
         <div className={styles.advertiser}>
-          <img src="/img/social-work/rikaya-logo.webp" alt="" loading="lazy" />
+          <img src="/img/social-work/rikaya-logo.webp" alt={`${name} logo`} title={name} loading="lazy" />
           <span>
             <strong>{handle}</strong>
             <small>Ad</small>

@@ -47,6 +47,7 @@ export function PackagingShowcase() {
                 <img
                   src={`${DIR}/rikaya-${pack.file}.webp`}
                   alt={`Rikaya hair colour ${pack.type.toLowerCase()} in ${pack.shade}`}
+                  title={`Rikaya ${pack.type} - ${pack.shade}`}
                   width={600}
                   height={900}
                   loading="lazy"

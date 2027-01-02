@@ -1,7 +1,7 @@
 import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { HelpCard } from "@/components/HelpCard";
 import { PageSchema } from "@/components/JsonLd";
@@ -9,6 +9,7 @@ import { PageStyle } from "@/components/PageStyle";
 import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
+import { FesShowcase, PhotoshootShowcase } from "@/components/ShootShowcase";
 
 export const metadata = pageMetadata("/product-shoot");
 
@@ -45,7 +46,7 @@ export default function ProductShootPage() {
               makes it hard to ignore your brand.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary">
+              <StartProject className="btn-primary">
                 {" "}
                 Book Your Shoot{" "}
                 <svg
@@ -62,7 +63,7 @@ export default function ProductShootPage() {
                   <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                   <circle cx="12" cy="13" r="4"></circle>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           <div className="image-container">
@@ -71,7 +72,7 @@ export default function ProductShootPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/pro.webp" alt="High-End Product Photography" className="featured-img" fetchPriority="high" />
+              <img src="/img/opt/pro.webp" alt="High-End Product Photography" title="High-End Product Photography" className="featured-img" fetchPriority="high" />
             </div>
           </div>
         </div>
@@ -90,6 +91,7 @@ export default function ProductShootPage() {
       >
         <BackgroundVideo src="/img/opt/product.mp4" />
       </section>
+      <PhotoshootShowcase />
       <section className="benefits-section">
         <div className="section-header fade-in">
           <SectionTitle size="large">Our <Accent>Proficiency</Accent></SectionTitle>
@@ -146,12 +148,13 @@ export default function ProductShootPage() {
         </div>
       </section>
       <PunchLine page="productShoot" />
+      <FesShowcase />
       <section className="magic-code-section">
         <div className="magic-container">
           <div className="magic-grid">
             <div className="magic-visual">
               <div className="image-wrapper">
-                <img loading="lazy" src="/img/opt/proo.webp" alt="Minimalist Product Shot" className="base-image" />
+                <img loading="lazy" src="/img/opt/proo.webp" alt="Minimalist Product Shot" title="Minimalist Product Photography" className="base-image" />
                 <div className="code-window">
                   <div className="window-header">
                     <div className="dot red"></div>

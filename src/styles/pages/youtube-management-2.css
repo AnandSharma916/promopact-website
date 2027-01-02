@@ -5,3 +5,8 @@
         .live-indicator { display: flex; align-items: center; gap: 6px; color: #ef4444; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
         .red-dot { width: 6px; height: 6px; background: #ef4444; border-radius: 50%; animation: blink 1s infinite; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* On phones the film has its own 4:5 version. Keep the query the same as in BackgroundVideo. */
+@media (max-width: 768px) and (orientation: portrait) {
+    .full-img-section.yt-film { aspect-ratio: 4 / 5; max-height: none; }
+}

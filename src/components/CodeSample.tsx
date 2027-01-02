@@ -14,14 +14,16 @@ export function CodeSample() {
         <Tag>div</Tag> <Attr>className</Attr>=
         <span className="code-str">{'"vision-to-reality"'}</span>
         {">\n      <"}
-        <Tag>Website</Tag> <Attr>speed</Attr>
+        <Tag>Website</Tag>
+        {"\n        "}
+        <Attr>speed</Attr>
         {"={"}
         <span className="code-num">100</span>
-        {"} "}
+        {"}\n        "}
         <Attr>responsive</Attr>
         {"={"}
         <K>true</K>
-        {"} />\n    </"}
+        {"}\n      />\n    </"}
         <Tag>div</Tag>
         {">\n  );\n};"}
       </code>

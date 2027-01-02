@@ -1,0 +1,133 @@
+.shoot,
+.fes {
+  position: relative;
+  z-index: 2; /* Above the page's fixed glow. */
+  padding: 72px 24px;
+  color: #fff;
+}
+
+.shoot { background: linear-gradient(25deg, #4a4a4c, #0b0b0c 48%, #1d1d1f); }
+.fes { background: radial-gradient(circle at 25% 10%, #1a2358, #05060f 75%); }
+
+.shoot img,
+.fes img {
+  display: block;
+  width: 100%;
+  border-radius: 18px;
+}
+
+.shootInner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* The text sits in the space above the two lower photos. */
+.lead {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.lead p {
+  margin: 20px 0 0;
+  color: #dcdce0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.column img { height: auto; }
+
+.low {
+  grid-area: 2 / 1;
+  align-self: end;
+}
+
+.low ~ .column { grid-row: 1 / 3; }
+
+.fesInner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.fesHeading {
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.fesHeading p {
+  margin: 14px 0 0;
+  color: #cfd5f2;
+  font-size: 1.05rem;
+}
+
+.fesGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  grid-template-rows: 2fr 3fr;
+  gap: 14px;
+  aspect-ratio: 1120 / 578;
+}
+
+.fesGrid img {
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.fesGrid img:first-child { grid-row: 1 / 3; }
+
+.fesGrid img:last-child {
+  background: #fff;
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .shoot,
+  .fes { padding: 56px 20px; }
+
+  .shootInner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .lead {
+    grid-area: 1 / 1 / 2 / 3;
+    margin-bottom: 18px;
+  }
+
+  .low {
+    grid-area: 3 / 1 / 4 / 3;
+    flex-direction: row;
+  }
+
+  .low img {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .low ~ .column { grid-row: 2; }
+
+  .fesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    aspect-ratio: auto;
+  }
+
+  .fesGrid img { aspect-ratio: 1; }
+
+  .fesGrid img:first-child {
+    grid-area: 1 / 1 / 2 / 3;
+    aspect-ratio: 646 / 843;
+  }
+}
+
+/* The pages centre every h2 and give it a large bottom margin. */
+.shoot .lead.lead h2,
+.fes .fesHeading.fesHeading h2 { margin: 0; }
+
+.shoot .lead.lead h2 { text-align: left; }

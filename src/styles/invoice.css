@@ -88,6 +88,7 @@ body {
     border: 5px solid #4F82BB;
     width: 150px;
     height: 150px;
+    object-fit: contain;
 }
 .terms {
     text-align: center;
@@ -385,4 +386,8 @@ body {
 }
 @media screen and (min-width: 601px) and (max-width: 1023px) {
     .invoice input, .invoice select { font-size: 16px; }
+    /* Tablets: the terms at a readable size. Print keeps its own. */
+    .terms-title { font-size: 12.5px; }
+    .terms-page p { font-size: 11.5px !important; }
+    .terms-section, .section-badge, .sub-title { font-size: 11.5px; line-height: 1.45; }
 }

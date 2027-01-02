@@ -9,7 +9,7 @@ export function Footer() {
           {/* Branding & Socials */}
           <div>
             <div className="arch-footer-logo">
-              <img src="/img/logo.png" alt="" style={{ width: "60px" }} />
+              <img src="/img/logo.png" alt="Promopact Marketing logo" title="Promopact Marketing" style={{ width: "60px" }} />
             </div>
             <p className="arch-footer-desc">
               At Promopact Marketing, client success is our top priority. We stay ahead of digital
@@ -18,7 +18,7 @@ export function Footer() {
             </p>
             <div className="arch-social-links">
               <a
-                href="https://www.instagram.com/promopactmarketingindia/"
+                href="https://www.instagram.com/promopactmarketing_/"
                 target="_blank"
                 className="arch-social-icon"
                 title="Instagram"
@@ -37,6 +37,15 @@ export function Footer() {
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                 </svg>
+              </a>{" "}
+              <a
+                href="https://www.facebook.com/profile.php?id=61585630002870"
+                target="_blank"
+                rel="noopener"
+                className="arch-social-icon"
+                title="Facebook"
+              >
+                <i className="fa-brands fa-facebook-f" aria-hidden="true"></i>
               </a>{" "}
               <a
                 href="https://www.linkedin.com/company/promopact-marketing-india-pvt-ltd/"
@@ -81,7 +90,10 @@ export function Footer() {
                 <Link href="/about-us">About Us</Link>
               </li>
               <li>
-                <Link href="/#services">Services</Link>
+                <Link href="/services">Services</Link>
+              </li>
+              <li>
+                <Link href="/catalog">Catalog</Link>
               </li>
               <li>
                 <Link href="/market-area">AI Modeling</Link>

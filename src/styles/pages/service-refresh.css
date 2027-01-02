@@ -103,6 +103,8 @@ h2 { line-height: 1.2; }
 .step-number { background: var(--brand-gradient); }
 .process-step::before { background: #F0DCE8; }
 .value-card { padding: 28px; }
+/* Four cards: in one row or in twos, never three and one. */
+@media (min-width: 641px) and (max-width: 1100px) { .value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .faq-item {
     margin-bottom: 12px;
     padding: 18px 22px;
@@ -168,6 +170,7 @@ h2 { line-height: 1.2; }
     .benefits-grid > .benefit-item.benefit-item:nth-child(n) { grid-column: auto; }
     .benefits-grid > .benefit-item.benefit-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .container > .header h2 { text-align: center; }
+    .container > .header p { margin: 0 auto; text-align: center; }
     .container:has(> section) { grid-template-columns: minmax(0, 1fr); }
 }
 

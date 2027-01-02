@@ -40,6 +40,7 @@ export function HoverSlideshow({ images }: { images: Slide[] }) {
           loading={hovered ? "eager" : "lazy"}
           src={image.src}
           alt={image.alt}
+          title={image.alt}
           style={{
             width: "100%",
             height: "100%",

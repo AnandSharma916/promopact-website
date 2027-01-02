@@ -1,0 +1,34 @@
+/* Cards and labels are sized from this box. VisionStage.tsx moves the cards. */
+.stage { container-type: size; position: relative; isolation: isolate; height: min(96vw, 400px); perspective: 1200px; }
+.globe { position: absolute; z-index: 10; inset: 0; width: 100%; height: 100%; }
+
+.card { position: absolute; top: 50%; left: 50%; visibility: hidden; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); will-change: transform; }
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.sites .card { width: min(46cqw, 62cqh); aspect-ratio: 16 / 10; border: 4px solid #fff; }
+.posts .card { width: min(31cqw, 42cqh); aspect-ratio: 5 / 6; }
+
+/* The last step: a search is typed, then the client or service comes up when the arrow lands (TAKE_OFF and FLIGHT in VisionStage.tsx). */
+.search, .found { position: absolute; z-index: 30; left: 50%; visibility: hidden; opacity: 0; transition: opacity 0.5s, translate 0.7s cubic-bezier(0.2, 0.9, 0.25, 1), visibility 0.5s; }
+.search { top: 0; display: flex; align-items: center; gap: 12px; width: min(100%, 440px); box-sizing: border-box; padding: 15px 22px; border-radius: 999px; background: #fff; color: #3b1246; font-size: clamp(0.75rem, 3.4vw, 1rem); font-weight: 600; line-height: 1.3; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); translate: -50% -30px; }
+.search i { color: #d4175c; }
+.query { overflow: hidden; white-space: nowrap; animation: type 1.1s steps(30) both; }
+.found { top: calc(54% + 24px); translate: -50% 20px; }
+[data-step="2"] .search, [data-step="2"] .found { visibility: visible; opacity: 1; translate: -50% 0; }
+
+.client { padding: 12px 20px; border-radius: 14px; background: #fff; color: #3b1246; line-height: 1.35; text-align: center; white-space: nowrap; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); animation: pop 0.6s 2.2s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.client strong { display: block; font-size: 1.1rem; font-weight: 800; }
+.client span { color: #a3186b; font-size: 0.88rem; font-weight: 600; }
+
+.client span[data-ranked="true"] { color: #14713a; }
+
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes pop { from { opacity: 0; transform: translateY(-14px) scale(0.7); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .search, .found { display: none; }
+}
+
+/* Beside the text, where VisionStory is pinned. Keep this query the same as VISION_STORY in HomeEffects. */
+@media (min-width: 901px) and (min-height: 561px) and (prefers-reduced-motion: no-preference) {
+  .stage { position: absolute; top: 104px; right: 110px; bottom: 116px; left: 50%; height: auto; }
+}

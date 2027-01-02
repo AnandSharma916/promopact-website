@@ -61,7 +61,7 @@ export function RankingGrowth() {
           </div>
 
           <div className={styles.result}>
-            <img src={`/img/clients/${logo}.webp`} alt="" />
+            <img src={`/img/clients/${logo}.webp`} alt={`${name} logo`} title={name} />
             <span className={styles.client}>
               <strong>{name}</strong>
               <span>Found on Google</span>

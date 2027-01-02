@@ -1,5 +1,5 @@
 import { PunchLine } from "@/components/PunchLine";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { PageSchema } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
@@ -28,9 +28,9 @@ export default function SoftwarePage() {
               employee and conversation that follows.
             </p>
             <div className={styles.actions}>
-              <Link href="/contact-us" className={styles.primary}>
+              <StartProject className={styles.primary}>
                 Get a Free Demo
-              </Link>
+              </StartProject>
               <a href="#solutions" className={styles.secondary}>
                 Explore Solutions
               </a>
@@ -51,7 +51,7 @@ export default function SoftwarePage() {
         </div>
         <SoftwareCards items={SOFTWARE} />
       </section>
-      <RevealOnScroll selector="[data-reveal]" activeClasses={["is-in"]} once />
+      <RevealOnScroll selector="[data-reveal]" activeClasses={["is-in"]} />
     </main>
   );
 }

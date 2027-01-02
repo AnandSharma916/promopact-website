@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
+import { StartProject } from "@/components/StartProject";
 import { SERVICES as ALL_SERVICES } from "@/lib/services";
 
 type Detail = {
@@ -60,17 +61,17 @@ const COUNT = SERVICES.length;
 const STREAMS = [
   [
     { src: "hero/site-rupika", href: "/website-development" },
-    { src: "ads/rikaya-care", href: "/ads-management" },
+    { src: "ads/alfa-elevators", href: "/ads-management" },
     { src: "social-work/light-hut-4", href: "/social-media" },
     { src: "hero/rupika/pendant", href: "/product-shoot" },
     { src: "opt/award2", href: "/awards-celebrity-management" },
   ],
   [
-    { src: "packaging/rikaya-box-natural-black", href: "/brand-kit-designing" },
+    { src: "photoshoot/fes-tub", href: "/brand-kit-designing" },
     { src: "hero/site-x-guard", href: "/website-development" },
-    { src: "social-work/rikaya-2", href: "/influencer-marketing" },
+    { src: "influencers/reels/DU28hyKE8gO", href: "/influencer-marketing" },
     { src: "social-work/mediplus-1", href: "/youtube-management" },
-    { src: "shopify/rikaya-natural-hair-colour-dark-brown-kit", href: "/shopify-development" },
+    { src: "shopify/rupika-silver-religious-articles", href: "/shopify-development" },
     { src: "social-work/light-hut-5", href: "/google-ai-modeling" },
   ],
 ];
@@ -106,9 +107,7 @@ export function Hero() {
             Make them chase you.
           </p>
           <div className="hx-actions">
-            <Link href="/contact-us" className="hx-btn">
-              Start a project
-            </Link>
+            <StartProject className="hx-btn">Start a project</StartProject>
             <a
               href="https://wa.me/919211990110"
               className="hx-btn hx-btn-line"
@@ -133,30 +132,35 @@ export function Hero() {
         </div>
         <div className="hx-stream">
           {STREAMS.map((cards, side) =>
-            cards.map(({ src, href }, i) => (
-              <Link
-                key={src}
-                href={href}
-                tabIndex={-1}
-                draggable={false}
-                className={src.startsWith("hero/site-") ? "hx-card hx-card-site" : "hx-card"}
-                style={
-                  {
-                    "--side": side ? 1 : -1,
-                    "--lane": [-1, 1, 0][i % 3] * (side ? -1 : 1),
-                    // The right side runs half a step behind the left.
-                    "--i": i + side / 2,
-                  } as CSSProperties
-                }
-              >
-                <img src={`/img/${src}.webp`} alt="" draggable={false} />
-              </Link>
-            )),
+            cards.map(({ src, href }, i) => {
+              const serviceName = DETAILS[href]?.label ?? "Promopact Service";
+              const itemName = src.split("/").pop()!.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+              const imgLabel = `${serviceName} - ${itemName}`;
+              return (
+                <Link
+                  key={src}
+                  href={href}
+                  tabIndex={-1}
+                  draggable={false}
+                  className={src.startsWith("hero/site-") ? "hx-card hx-card-site" : "hx-card"}
+                  style={
+                    {
+                      "--side": side ? 1 : -1,
+                      "--lane": [-1, 1, 0][i % 3] * (side ? -1 : 1),
+                      // The right side runs half a step behind the left.
+                      "--i": i + side / 2,
+                    } as CSSProperties
+                  }
+                >
+                  <img src={`/img/${src}.webp`} alt={imgLabel} title={imgLabel} draggable={false} />
+                </Link>
+              );
+            }),
           )}
         </div>
       </div>
 
-      {/* The active service's line fills up, then the next service takes over. */}
+      {/* A ring fills up around the active service's icon, then the next service takes over. */}
       <nav className="hx-services" aria-label="Our services">
         {SERVICES.map((s, i) => (
           <Link
@@ -166,8 +170,11 @@ export function Hero() {
             onPointerEnter={(e) => e.pointerType === "mouse" && show(i)}
             onFocus={() => show(i)}
           >
+            <span className="hx-badge" aria-hidden="true">
+              <span className="hx-progress" onAnimationEnd={() => show((active + 1) % COUNT)}></span>
+              <i className={s.icon}></i>
+            </span>
             {s.label}
-            <span className="hx-progress" onAnimationEnd={() => show((active + 1) % COUNT)}></span>
           </Link>
         ))}
       </nav>

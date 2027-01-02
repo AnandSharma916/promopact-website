@@ -5,12 +5,13 @@ import styles from "./AdWork.module.css";
 
 const rupees = (value: number) => `₹${value.toLocaleString("en-IN")}`;
 
-function AdPhone({ ad, copy }: { ad: Ad; copy: boolean }) {
+function AdPhone({ ad }: { ad: Ad }) {
   const picture = (
     <img
       className={styles.picture}
       src={`/img/ads/${ad.image}.webp`}
-      alt={copy ? "" : ad.alt}
+      alt={ad.alt}
+      title={`${ad.client} — ${ad.alt}`}
       loading="lazy"
     />
   );
@@ -69,7 +70,7 @@ export function AdWork() {
             <ul key={String(copy)} className={styles.ads} aria-hidden={copy || undefined}>
               {ADS.map((ad) => (
                 <li key={ad.image}>
-                  <AdPhone ad={ad} copy={copy} />
+                  <AdPhone ad={ad} />
                   <strong className={styles.client}>{ad.client}</strong>
                 </li>
               ))}

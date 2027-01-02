@@ -1,5 +1,5 @@
 import { PunchLine } from "@/components/PunchLine";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { FaqSchema, PageSchema } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/pages";
 import type { CSSProperties } from "react";
@@ -74,9 +74,9 @@ export default function ShopifyDevelopmentPage() {
               payments, shipping and the ads that bring customers in.
             </p>
             <div className={base.actions}>
-              <Link href="/contact-us" className={base.primary}>
+              <StartProject className={base.primary}>
                 Start Your Store
-              </Link>
+              </StartProject>
               <a href="#work" className={base.secondary}>
                 See Our Work
               </a>
@@ -150,7 +150,7 @@ export default function ShopifyDevelopmentPage() {
             <div className={styles.collections} data-reveal>
               {store.collections.map((collection) => (
                 <a key={collection.href} href={collection.href} target="_blank" rel="noopener">
-                  <img src={collection.image} alt="" loading="lazy" />
+                  <img src={collection.image} alt={`${store.name} - ${collection.label}`} title={`${store.name} - ${collection.label}`} loading="lazy" />
                   {collection.label}
                 </a>
               ))}
@@ -203,13 +203,13 @@ export default function ShopifyDevelopmentPage() {
             Ready to open your <Accent>Shopify store?</Accent>
           </SectionTitle>
           <p>Tell us what you sell and we will suggest the right setup.</p>
-          <Link href="/contact-us" className={base.ctaButton}>
+          <StartProject className={base.ctaButton}>
             Talk to Our Team
-          </Link>
+          </StartProject>
         </section>
       </div>
 
-      <RevealOnScroll selector="[data-reveal]" activeClasses={["is-in"]} once />
+      <RevealOnScroll selector="[data-reveal]" activeClasses={["is-in"]} />
     </main>
   );
 }

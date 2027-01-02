@@ -1,0 +1,86 @@
+/* In the colours of the hero, so the page ends the way it starts. */
+.section {
+  /* Used by the form's stylesheet. */
+  --purple: #8e24aa;
+  --dark: #1f1626;
+  --line: #eadff0;
+  position: relative;
+  z-index: 2; /* Above the page's fixed glow. */
+  padding: 80px 24px;
+  background: radial-gradient(circle at 25% 110%, #d81b60, #8a1257 42%, #3b0d40 85%);
+  color: #fff;
+}
+
+.section * {
+  box-sizing: border-box;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.lead {
+  max-width: 440px;
+  margin: 20px 0 30px;
+  color: #fbe6f1;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border: 1.5px solid transparent;
+  border-radius: 50px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s;
+}
+
+.actions a:hover {
+  transform: translateY(-3px);
+}
+
+.actions a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.actions .whatsapp {
+  background: #128c4b;
+}
+
+.actions .call {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.card.card {
+  padding: clamp(24px, 3vw, 40px);
+  border: 0;
+  color: #5d5566;
+  box-shadow: 0 30px 70px -20px rgba(20, 0, 30, 0.6);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 56px 20px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

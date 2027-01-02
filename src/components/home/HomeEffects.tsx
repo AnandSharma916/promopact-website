@@ -3,10 +3,15 @@
 import { useLayoutEffect, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { onScreen } from "@/lib/onScreen";
 
 const INTRO_WORDS = ["STRATEGY.", "EXECUTION.", "PROMOPACT."];
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+
+/** Plays an animation from the start each time the element scrolls into view, from either side. */
+const replay = (el: Element, animation: gsap.core.Animation) =>
+  onScreen([el], () => animation.restart(), () => animation.pause(0));
 
 /** Resolves once the document (first visit) or the page's images (client navigation) have loaded. */
 function pageLoaded(signal: AbortSignal) {
@@ -50,10 +55,23 @@ async function playIntro(ctx: gsap.Context, signal: AbortSignal) {
     gsap
       .timeline({ defaults: { ease: "power4.out" } })
       .to(".intro-overlay", { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, 0)
-      .set(".intro-overlay", { display: "none" })
-      .from(".hx-rise", { yPercent: 115, duration: 1.1, stagger: 0.12 }, 0.45)
-      .from(".hx-fade", { y: 28, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.8)
-      .from(".hx-service", { y: 24, opacity: 0, duration: 0.8, stagger: 0.04, clearProps: "transform,opacity" }, 0.9);
+      .set(".intro-overlay", { display: "none" });
+    const hero = gsap
+      .timeline({ delay: 0.45, defaults: { ease: "power4.out" } })
+      .from(".hx-rise", { yPercent: 115, duration: 1.1, stagger: 0.12 }, 0)
+      .from(".hx-fade", { y: 28, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.35)
+      .from(".hx-service", { y: 24, opacity: 0, duration: 0.8, stagger: 0.04, clearProps: "transform,opacity" }, 0.45);
+    // The hero assembles again whenever the visitor comes back up to it.
+    let left = false;
+    const stop = onScreen(
+      [$(".hx")],
+      () => left && hero.restart(),
+      () => {
+        left = true;
+        hero.pause(0);
+      },
+    );
+    signal.addEventListener("abort", stop);
   });
 }
 
@@ -104,22 +122,18 @@ function innovationReveal() {
     .to(".rev-item", { opacity: 1, y: 0, stagger: 0.1, duration: 1, ease: "power2.out" }, 0.1);
 }
 
-function sectionReveals() {
+function sectionReveals(signal: AbortSignal) {
   gsap.utils.toArray<HTMLElement>(".arch-gsap-reveal").forEach((el) => {
-    gsap.from(el, {
-      scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" },
-      opacity: 0,
-      y: 40,
-      duration: 1,
-      ease: "power3.out",
-    });
-  });
-  gsap.from("#arch-header .arch-content > *", {
-    opacity: 0,
-    x: -30,
-    duration: 0.8,
-    stagger: 0.2,
-    ease: "power2.out",
+    const reveal = gsap.timeline({ paused: true });
+    reveal.from(el, { opacity: 0, y: 40, duration: 1, ease: "power3.out" });
+    if (el.id === "arch-header") {
+      reveal.from(
+        "#arch-header .arch-content > *",
+        { opacity: 0, x: -30, duration: 0.8, stagger: 0.2, ease: "power2.out" },
+        0,
+      );
+    }
+    signal.addEventListener("abort", replay(el, reveal));
   });
 }
 
@@ -142,7 +156,7 @@ function reviewSlider(signal: AbortSignal) {
   let frame = 0;
 
   const step = () => {
-    x -= 0.5;
+    x -= 0.9;
     if (Math.abs(x) >= loopWidth) x = 0;
     gsap.set(track, { x });
     frame = requestAnimationFrame(step);
@@ -186,40 +200,66 @@ function horizontalServices() {
   });
 }
 
-/** Pins the vision section while the banner shrinks into its slot. */
-function visionTimeline() {
-  // Small screens show the section as normal content (see home-refresh.css).
-  if (window.matchMedia("(max-width: 900px)").matches) return;
-  const zone = $("#sonicLandingZone").getBoundingClientRect();
-  const pin = $("#sonicPinSection").getBoundingClientRect();
+/** Where the vision section is a scroll story. Keep it the same as in VisionStory.module.css. */
+const VISION_STORY =
+  "(min-width: 901px) and (min-height: 561px) and (prefers-reduced-motion: no-preference)";
 
-  const timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: "#sonicPinSection",
-      start: "top top",
-      end: "+=130%",
-      scrub: 1,
-      pin: true,
-      invalidateOnRefresh: true,
-    },
+/** Moves through the steps of the vision section; the CSS and VisionStage animate each change. */
+function visionStory(where: ScrollTrigger.Vars) {
+  const section = $("#visionStory");
+  const steps = [...section.querySelectorAll<HTMLElement>("[data-state]")];
+
+  const show = (progress: number) => {
+    const position = progress * steps.length;
+    const current = Math.min(Math.floor(position), steps.length - 1);
+    section.dataset.step = String(current);
+    steps.forEach((step, i) => {
+      step.dataset.state = i < current ? "past" : i === current ? "on" : "next";
+      step.style.setProperty("--fill", String(gsap.utils.clamp(0, 1, position - i)));
+    });
+  };
+
+  ScrollTrigger.create({
+    trigger: section,
+    ...where,
+    onUpdate: (self) => show(self.progress),
+    onRefresh: (self) => show(self.progress),
   });
-  gsap.set("#interfacePanel", { visibility: "visible", opacity: 0 });
-  timeline
-    .to(
-      "#sonicTraveler",
+}
+
+/** The headline rises word by word and the figures count up when the section arrives. */
+function visionEntrance() {
+  // Not ScrollTriggers: the section is pinned, which would end them while it is still on screen.
+  const words = gsap.from("[data-vision-word]", {
+    paused: true,
+    yPercent: 120,
+    duration: 0.9,
+    stagger: 0.07,
+    ease: "power4.out",
+  });
+  const stops = [replay($("#visionStory"), words)];
+  gsap.utils.toArray<HTMLElement>("[data-vision-figure]").forEach((el) => {
+    const total = Number(el.dataset.visionFigure);
+    const count = { value: 0 };
+    const write = (value: number) => {
+      el.textContent = Math.round(value).toLocaleString("en-US") + (el.dataset.suffix ?? "");
+    };
+    const counting = gsap.fromTo(
+      count,
+      { value: 0 },
       {
-        x: zone.left - pin.left,
-        y: zone.top - pin.top,
-        width: zone.width,
-        height: zone.height,
-        borderRadius: "24px",
-        duration: 3,
-        ease: "power2.inOut",
+        paused: true,
+        value: total,
+        duration: 2.2,
+        ease: "power2.out",
+        repeat: -1,
+        repeatDelay: 1.4,
+        onUpdate: () => write(count.value),
       },
-      0,
-    )
-    .to("#interfacePanel", { opacity: 1, duration: 1 }, 1.8)
-    .to("#detailsContent", { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }, 2.4);
+    );
+    stops.push(replay(el, counting));
+  });
+  return () => stops.forEach((stop) => stop());
 }
 
 /**
@@ -232,13 +272,12 @@ export function HomeEffects({ children }: { children: ReactNode }) {
     const controller = new AbortController();
     const { signal } = controller;
     const ctx = gsap.context(() => {});
-    let visionCtx: gsap.Context | undefined;
-    let resizeTimer: ReturnType<typeof setTimeout>;
+    const vision = gsap.matchMedia();
 
     // The order matters: ScrollTrigger measures triggers in creation order.
     ctx.add(() => {
       innovationReveal();
-      sectionReveals();
+      sectionReveals(signal);
     });
     ctx.add(() => marquees(signal));
     imageParallax(ctx, signal);
@@ -249,27 +288,19 @@ export function HomeEffects({ children }: { children: ReactNode }) {
     pageLoaded(signal).then(() => {
       if (signal.aborted) return;
       ctx.add(horizontalServices);
-      visionCtx = gsap.context(visionTimeline);
+      vision.add(VISION_STORY, () => visionStory({ start: "top top", end: "+=240%", pin: true }));
+      vision.add("(prefers-reduced-motion: no-preference)", visionEntrance);
+      // Small screens are not pinned: the steps change as the section passes.
+      vision.add(
+        "(prefers-reduced-motion: no-preference) and (max-width: 900px), (prefers-reduced-motion: no-preference) and (max-height: 560px)",
+        () => visionStory({ start: "top 45%", end: "top top" }),
+      );
       ScrollTrigger.refresh();
     });
 
-    window.addEventListener(
-      "resize",
-      () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          if (signal.aborted || !visionCtx) return;
-          visionCtx.revert();
-          visionCtx = gsap.context(visionTimeline);
-        }, 250);
-      },
-      { signal },
-    );
-
     return () => {
       controller.abort();
-      clearTimeout(resizeTimer);
-      visionCtx?.revert();
+      vision.revert();
       ctx.revert();
     };
   }, []);

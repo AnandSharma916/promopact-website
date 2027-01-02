@@ -45,7 +45,7 @@ export function SocialPhone() {
                   style={{ "--brand": work.color } as CSSProperties}
                 >
                   <div className={styles.profile}>
-                    <img src={logo(work.file)} alt="" fetchPriority={priority(i)} />
+                    <img src={logo(work.file)} alt={`${work.name} logo`} title={work.name} fetchPriority={priority(i)} />
                     <span>
                       <strong>{work.name}</strong>
                       <small>@{work.handle}</small>
@@ -57,7 +57,8 @@ export function SocialPhone() {
                       <img
                         key={post}
                         src={`${DIR}/${work.file}-${n + 1}.webp`}
-                        alt=""
+                        alt={`${work.name}: ${post}`}
+                        title={`${work.name}: ${post}`}
                         fetchPriority={priority(i)}
                       />
                     ))}
@@ -83,7 +84,8 @@ export function SocialPhone() {
                     className={layer(i)}
                     src={`${DIR}/${work.file}-${card + 1}.webp`}
                     fetchPriority={priority(i)}
-                    alt=""
+                    alt={`${work.name}: ${work.posts[card]}`}
+                    title={`${work.name}: ${work.posts[card]}`}
                   />
                 ),
             )}

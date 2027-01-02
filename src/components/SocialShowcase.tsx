@@ -14,7 +14,8 @@ function Posts({ work, copy = false }: { work: SocialWork; copy?: boolean }) {
         <li key={post}>
           <img
             src={`${DIR}/${work.file}-${i + 1}.webp`}
-            alt={copy ? "" : `${work.name} post: ${post}`}
+            alt={`${work.name} post: ${post}`}
+            title={`${work.name} post: ${post}`}
             width={480}
             height={576}
             loading="lazy"

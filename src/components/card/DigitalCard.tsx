@@ -248,7 +248,7 @@ export function DigitalCard({ person, view }: { person: Person; view: CardView }
       <main className="app-container">
         <header className="card-header">
           <div className="banner">
-            <img src={image(person.banner)} alt="PROMOPACT Banner" className="banner-bg-img" />
+            <img src={image(person.banner)} alt="PROMOPACT Banner" title="PROMOPACT Marketing Banner" className="banner-bg-img" />
             <button
               id="theme-toggle"
               className="theme-toggle-btn"
@@ -317,6 +317,7 @@ export function DigitalCard({ person, view }: { person: Person; view: CardView }
                     <img
                       src={image(person.profileLogo)}
                       alt="PROMOPACT Logo"
+                      title="PROMOPACT Marketing"
                       className="header-profile-logo-img"
                     />
                   ) : (
@@ -380,14 +381,14 @@ export function DigitalCard({ person, view }: { person: Person; view: CardView }
         </h3>
         <p className="modal-sub-text">Scan with any phone camera to save contact instantly</p>
         <div className="qr-card-display">
-          <img loading="lazy" id="card-qr-img" src={qrCodeUrl(person)} alt="Card QR Code" />
+          <img loading="lazy" id="card-qr-img" src={qrCodeUrl(person)} alt={`${person.name} Card QR Code`} title="Card QR Code" />
         </div>
         <p className="qr-card-name">{person.name}</p>
         <p className="qr-card-company">PROMOPACT Marketing India Pvt Ltd</p>
       </Modal>
 
       <Modal open={photoOpen} onClose={closePhoto} closeId="image-modal-close" className="image-modal-content">
-        <img loading="lazy" src={image(person.photo)} alt={person.name} className="enlarged-img" />
+        <img loading="lazy" src={image(person.photo)} alt={person.name} title={person.name} className="enlarged-img" />
         <div className="image-modal-caption">
           {person.name} - {person.designation}
         </div>

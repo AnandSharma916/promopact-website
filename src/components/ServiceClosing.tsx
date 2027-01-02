@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { PageStyle } from "@/components/PageStyle";
 
 /**
@@ -13,7 +13,7 @@ export function ServiceClosing() {
         <h2>Let’s build something people remember</h2>
         <p>Tell us about your goals and our team will suggest the right plan for you.</p>
         <div className="service-cta-actions">
-          <Link href="/contact-us">Get a Free Consultation</Link>
+          <StartProject>Get a Free Consultation</StartProject>
           <a href="https://wa.me/919211990110" target="_blank" rel="noopener">
             <i className="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
           </a>

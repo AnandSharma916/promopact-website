@@ -54,14 +54,14 @@ export function ClientSearch({ card }: { card?: boolean }) {
 
         <div className={styles.found}>
           <div className={styles.foundText}>
-            <img loading="lazy" src="/img/clients/mediplus.webp" alt="" className={styles.logo} />
+            <img loading="lazy" src="/img/clients/mediplus.webp" alt={`${client} logo`} title={client} className={styles.logo} />
             <span className={styles.url}>mediplusindialtd.com</span>
             <span className={styles.name}>{client}</span>
             <span className={styles.desc}>
               I.V. cannulas, blood collection and healthcare products.
             </span>
           </div>
-          <img loading="lazy" src="/img/hero/post-mediplus-1.webp" alt="" className={styles.photo} />
+          <img loading="lazy" src="/img/hero/post-mediplus-1.webp" alt={`${client} featured post`} title={`${client} SEO result`} className={styles.photo} />
         </div>
 
         <div className={styles.stats}>

@@ -3,7 +3,7 @@ import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { AdShowcase } from "@/components/AdShowcase";
 import { AdWork } from "@/components/AdWork";
 import { ClientAdPanel } from "@/components/ClientAdPanel";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { HelpCard } from "@/components/HelpCard";
 import { PageSchema } from "@/components/JsonLd";
@@ -55,7 +55,7 @@ export default function AdsManagementPage() {
               brand be seen, clicked on, and produce results.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary">
+              <StartProject className="btn-primary">
                 {" "}
                 Optimize My Ads{" "}
                 <svg
@@ -72,7 +72,7 @@ export default function AdsManagementPage() {
                   <line x1="12" y1="5" x2="12" y2="19"></line>
                   <polyline points="19 12 12 19 5 12"></polyline>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           <div className="image-container">
@@ -81,7 +81,7 @@ export default function AdsManagementPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/ad.webp" alt="Performance Marketing Dashboard" className="featured-img" fetchPriority="high" />
+              <img src="/img/opt/ad.webp" alt="Performance Marketing Dashboard" title="Performance Marketing Dashboard" className="featured-img" fetchPriority="high" />
             </div>
           </div>
         </div>
@@ -145,6 +145,7 @@ export default function AdsManagementPage() {
                 <img loading="lazy"
                   src="/img/ads/rikaya-black.webp"
                   alt="Rikaya Care ad: the secret to beautiful black hair"
+                  title="Rikaya Care Meta Ad Campaign"
                   className="base-image"
                 />
                 <div className="code-window">

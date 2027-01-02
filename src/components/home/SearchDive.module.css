@@ -321,6 +321,14 @@
   .bar { top: 15%; }
 }
 
+/* A phone on its side: the three figures share one row between the header and the steps. */
+@media (max-height: 500px) {
+  .stats { inset: 84px 16px 58px; gap: 10px; }
+  .stats div { width: calc((100% - 20px) / 3); box-sizing: border-box; padding: 12px 10px; border-radius: 18px; font-size: 0.85rem; }
+  .stats strong { font-size: 1.8rem; }
+  .stats p { margin: 0; font-size: 0.75rem; }
+}
+
 /* Portrait screens: the device is a phone */
 @media (max-aspect-ratio: 1/1) {
   .track { height: 560vh; }

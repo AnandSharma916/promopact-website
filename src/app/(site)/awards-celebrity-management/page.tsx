@@ -1,7 +1,7 @@
 import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { HelpCard } from "@/components/HelpCard";
 import { PageSchema } from "@/components/JsonLd";
@@ -45,7 +45,7 @@ export default function AwardsCelebrityManagementPage() {
               perfection.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary">
+              <StartProject className="btn-primary">
                 {" "}
                 Partner with Talent{" "}
                 <svg
@@ -64,7 +64,7 @@ export default function AwardsCelebrityManagementPage() {
                   <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                   <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           <div className="image-container">
@@ -76,6 +76,7 @@ export default function AwardsCelebrityManagementPage() {
               <img
                 src="/img/opt/award.webp"
                 alt="Awards &amp; Celebrity Management"
+                title="Awards & Celebrity Management"
                 className="featured-img" fetchPriority="high"
               />
             </div>
@@ -157,7 +158,7 @@ export default function AwardsCelebrityManagementPage() {
           <div className="magic-grid">
             <div className="magic-visual">
               <div className="image-wrapper">
-                <img loading="lazy" src="/img/opt/award2.webp" alt="Event Prestige" className="base-image" />
+                <img loading="lazy" src="/img/opt/award2.webp" alt="Event Prestige" title="India 5000 Best MSME Awards" className="base-image" />
                 <div className="code-window">
                   <div className="window-header">
                     <div className="dot red"></div>

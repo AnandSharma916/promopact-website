@@ -39,7 +39,8 @@ export function OrganizationSchema() {
               addressCountry: "IN",
             },
             sameAs: [
-              "https://www.instagram.com/promopactmarketingindia/",
+              "https://www.instagram.com/promopactmarketing_/",
+              "https://www.facebook.com/profile.php?id=61585630002870",
               "https://www.linkedin.com/company/promopact-marketing-india-pvt-ltd/",
               "https://www.youtube.com/@promopact",
             ],

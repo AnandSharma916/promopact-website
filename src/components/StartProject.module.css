@@ -1,0 +1,198 @@
+.overlay {
+  /* Used by the form's stylesheet. */
+  --purple: #8e24aa;
+  --dark: #1f1626;
+  --line: #eadff0;
+  position: fixed;
+  z-index: 5000; /* Above the header and chat, below the reCAPTCHA challenge. */
+  inset: 0;
+  display: grid;
+  padding: 16px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: rgba(31, 8, 36, 0.72);
+  animation: darken 0.2s;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay * {
+  box-sizing: border-box;
+}
+
+.popup {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  width: min(960px, 100%);
+  margin: auto;
+  outline: none;
+}
+
+/* The two cards shoot in from the sides and meet in the middle. */
+.intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 36px;
+  border-radius: 28px 0 0 28px;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(224, 30, 108, 0.48), rgba(42, 10, 51, 0.72)),
+    url("/img/opt/b.webp") center / cover no-repeat;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(15, 4, 20, 0.65);
+  animation: from-left 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.popup .form {
+  padding: 32px;
+  border: 0;
+  border-radius: 0 28px 28px 0;
+  color: #5d5566;
+  animation: from-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.intro h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.intro p {
+  margin: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+.contact a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fbe4ee;
+  color: #a30d49;
+  font-size: 1.1rem;
+  cursor: pointer;
+  animation: fade 0.2s 0.35s backwards;
+}
+
+.close:hover {
+  background: #c2185b;
+  color: #fff;
+}
+
+.close:focus-visible {
+  outline: 3px solid #8e24aa;
+  outline-offset: 2px;
+}
+
+/* Only the background fades, so the cards stay solid while they move. */
+@keyframes darken {
+  from {
+    background-color: transparent;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes from-left {
+  from {
+    transform: translateX(-100vw);
+  }
+}
+
+@keyframes from-right {
+  from {
+    transform: translateX(100vw);
+  }
+}
+
+@media (min-width: 761px) {
+  /* Keeps the first row of fields clear of the close button. */
+  .popup .form {
+    padding-top: 56px;
+  }
+}
+
+@media (max-width: 760px) {
+  .popup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    padding: 24px 22px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .intro h2 {
+    margin-bottom: 8px;
+  }
+
+  .intro p {
+    font-size: 0.95rem;
+  }
+
+  .contact {
+    flex-flow: row wrap;
+    gap: 10px 20px;
+    margin-top: 16px;
+    font-size: 0.9rem;
+  }
+
+  .popup .form {
+    padding: 24px 22px;
+    border-radius: 0 0 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .intro,
+  .popup .form,
+  .close {
+    animation: none;
+  }
+}

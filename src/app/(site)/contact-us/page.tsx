@@ -43,9 +43,14 @@ const STEPS = [
 
 const SOCIALS = [
   {
-    href: "https://www.instagram.com/promopactmarketingindia/",
+    href: "https://www.instagram.com/promopactmarketing_/",
     icon: "fa-brands fa-instagram",
     label: "Instagram",
+  },
+  {
+    href: "https://www.facebook.com/profile.php?id=61585630002870",
+    icon: "fa-brands fa-facebook-f",
+    label: "Facebook",
   },
   {
     href: "https://www.linkedin.com/company/promopact-marketing-india-pvt-ltd/",
@@ -70,6 +75,7 @@ export default function ContactUsPage() {
         precedence="default"
       />
       <PageStyle name="contact-us" />
+      <PageStyle name="contact-form" />
       <PageSchema path="/contact-us" />
 
       <section className="ct-hero">
@@ -182,7 +188,7 @@ export default function ContactUsPage() {
         </div>
       </section>
 
-      <RevealOnScroll selector="[data-ct-reveal]" activeClasses={["is-in"]} once />
+      <RevealOnScroll selector="[data-ct-reveal]" activeClasses={["is-in"]} />
     </main>
   );
 }

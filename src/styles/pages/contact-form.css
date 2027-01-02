@@ -1,0 +1,120 @@
+/* The contact form, on /contact-us and at the end of the homepage. */
+.ct-form-card {
+    padding: 44px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: #fff;
+}
+.ct-form-card h2 { margin-bottom: 28px; }
+.ct-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.ct-form-card label,
+.ct-services legend {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+.ct-fields input,
+.ct-form-card textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: #fdfaff;
+    color: var(--dark);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.ct-form-card textarea { margin-bottom: 22px; resize: vertical; }
+.ct-form-card textarea::placeholder { color: #776d80; }
+.ct-fields input:focus,
+.ct-form-card textarea:focus {
+    outline: none;
+    border-color: var(--purple);
+    box-shadow: 0 0 0 4px rgba(142, 36, 170, 0.14);
+}
+
+.ct-select { margin: 20px 0; }
+.ct-select select {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: #fdfaff;
+    color: var(--dark);
+    font: inherit;
+}
+.ct-select select:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 4px rgba(142, 36, 170, 0.14); }
+
+.ct-services { margin: 26px 0; border: 0; min-width: 0; }
+.ct-services > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.ct-services label { position: relative; margin: 0; font-weight: 500; cursor: pointer; }
+.ct-services input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ct-services span {
+    display: block;
+    padding: 9px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 50px;
+    transition: background 0.2s, border-color 0.2s;
+}
+.ct-services label:hover span { border-color: var(--purple); }
+.ct-services input:checked + span { border-color: var(--purple); background: var(--purple); color: #fff; }
+.ct-services input:focus-visible + span { outline: 3px solid rgba(142, 36, 170, 0.4); outline-offset: 2px; }
+
+.ct-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 34px;
+    border: 0;
+    border-radius: 50px;
+    background: linear-gradient(100deg, #d81b60, #8E24AA);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(190, 30, 120, 0.28);
+    transition: transform 0.25s;
+}
+.ct-button:hover { transform: translateY(-3px); }
+.ct-button[disabled] { opacity: 0.65; cursor: not-allowed; transform: none; }
+.ct-button:focus-visible, .ct-page a:focus-visible { outline: 3px solid #8E24AA; outline-offset: 3px; }
+
+/* reCAPTCHA and result message */
+.captcha-group { min-height: 78px; margin-bottom: 22px; }
+.captcha-group .g-recaptcha { transform-origin: 0 0; }
+.captcha-error { margin-top: 8px; color: #b91c1c; font-size: 0.9rem; font-weight: 600; }
+#toast {
+    position: fixed;
+    top: 96px;
+    right: 20px;
+    z-index: 9999;
+    max-width: calc(100vw - 40px);
+    padding: 16px 28px;
+    border-radius: 14px;
+    background: var(--dark);
+    color: #fff;
+}
+#toast.error { background: #b91c1c; }
+#toast.success { background: #15803d; }
+
+@media (max-width: 900px) {
+    .ct-form-card { padding: 32px 22px; border-radius: 24px; }
+}
+@media (max-width: 560px) {
+    .ct-fields { grid-template-columns: 1fr; }
+    .ct-services span { padding: 8px 13px; font-size: 0.88rem; }
+    .ct-form-card .ct-button { width: 100%; justify-content: center; }
+}
+/* reCAPTCHA is always 304px wide, so it is scaled to fit inside the form card. */
+@media (max-width: 400px) {
+    .captcha-group .g-recaptcha { width: 304px; transform: scale(0.9); }
+}
+@media (max-width: 359px) {
+    .captcha-group .g-recaptcha { transform: scale(0.76); }
+}

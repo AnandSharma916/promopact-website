@@ -28,7 +28,7 @@ const site = (file: string): Screens => ({
 /** Client websites shown on /website-development. */
 export const WEBSITE_CLIENTS: ClientProject[] = [
   { category: "automotive", industry: "Auto Parts", name: "Autologic Industries", tint: "#dc2626", desc: "Clutch kits and precision parts for two and three wheelers.", url: "https://autologicindustries.com/", screens: site("autologic") },
-  { category: "industrial", industry: "Playing Cards", name: "A India Print House", tint: "#c02125", desc: "Custom playing cards, promotional decks and educational cards.", url: "https://a-print-house-promopact.vercel.app/", screens: site("a-india-print-house") },
+  { category: "industrial", industry: "Playing Cards", name: "A India Print House", tint: "#c02125", desc: "Custom playing cards, promotional decks and educational cards.", url: "https://www.aiphplayingcards.in/", screens: site("a-india-print-house") },
   { category: "industrial", industry: "Kitchen Equipment", name: "Jyoti Equipments", tint: "#b91c1c", desc: "Commercial kitchen equipment for hotels and restaurants.", url: "https://jyotiequipments.com/", screens: site("jyoti-equipment") },
   { category: "industrial", industry: "Kitchen Chimneys", name: "ASVA India", tint: "#1f6b63", desc: "Kitchen chimneys and vacuum cleaners, made for other brands too.", url: "https://www.asvaindia.co.in/", screens: site("asva") },
   { category: "industrial", industry: "Decorative Lighting", name: "Light-Hut", tint: "#dc2626", desc: "Chandeliers, pendants, wall lamps and outdoor lights.", url: "https://www.lighthutdecorative.in/", screens: site("light-hut") },
@@ -45,6 +45,15 @@ export const WEBSITE_CLIENTS: ClientProject[] = [
   { category: "retail", industry: "Study Abroad", name: "Edzio Global", tint: "#1e3a8a", desc: "University selection, visas and loans for students going abroad.", url: "https://edzioglobal.com/", screens: site("edzio") },
   { category: "industrial", industry: "Dies & Moulds", name: "Ganpati Fastners", tint: "#0b57b0", desc: "Precision dies, carbide inserts and punch pins.", url: "https://ganpatifastners.com/", screens: site("ganpati-fastners") },
   { category: "industrial", industry: "Packaging", name: "Hybrid Packaging", tint: "#f59e0b", desc: "Corrugated boxes, mailer boxes and EPE foam packaging.", url: "https://hybridpackaging.in/", screens: site("hybrid-packaging") },
+  { category: "industrial", industry: "HVAC Systems", name: "Eurocon Systems", tint: "#0e7490", desc: "Air handling units, fan coil units, air washers and scrubbers.", url: "https://www.eurocon.in/", screens: site("eurocon") },
+  { category: "industrial", industry: "Footwear Chemicals", name: "Turbotech Chemical", tint: "#b91c1c", desc: "Pigments, coatings and compounds for PU, PVC and EVA footwear.", url: "https://www.turbotechchemical.com/", screens: site("turbotech") },
+  { category: "industrial", industry: "Labels & Ribbons", name: "Barcodes World", tint: "#1d4ed8", desc: "Barcode labels, shipping labels, thermal ribbons and paper rolls.", url: "https://www.barcodesworld.com/", screens: site("barcodes-world") },
+  { category: "industrial", industry: "Hydraulic Machines", name: "Atal Hose", tint: "#c2410c", desc: "Hose crimping, cutting, skiving and testing machines.", url: "https://www.hosecrimpingmachine.in/", screens: site("atal-hose") },
+  { category: "automotive", industry: "Two-Wheeler Parts", name: "RAW Two Wheeler", tint: "#dc2626", desc: "Durable spare parts for two-wheelers.", url: "https://www.rawautoparts.in/en", screens: site("raw") },
+  { category: "retail", industry: "Interior Design", name: "Quintessence Atelier", tint: "#8a6d4b", desc: "Interior and exterior design, with 3D visualisation.", url: "https://www.quintessenceatelier.in/", screens: site("quintessence-atelier") },
+  { category: "retail", industry: "Law Firm", name: "SN Partners", tint: "#1e3a5f", desc: "Full-service law firm in New Delhi.", url: "https://www.snpartners.in/", screens: site("sn-partners") },
+  { category: "retail", industry: "Career Counselling", name: "Open Minds Careers", tint: "#7c3aed", desc: "Personal career counselling, online and in person.", url: "https://www.openmindscareers.in/", screens: site("open-minds") },
+  { category: "healthcare", industry: "Surgical Implants", name: "Vartitva Health", tint: "#d9971e", desc: "Trauma, joint, spine and arthroscopy implants.", url: "https://www.vartitvahealth.com/", screens: site("vartitva-health") },
 ];
 
 /** Social media clients shown on /social-media. */

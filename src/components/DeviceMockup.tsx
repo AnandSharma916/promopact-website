@@ -18,18 +18,15 @@ type Props = {
 export function DeviceMockup({ project, alt: customAlt, variant, loading = "lazy" }: Props) {
   const screen = (device: "desktop" | "tablet" | "mobile") => {
     const isLogo = "logo" in project;
-    // Only the laptop image is described; the other two repeat it.
     const alt =
-      device !== "desktop"
-        ? ""
-        : (customAlt ??
-          (isLogo
-            ? `${project.name} logo`
-            : `${project.name} website on a laptop, tablet and phone`));
+      customAlt ??
+      (isLogo
+        ? `${project.name} logo (${device})`
+        : `${project.name} website on ${device}`);
     return (
       <div className={isLogo && project.dark ? `${styles.screen} ${styles.dark}` : styles.screen}>
         {isLogo ? (
-          <img className={styles.logo} src={project.logo} alt={alt} loading={loading} />
+          <img className={styles.logo} src={project.logo} alt={alt} title={alt} loading={loading} />
         ) : (
           <ScrollingShot
             src={project.screens[device]!}

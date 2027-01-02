@@ -15,7 +15,15 @@ export function FeedMotion({ work, profile }: Props) {
     return [...posts, ...posts];
   };
   const images = (list: string[]) =>
-    list.map((src, i) => <img key={i} src={src} alt="" loading="lazy" />);
+    list.map((src, i) => (
+      <img
+        key={i}
+        src={src}
+        alt={`${work.name} social media post`}
+        title={`${work.name} social media post`}
+        loading="lazy"
+      />
+    ));
 
   return (
     <div className={styles.frame} role="img" aria-label={`${work.name} Instagram page and posts`}>
@@ -28,7 +36,7 @@ export function FeedMotion({ work, profile }: Props) {
       </div>
 
       <div className={styles.brand}>
-        <img src={logo} alt="" />
+        <img src={logo} alt={`${work.name} logo`} title={work.name} />
         <strong>{work.name}</strong>
         <span className={styles.handle}>@{work.handle}</span>
         <span className={styles.industry}>{work.industry}</span>
@@ -37,7 +45,7 @@ export function FeedMotion({ work, profile }: Props) {
       <div className={styles.phone}>
         <div className={styles.profile}>
           <div className={styles.account}>
-            <img src={logo} alt="" />
+            <img src={logo} alt={`${work.name} logo`} title={work.name} />
             <div>
               <strong>{work.handle}</strong>
               <span>{work.name}</span>

@@ -1,6 +1,7 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { notFound } from "next/navigation";
 import { BreadcrumbSchema, ServiceSchema } from "@/components/JsonLd";
 import { LocationArt } from "@/components/LocationArt";
@@ -74,9 +75,9 @@ export default async function LocationPage({ params }: Props) {
             We help businesses in {listFormat.format(areas.slice(0, 3))} get found on Google and
             turn searches into enquiries.
           </p>
-          <Link href="/contact-us" className="ma-btn">
+          <StartProject className="ma-btn">
             Get a quote
-          </Link>
+          </StartProject>
           </div>
           <LocationArt places={areas} />
         </div>
@@ -112,7 +113,7 @@ export default async function LocationPage({ params }: Props) {
               How Google AI modeling works
             </Link>
           </div>
-          <img src="/img/opt/gm1.webp" alt="Google AI modeling" />
+          <img src="/img/opt/gm1.webp" alt={`Google AI modeling in ${place}`} title={`Google AI Modeling in ${place}`} />
         </div>
       </section>
 
@@ -142,7 +143,7 @@ export default async function LocationPage({ params }: Props) {
               <p>Our team works from New Delhi and can plan your project by phone and email.</p>
             </div>
             <div className="ma-cta-actions">
-              <Link href="/contact-us">Contact us</Link>
+              <StartProject>Contact us</StartProject>
               <a href="https://wa.me/919211990110" target="_blank" rel="noopener">
                 <i className="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
               </a>

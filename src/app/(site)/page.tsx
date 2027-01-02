@@ -2,21 +2,23 @@ import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { ClientSearch } from "@/components/ClientSearch";
 import { PageStyle } from "@/components/PageStyle";
-import { SiteSlideshow } from "@/components/SiteSlideshow";
+import { PostDeck } from "@/components/PostDeck";
 import { WorkSlideshow } from "@/components/WorkSlideshow";
 import { BrandTrack } from "@/components/home/BrandTrack";
 import { ClientLogos } from "@/components/home/ClientLogos";
 import { AdReel } from "@/components/home/AdReel";
+import { Enquiry } from "@/components/home/Enquiry";
 import { Hero } from "@/components/home/Hero";
 import { HomeEffects } from "@/components/home/HomeEffects";
 import { ReviewTrack } from "@/components/home/ReviewTrack";
 import { SearchDive } from "@/components/home/SearchDive";
-import { clientSite } from "@/lib/clients";
+import { VisionStory } from "@/components/home/VisionStory";
 import { pageMetadata } from "@/lib/pages";
 import { RANKINGS, TRAFFIC } from "@/lib/seo";
 import { SERVICE_WORK } from "@/lib/serviceWork";
 import { SERVICES } from "@/lib/services";
 import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 
 const X_GUARD = RANKINGS.find((client) => client.name === "X-Guard PPFilm")!;
 const MEDIPLUS = TRAFFIC.find((report) => report.name === "Mediplus India")!;
@@ -44,11 +46,11 @@ const PROMISES = [
   {
     title: "Our Promise to You",
     icon: "fa-solid fa-heart",
-    image: "/img/packaging/rikaya-box-dark-brown.webp",
-    alt: "Rikaya hair colour box in dark brown",
-    position: "50% 75%",
-    client: "Rikaya Care",
-    text: "One team for the packaging, online store, social media and ads.",
+    image: "/img/social-work/light-hut-6.webp",
+    alt: "Social media post we designed for Light-Hut",
+    position: "top",
+    client: "Light-Hut",
+    text: "One team for the website and social media.",
   },
 ];
 
@@ -116,9 +118,9 @@ export default function HomePage() {
             Technology isn’t an option anymore—it’s the backbone of success!
           </p>
           <div className="rev-item">
-            <Link href="/contact-us" className="btn-brand">
+            <StartProject className="btn-brand">
               Get Started
-            </Link>
+            </StartProject>
           </div>
         </div>
         <div className="image-side" id="revealImage">
@@ -144,9 +146,7 @@ export default function HomePage() {
               href="/website-development"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <SiteSlideshow
-                sites={["Jyoti Equipments", "Light-Hut", "Kinny", "Autologic Industries"].map(clientSite)}
-              />
+              <WorkSlideshow slides={SERVICE_WORK.website} />
               <div className="card-content">
                 <h3>WEBSITE DEVELOPMENT</h3>
                 <p>Promopact Marketing India Pvt Ltd provides full-service web design...</p>
@@ -158,7 +158,7 @@ export default function HomePage() {
               href="/shopify-development"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <SiteSlideshow sites={["Jain Abhushan Bhandar", "Rikaya Care"].map(clientSite)} />
+              <WorkSlideshow slides={SERVICE_WORK.shopify} />
               <div className="card-content">
                 <h3>Shopify Development</h3>
                 <p>
@@ -173,7 +173,7 @@ export default function HomePage() {
               href="/social-media"
               style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <WorkSlideshow slides={SERVICE_WORK.social} />
+              <PostDeck />
               <div className="card-content">
                 <h3>Social Media</h3>
                 <p>
@@ -287,61 +287,7 @@ export default function HomePage() {
           <div className="progress-bar" id="p-bar"></div>
         </div>
       </section>
-      <div id="sonicPinSection">
-        <div id="sonicTraveler">
-          <img loading="lazy" src="/img/opt/bban.webp" alt="Promopact Banner" />
-          <div id="heroContent"></div>
-        </div>
-        <div id="interfacePanel">
-          <div className="left-side">
-            <div className="grid-header">
-              <SectionTitle>Our <Accent>Vision</Accent></SectionTitle>
-            </div>
-            <div className="grid-layout">
-              <div id="sonicLandingZone"></div>
-              <div className="vision-links">
-                {[SERVICES[0], SERVICES[2], SERVICES[3]].map(({ href, label, icon }) => (
-                  <Link key={href} href={href}>
-                    <i className={icon} aria-hidden="true"></i> {label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="right-side" id="detailsScrollArea">
-            <div className="details-wrapper" id="detailsContent">
-              <span className="tag">Marketing Excellence</span>
-              <h3>Promopact Marketing India Pvt Ltd</h3>
-              <p>
-                A leading marketing firm focused on assisting companies in reaching their
-                objectives, established with a love for creativity and innovation. We specialize in
-                a broad range of services focused on expanding the reach and impact of your brand,
-                all built on a foundation of excellence and client satisfaction.
-              </p>
-              <p>
-                Our team of seasoned experts puts out endless effort to provide solutions that are
-                tailored to your particular requirements. We use modern tools and innovative
-                insights to guarantee your success, from SEO techniques that promote organic growth
-                to social media campaigns that captivate consumers.
-              </p>
-              <h4 style={{ fontFamily: "'Oswald'", textTransform: "uppercase", marginTop: "40px" }}>
-                Why Partner With Us
-              </h4>
-              <ul className="feature-list">
-                <li>Data-driven strategies that deliver measurable and sustainable results.</li>
-                <li>Creativity combined with performance-focused marketing to maximize ROI.</li>
-                <li>
-                  Collaborative approach to understand goals, challenges, and market dynamics.
-                </li>
-                <li>Transparency, communication, and long-term partnerships.</li>
-                <li>Strong digital identities for both startups and enterprises.</li>
-                <li>Continuous optimization and market analysis to stay ahead.</li>
-                <li>Scalable and flexible solutions designed to grow alongside your business.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+      <VisionStory />
       <section className="branding-experience">
         <div className="be-content-overlay">
           <h2 className="be-main-title">
@@ -397,15 +343,15 @@ export default function HomePage() {
             </p>
           </div>
           <div className="arch-image-stack">
-            <img loading="lazy" src="/img/hero/rupika/festive.webp" className="arch-img-primary" alt="Gold and silver jewellery from our client Rupika Store" />{" "}
-            <img loading="lazy" src="/img/social-work/rikaya-2.webp" className="arch-img-secondary" alt="Colour Beyond Ordinary, a social media post for our client Rikaya Care" />
+            <img loading="lazy" src="/img/hero/rupika/festive.webp" className="arch-img-primary" alt="Gold and silver jewellery from our client Rupika Store" title="Rupika Store Jewellery" />{" "}
+            <img loading="lazy" src="/img/social-work/x-guard-5.webp" className="arch-img-secondary" alt="Keep Your Car Looking Brand New, a social media post for our client X-Guard PPF" title="X-Guard PPF Social Media Post" />
           </div>
         </section>
         {/* SERVICES */}
         <section className="arch-grid">
           {PROMISES.map(({ title, icon, image, alt, position, client, text }) => (
             <div key={title} className="arch-card arch-gsap-reveal">
-              <img loading="lazy" src={image} alt={alt} style={{ objectPosition: position }} />
+              <img loading="lazy" src={image} alt={alt} title={client} style={{ objectPosition: position }} />
               <div className="arch-overlay">
                 <div className="arch-icon-box">
                   <i className={icon} aria-hidden="true"></i>
@@ -441,6 +387,7 @@ export default function HomePage() {
           <ReviewTrack />
         </section>
       </div>
+      <Enquiry />
     </HomeEffects>
   );
 }

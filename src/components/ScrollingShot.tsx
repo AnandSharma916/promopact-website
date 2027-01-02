@@ -29,6 +29,7 @@ export function ScrollingShot({ src, alt, seconds = 24, loading }: Props) {
         className={ratio ? `${styles.page} ${styles.running}` : styles.page}
         src={src}
         alt={alt}
+        title={alt}
         loading={loading}
         style={{ "--seconds": `${seconds}s`, "--ratio": ratio } as CSSProperties}
       />

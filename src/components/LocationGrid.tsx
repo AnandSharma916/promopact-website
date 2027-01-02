@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { LOCATIONS, type Location } from "@/lib/locations";
 
 export function LocationGrid({ region }: { region: Location["region"] }) {
@@ -19,12 +20,12 @@ export function LocationGrid({ region }: { region: Location["region"] }) {
         </li>
       ))}
       <li className="ma-more">
-        <Link href="/contact-us" className="ma-card">
+        <StartProject className="ma-card">
           <i className="fa-solid fa-map-location-dot" aria-hidden="true"></i>
           <span>
             <strong>Somewhere else?</strong> Tell us your city
           </span>
-        </Link>
+        </StartProject>
       </li>
     </ul>
   );

@@ -3,7 +3,7 @@ import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { BrandKitBox } from "@/components/BrandKitBox";
 import { BrandKitWindow } from "@/components/BrandKitWindow";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { PackagingShowcase } from "@/components/PackagingShowcase";
 import { HelpCard } from "@/components/HelpCard";
@@ -12,6 +12,7 @@ import { PageStyle } from "@/components/PageStyle";
 import { pageMetadata } from "@/lib/pages";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { ServiceClosing } from "@/components/ServiceClosing";
+import { FesShowcase } from "@/components/ShootShowcase";
 
 export const metadata = pageMetadata("/brand-kit-designing");
 
@@ -52,7 +53,7 @@ export default function BrandKitDesigningPage() {
               recognition, foster trust, and create an unforgettable impression.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary">
+              <StartProject className="btn-primary">
                 {" "}
                 Start My Design{" "}
                 <svg
@@ -68,7 +69,7 @@ export default function BrandKitDesigningPage() {
                 >
                   <path d="M12 19l7-7-7-7M5 12h14"></path>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           <div className="image-container">
@@ -145,6 +146,7 @@ export default function BrandKitDesigningPage() {
       </section>
       <PunchLine page="brandKit" />
       <PackagingShowcase />
+      <FesShowcase />
       <section className="magic-code-section">
         <div className="magic-container">
           <div className="magic-grid">

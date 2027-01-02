@@ -76,4 +76,4 @@ Terms (/terms-and-condition):
 - Standard projects take at most 45 days from verification and receipt of the client's material. Timelines for customised projects are given in writing after the requirement is studied.
 - The SEO target is up to 75% of the agreed keywords on Google's first page in about 45 to 60 business days after the optimised website is live and indexed. It is a target, not a guarantee. If it is missed although the client met the conditions, optimisation continues free for up to 3 more months; there is no refund for rankings.
 - Website and AI modeling packages do not include a commitment on enquiries. That is available only as a separate package.
-Privacy: /privacy-policy. About the company: /about-us.`;
+Privacy: /privacy-policy. About the company: /about-us. Catalog of client work, to view or download as a PDF: /catalog.`;

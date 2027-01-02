@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
 import { SERVICES } from "@/lib/services";
 
 type Recaptcha = {
@@ -30,7 +30,15 @@ const FIELDS = [
 /** Sent to the inbox as "Product/Service". */
 const INTERESTS = [...SERVICES.map(({ label }) => label), "Business Software", "Not sure yet"];
 
-export function ContactForm() {
+/**
+ * `compact` asks for the service in a dropdown, for places with less room. `service` is the one
+ * of INTERESTS that is already chosen there.
+ */
+export function ContactForm({ compact = false, service = "" }: { compact?: boolean; service?: string }) {
+  // A page can hold two forms: its own and the one in the StartProject popup.
+  const id = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [near, setNear] = useState(false);
   const captchaBox = useRef<HTMLDivElement>(null);
   const widget = useRef<number>(undefined);
   const [captchaMissing, setCaptchaMissing] = useState(false);
@@ -42,6 +50,20 @@ export function ContactForm() {
     const timer = setTimeout(() => setToast(null), 5000);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  // reCAPTCHA is heavy, so it loads only when the visitor gets close to the form.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "800px 0px" },
+    );
+    observer.observe(formRef.current!);
+    return () => observer.disconnect();
+  }, []);
 
   const renderCaptcha = () => {
     window.grecaptcha?.ready(() => {
@@ -79,31 +101,45 @@ export function ContactForm() {
 
   return (
     <>
-      <form id="contactPageForm" method="post" onSubmit={onSubmit}>
+      <form ref={formRef} id="contactPageForm" method="post" onSubmit={onSubmit}>
         <div className="ct-fields">
           {FIELDS.map(({ name, label, type, autoComplete }) => (
             <div key={name}>
-              <label htmlFor={name}>{label}</label>
-              <input type={type} id={name} name={name} autoComplete={autoComplete} required />
+              <label htmlFor={id + name}>{label}</label>
+              <input type={type} id={id + name} name={name} autoComplete={autoComplete} required />
             </div>
           ))}
         </div>
-        <fieldset className="ct-services">
-          <legend>What do you need help with?</legend>
-          <div>
-            {INTERESTS.map((interest) => (
-              <label key={interest}>
-                <input type="radio" name="productService" value={interest} required />
-                <span>{interest}</span>
-              </label>
-            ))}
+        {compact ? (
+          <div className="ct-select">
+            <label htmlFor={`${id}productService`}>What do you need help with?</label>
+            <select id={`${id}productService`} name="productService" defaultValue={service} required>
+              <option value="" disabled>
+                Choose a service
+              </option>
+              {INTERESTS.map((interest) => (
+                <option key={interest}>{interest}</option>
+              ))}
+            </select>
           </div>
-        </fieldset>
-        <label htmlFor="message">Your message</label>
+        ) : (
+          <fieldset className="ct-services">
+            <legend>What do you need help with?</legend>
+            <div>
+              {INTERESTS.map((interest) => (
+                <label key={interest}>
+                  <input type="radio" name="productService" value={interest} required />
+                  <span>{interest}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        <label htmlFor={`${id}message`}>Your message</label>
         <textarea
-          id="message"
+          id={`${id}message`}
           name="message"
-          rows={4}
+          rows={compact ? 3 : 4}
           placeholder="Tell us about your business and goals"
           required
         ></textarea>
@@ -132,10 +168,12 @@ export function ContactForm() {
         {toast?.message}
       </div>
 
-      <Script
-        src="https://www.google.com/recaptcha/api.js?render=explicit"
-        onReady={renderCaptcha}
-      />
+      {near && (
+        <Script
+          src="https://www.google.com/recaptcha/api.js?render=explicit"
+          onReady={renderCaptcha}
+        />
+      )}
     </>
   );
 }

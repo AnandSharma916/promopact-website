@@ -1,6 +1,6 @@
 import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { InfluencerPhone } from "@/components/InfluencerPhone";
 import { InfluencerShowcase, REELS } from "@/components/InfluencerShowcase";
@@ -54,7 +54,7 @@ export default function InfluencerMarketingPage() {
               influence into impact and trust into transactions.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary">
+              <StartProject className="btn-primary">
                 {" "}
                 Find Your Voice{" "}
                 <svg
@@ -71,7 +71,7 @@ export default function InfluencerMarketingPage() {
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           <div className="image-container">
@@ -204,6 +204,7 @@ export default function InfluencerMarketingPage() {
                 <img loading="lazy"
                   src="/img/influencers/amay-tyagi.webp"
                   alt="Reel by @amay_tyagi2024 for Rikaya Care"
+                  title="Influencer Reel by @amay_tyagi2024 for Rikaya Care"
                   className="base-image"
                   style={{ objectFit: "cover", objectPosition: "center 65%" }}
                 />

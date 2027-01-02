@@ -82,7 +82,7 @@ export function InvoiceForm() {
           <tbody>
             <tr>
               <td className="header-left">
-                <img src="/img/logo.png" alt="Company Logo" style={{ maxWidth: "110px" }} />
+                <img src="/img/logo.png" alt="Promopact Marketing logo" title="Promopact Marketing" style={{ maxWidth: "110px" }} />
                 <br />
                 <strong>
                   Administrative Office:
@@ -323,7 +323,7 @@ export function InvoiceForm() {
               </p>
             </td>
             <td className="qr-code">
-              <img src="/img/img31.jpg" alt="QR Code" />
+              <img src="/img/img31.jpg" alt="Payment QR Code" title="Payment QR Code" />
             </td>
           </tr>
         </tbody>

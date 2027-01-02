@@ -2,8 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
+type Props = {
+  src: string;
+  poster?: string;
+  /** An upright (4:5) version for phones. The page gives the box that shape. */
+  portrait?: string;
+  /** What the video shows, when it says something the page does not. */
+  label?: string;
+};
+
 /** Muted looping background video. It downloads and plays only near the screen. */
-export function BackgroundVideo({ src, poster }: { src: string; poster?: string }) {
+export function BackgroundVideo({ src, poster, portrait, label }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -23,7 +32,8 @@ export function BackgroundVideo({ src, poster }: { src: string; poster?: string 
   return (
     <video
       ref={ref}
-      src={src}
+      src={portrait ? undefined : src}
+      aria-label={label}
       poster={poster}
       preload="none"
       muted
@@ -37,6 +47,13 @@ export function BackgroundVideo({ src, poster }: { src: string; poster?: string 
         height: "100%",
         objectFit: "cover",
       }}
-    />
+    >
+      {portrait && (
+        <>
+          <source src={portrait} media="(max-width: 768px) and (orientation: portrait)" type="video/mp4" />
+          <source src={src} type="video/mp4" />
+        </>
+      )}
+    </video>
   );
 }

@@ -37,7 +37,7 @@ export function BrandKitBox() {
             >
               <div className={styles.card}>
                 {src ? (
-                  <img src={`/img/${src}.webp`} alt="" />
+                  <img src={`/img/${src}.webp`} alt={`Rikaya brand kit — ${label}`} title={`Rikaya ${label}`} />
                 ) : (
                   <div className={styles.colors}>
                     {RIKAYA_COLORS.map(({ name, value }) => (
@@ -51,7 +51,7 @@ export function BrandKitBox() {
           )),
         )}
         <div className={styles.front}>
-          <img src="/img/social-work/rikaya-logo.webp" alt="" />
+          <img src="/img/social-work/rikaya-logo.webp" alt="Rikaya Care logo" title="Rikaya Care" />
           <span>
             <strong>RIKAYA</strong>
             Brand kit

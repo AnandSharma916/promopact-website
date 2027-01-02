@@ -21,17 +21,30 @@ const WEBSITES = [
   "santosh-nursery",
   "kinny",
   "kee-diagnostics",
+  "eurocon",
+  "quintessence-atelier",
+  "raw",
+  "sn-partners",
+  "barcodes-world",
+  "atal-hose",
+  "turbotech",
+  "open-minds",
 ];
 
 const SEO_COLORS = ["#d81b60", "#6a1b9a", "#1565c0", "#00796b"];
 
-const picture = (src: string, className: string) => (
-  <img key={src} loading="lazy" src={src} alt="" className={className} />
+const picture = (src: string, className: string, label: string) => (
+  <img key={src} loading="lazy" src={src} alt={label} title={label} className={className} />
 );
 
+const labelFrom = (src: string, suffix: string) => {
+  const name = src.split("/").pop()!.replace(/\.webp$/, "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  return `${name} ${suffix}`;
+};
+
 const TRACKS: Record<"social" | "websites" | "seo", ReactNode[]> = {
-  social: POSTS.map((src) => picture(src, styles.post)),
-  websites: WEBSITES.map((file) => picture(`/img/work/${file}.webp`, styles.website)),
+  social: POSTS.map((src) => picture(src, styles.post, labelFrom(src, "social media post"))),
+  websites: WEBSITES.map((file) => picture(`/img/work/${file}.webp`, styles.website, labelFrom(file, "website design"))),
   // Page 1 growth of SEO clients, with an analytics report after every fourth card and the last one.
   seo: RANKINGS.flatMap(({ name, before, after }, i) => {
     const card = (
@@ -44,7 +57,9 @@ const TRACKS: Record<"social" | "websites" | "seo", ReactNode[]> = {
       </div>
     );
     const report = (i % 4 === 3 || i === RANKINGS.length - 1) && TRAFFIC[Math.floor(i / 4)];
-    return report ? [card, picture(`/img/seo/${report.file}.webp`, styles.website)] : [card];
+    return report
+      ? [card, picture(`/img/seo/${report.file}.webp`, styles.website, `${report.name} Google Analytics SEO report`)]
+      : [card];
   }),
 };
 

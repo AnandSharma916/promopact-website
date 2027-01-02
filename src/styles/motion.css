@@ -5,8 +5,14 @@
  * animations, and visitors who prefer less motion, simply see the finished page.
  * Only `translate`, `scale` and `rotate` are used: they add to the `transform` animations
  * the pages already have, and never hide text.
+ *
+ * Most have a second animation for leaving at the top of the screen. Scrolling back up plays it
+ * in reverse, so things move in from that side too.
  */
 .page-progress { display: none; }
+/* Things that slide in from the side must not make the page scroll sideways.
+   `clip`, not `hidden`: it keeps sticky sections and scroll animations working. */
+.page-content { overflow-x: clip; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -17,6 +23,11 @@
     @keyframes sm-open { from { scale: 0.82; } }
     @keyframes sm-pop { from { scale: 0.3; rotate: -90deg; } }
     @keyframes sm-settle { from { scale: 1.22; } }
+    @keyframes sm-rise-out { to { translate: 0 -70px; scale: 0.94; } }
+    @keyframes sm-left-out { to { translate: -60px 0; } }
+    @keyframes sm-right-out { to { translate: 40px 0; } }
+    @keyframes sm-open-out { to { scale: 0.82; } }
+    @keyframes sm-pop-out { to { scale: 0.3; rotate: 90deg; } }
     @keyframes sm-dive { to { scale: 1.14; translate: 0 50px; } }
 
     /* How far down the page the visitor is */
@@ -36,35 +47,35 @@
     /* Cards rise one after another */
     .benefit-item, .value-card, .seo-card, .eco-item, .portfolio-grid > *,
     .ma-grid > li, .ct-channel, .about-mission-card {
-      animation: sm-rise ease-out both;
+      animation: sm-rise ease-out both, sm-rise-out ease-in forwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 90%;
+      animation-range: entry 0% entry 90%, exit 0% exit 100%;
     }
-    :is(.benefit-item, .value-card, .eco-item, .ma-grid > li, .ct-channel):nth-child(3n + 2) { animation-range: entry 10% entry 110%; }
-    :is(.benefit-item, .value-card, .eco-item, .ma-grid > li, .ct-channel):nth-child(3n) { animation-range: entry 20% entry 130%; }
+    :is(.benefit-item, .value-card, .eco-item, .ma-grid > li, .ct-channel):nth-child(3n + 2) { animation-range: entry 10% entry 110%, exit 0% exit 100%; }
+    :is(.benefit-item, .value-card, .eco-item, .ma-grid > li, .ct-channel):nth-child(3n) { animation-range: entry 20% entry 130%, exit 0% exit 100%; }
 
     /* Large panels open up like a camera moving in */
     .full-img-section, .service-cta, .ma-cta {
-      animation: sm-open ease-out both;
+      animation: sm-open ease-out both, sm-open-out ease-in forwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+      animation-range: entry 0% entry 100%, exit 0% exit 100%;
     }
 
     /* Lists slide in from the side, and step numbers roll in */
     .process-step, .faq-item:nth-child(odd) {
-      animation: sm-left ease-out both;
+      animation: sm-left ease-out both, sm-left-out ease-in forwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 120%;
+      animation-range: entry 0% entry 120%, exit 0% exit 100%;
     }
     .feature-item, .faq-item:nth-child(even) {
-      animation: sm-right ease-out both;
+      animation: sm-right ease-out both, sm-right-out ease-in forwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 120%;
+      animation-range: entry 0% entry 120%, exit 0% exit 100%;
     }
     .step-number, .feature-icon {
-      animation: sm-pop ease-out both;
+      animation: sm-pop ease-out both, sm-pop-out ease-in forwards;
       animation-timeline: view();
-      animation-range: entry 0% cover 25%;
+      animation-range: entry 0% cover 25%, cover 80% cover 100%;
     }
 
     /* Pictures settle inside their frames. The frame clips, so it has to own the timeline. */
@@ -84,15 +95,15 @@
 
     /* Software and Shopify pages */
     [data-reveal] {
-      animation: sm-open ease-out both;
+      animation: sm-open ease-out both, sm-open-out ease-in forwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 0% entry 60%, exit 0% exit 100%;
     }
 
     .arch-footer-grid > div {
-      animation: sm-rise ease-out both;
+      animation: sm-rise ease-out both, sm-rise-out ease-in forwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+      animation-range: entry 0% entry 60%, exit 0% exit 100%;
     }
   }
 }

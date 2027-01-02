@@ -20,7 +20,8 @@ export function FloatingDevices({ layers, alt, backdrop, loading, style }: Props
           key={src}
           className={backdrop && i === 0 ? `${styles.layer} ${styles.still}` : styles.layer}
           src={src}
-          alt=""
+          alt={alt}
+          title={alt}
           loading={loading}
         />
       ))}

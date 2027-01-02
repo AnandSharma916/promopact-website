@@ -28,9 +28,12 @@ export function InfluencerPhone() {
       <div className={styles.glow}></div>
       <div className={styles.phone}>
         <div className={styles.screen}>
-          {SLIDES.map((src, i) => (
-            <img key={src} className={styles.slide} style={order(i)} src={src} alt="" />
-          ))}
+          {SLIDES.map((src, i) => {
+            const label = src.split("/").pop()!.replace(/\.webp$/, "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+            return (
+              <img key={src} className={styles.slide} style={order(i)} src={src} alt={label} title={label} />
+            );
+          })}
           <div className={styles.bars}>
             {SLIDES.map((src, i) => (
               <span key={src} style={order(i)}></span>
@@ -43,7 +46,7 @@ export function InfluencerPhone() {
             <i className="fa-regular fa-bookmark"></i>
           </div>
           <div className={styles.brand}>
-            <img src="/img/social-work/rikaya-logo.webp" alt="" />
+            <img src="/img/social-work/rikaya-logo.webp" alt="Rikaya Care logo" title="Rikaya Care" />
             <span>
               <strong>rikayacare</strong>
               <small>Natural hair colour</small>

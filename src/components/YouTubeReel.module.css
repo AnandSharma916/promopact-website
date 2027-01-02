@@ -1,0 +1,73 @@
+/* The frame comes from service-refresh.css; everything inside is sized from it. Five chapters of three seconds. */
+.stage.stage {
+  --turn: 3s;
+  --thumb: 17cqh;
+  container-type: size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5cqh;
+  padding: 14px 0 0;
+  background: radial-gradient(circle at 50% 48%, #3a0710, #0f0f0f 62%);
+}
+
+/* Real thumbnails drift past in opposite directions. */
+.strip { display: flex; flex: none; width: max-content; animation: drift 70s linear infinite; }
+.shorts { animation-duration: 90s; animation-direction: reverse; }
+.stage .thumb { flex: none; width: auto; height: var(--thumb); margin-right: 1.6cqh; border-radius: 1.6cqh; object-fit: cover; opacity: 1; }
+.stage .videos .thumb { aspect-ratio: 16 / 9; }
+.stage .shorts .thumb { aspect-ratio: 10 / 11; }
+
+.lines {
+  --size: min(10.4cqw, 10.8cqh);
+  display: grid;
+  justify-content: center;
+  gap: 0.11em;
+  font-family: "Inter", sans-serif;
+  font-size: var(--size);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* One word leaves exactly as the next arrives, so they never overlap. 0.76em is the height of a capital letter with a little air. */
+.line { position: relative; width: 100cqw; height: calc(0.76em - var(--far) * 0.17em); overflow: hidden; opacity: calc(1 - var(--far) * 0.27); }
+.line span { position: absolute; right: 0; left: 0; height: 0.76em; line-height: 0.76em; white-space: nowrap; animation: roll calc(5 * var(--turn)) calc((var(--i) - 5) * var(--turn) + var(--far) * 90ms) infinite both; }
+/* Lines above lose their lower part, lines below their upper part. */
+.line[data-side="-1"] span, .line[data-side="0"] span { top: 0; }
+.line[data-side="1"] span { bottom: 0; }
+.line[data-side="0"] { color: #ff3b4e; }
+
+.player { flex: none; padding: 0 clamp(16px, 3cqw, 48px) 12px; color: #fff; }
+/* The gaps in the bar are the chapters. */
+.bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.28); overflow: hidden; mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 4px), transparent calc(20% - 4px) 20%); }
+.played { height: 100%; background: #ff0033; transform-origin: left; animation: play calc(5 * var(--turn)) linear infinite; }
+.controls { display: flex; align-items: center; gap: 16px; margin-top: 10px; font-size: clamp(0.85rem, 1.3cqw, 1.05rem); line-height: 1.4; }
+.chapter { position: relative; flex: 1; height: 1.4em; overflow: hidden; font-weight: 700; }
+.chapter span { position: absolute; top: 0; left: 0; white-space: nowrap; animation: roll calc(5 * var(--turn)) calc((var(--i) - 5) * var(--turn)) infinite both; }
+.credit { color: #c9c9c9; text-align: right; }
+
+@keyframes drift { to { transform: translateX(-50%); } }
+@keyframes play { from { transform: scaleX(0); } }
+@keyframes roll {
+  0% { transform: translateY(110%); animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  5%, 20% { transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1); }
+  25%, 100% { transform: translateY(-110%); }
+}
+
+@media (max-width: 600px) {
+  .stage.stage { --thumb: 18cqh; aspect-ratio: 3 / 4; }
+  .lines { --size: 10.4cqw; }
+  .controls { flex-wrap: wrap; gap: 2px 12px; }
+  .credit { flex-basis: 100%; font-size: 0.75rem; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip, .played, .line span, .chapter span { animation: none; }
+  .line span:not(:first-child), .chapter span:not(:first-child) { display: none; }
+  .played { transform: scaleX(0.2); }
+}

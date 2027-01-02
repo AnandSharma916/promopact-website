@@ -18,13 +18,14 @@ export function BrandKitWindow() {
   return (
     <div className="image-wrapper">
       <div className={styles.tubes}>
-        {TUBES.map(({ file }, turn) => (
+        {TUBES.map(({ shade, file }, turn) => (
           <img
             key={file}
             loading="lazy"
             fetchPriority={turn === 0 ? "auto" : "low"}
             src={`/img/packaging/rikaya-tube-${file}.webp`}
-            alt={turn === 0 ? "Rikaya hair colour tube in three shades" : ""}
+            alt={`Rikaya hair colour tube — ${shade}`}
+            title={`Rikaya ${shade} Tube`}
             className="base-image"
             style={step(turn)}
           />
@@ -60,7 +61,8 @@ export function BrandKitWindow() {
                   key={size}
                   className={styles.logo}
                   src="/img/social-work/rikaya-logo.webp"
-                  alt={size === 76 ? "Rikaya logo" : ""}
+                  alt={`Rikaya logo (${size}px)`}
+                  title={`Rikaya logo (${size}px)`}
                   width={size}
                   height={size}
                   loading="lazy"

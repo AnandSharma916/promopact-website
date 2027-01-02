@@ -1,7 +1,7 @@
 import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { MouseEffects } from "@/components/MouseEffects";
 import { HelpCard } from "@/components/HelpCard";
@@ -52,7 +52,7 @@ export default function SocialMediaPage() {
               remember you.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary">
+              <StartProject className="btn-primary">
                 {" "}
                 Start Your Project{" "}
                 <svg
@@ -69,7 +69,7 @@ export default function SocialMediaPage() {
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           <div className="image-container">
@@ -232,7 +232,7 @@ export default function SocialMediaPage() {
           <div className="magic-grid">
             <div className="magic-visual">
               <div className="image-wrapper">
-                <img loading="lazy" src="/img/opt/sm1.webp" alt="Viral Growth" className="base-image" />
+                <img loading="lazy" src="/img/opt/sm1.webp" alt="Viral Growth" title="Social Media Viral Growth" className="base-image" />
                 <div className="code-window">
                   <div className="window-header">
                     <div className="dot red"></div>

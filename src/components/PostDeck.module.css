@@ -1,0 +1,109 @@
+.deck {
+  position: relative;
+  container-type: size;
+  height: min(400px, 46vh);
+  margin-bottom: 25px;
+  overflow: hidden;
+  border-radius: 20px;
+  /* The stage takes on the colour of the client in front. */
+  background-color: color-mix(in srgb, var(--tint) 38%, #1d1024);
+  background-image: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.28), transparent 62%);
+  transition: background-color 0.9s;
+}
+
+.deck .post {
+  --width: min(62cqh, 72cqw);
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: var(--width);
+  height: auto;
+  aspect-ratio: 5 / 6;
+  margin: calc(var(--width) * -0.6) 0 0 calc(var(--width) * -0.5);
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
+  transition:
+    transform 0.9s cubic-bezier(0.3, 0.8, 0.25, 1),
+    filter 0.9s,
+    z-index 0.9s;
+}
+
+/* Every post stays solid, so two creatives never show through each other. */
+.deck .post[data-at="0"] {
+  z-index: 4;
+  transform: perspective(900px);
+}
+
+.deck .post[data-at="1"] {
+  z-index: 3;
+  filter: brightness(0.72);
+  transform: perspective(900px) translateX(64%) rotateY(-28deg) scale(0.82);
+}
+
+.deck .post[data-at="-1"] {
+  z-index: 3;
+  filter: brightness(0.72);
+  transform: perspective(900px) translateX(-64%) rotateY(28deg) scale(0.82);
+}
+
+.deck .post[data-at="2"] {
+  z-index: 2;
+  filter: brightness(0.45);
+  transform: perspective(900px) translateX(104%) rotateY(-36deg) scale(0.66);
+}
+
+.deck .post[data-at="-2"] {
+  z-index: 2;
+  filter: brightness(0.45);
+  transform: perspective(900px) translateX(-104%) rotateY(36deg) scale(0.66);
+}
+
+/* Hidden behind the front post. */
+.deck .post[data-at="3"],
+.deck .post[data-at="-3"] {
+  z-index: 1;
+  filter: brightness(0.3);
+  transform: perspective(900px) scale(0.55);
+}
+
+.caption {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 4.5cqh;
+  left: 0;
+  padding: 0 12px;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-align: center;
+  animation: rise 0.6s 0.15s both;
+}
+
+.caption strong {
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+.caption span {
+  opacity: 0.8;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck,
+  .deck .post {
+    transition: none;
+  }
+
+  .caption {
+    animation: none;
+  }
+}

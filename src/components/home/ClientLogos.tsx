@@ -95,7 +95,8 @@ export function ClientLogos() {
                     <img
                       loading="lazy"
                       src={`/img/clients/${file}.webp`}
-                      alt={copy ? "" : `${name} logo`}
+                      alt={`${name} logo`}
+                      title={name}
                     />
                   </li>
                 ))}

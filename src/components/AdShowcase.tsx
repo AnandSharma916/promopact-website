@@ -7,7 +7,7 @@ const LOGO = "/img/social-work/rikaya-logo.webp";
 function Advertiser({ name }: { name: string }) {
   return (
     <div className={styles.advertiser}>
-      <img src={LOGO} alt="" width={36} height={36} loading="lazy" />
+      <img src={LOGO} alt={`${name} logo`} title={name} width={36} height={36} loading="lazy" />
       <span>
         <strong>{name}</strong>
         <small>Sponsored</small>
@@ -44,7 +44,7 @@ function SearchScreen({ query, name, turn, dark }: { query: string; name: string
       </div>
       <div className={styles.found}>
         <div className={styles.account}>
-          <img src={LOGO} alt="" width={40} height={40} loading="lazy" />
+          <img src={LOGO} alt={`${name} logo`} title={name} width={40} height={40} loading="lazy" />
           <span>
             <strong>{name}</strong>
             <small>Natural Hair Colour</small>
@@ -52,9 +52,12 @@ function SearchScreen({ query, name, turn, dark }: { query: string; name: string
           <span className={styles.tap}></span>
         </div>
         <div className={styles.products}>
-          {PRODUCTS.map((product) => (
-            <img key={product} src={`/img/shopify/rikaya-${product}.webp`} alt="" loading="lazy" />
-          ))}
+          {PRODUCTS.map((product) => {
+            const label = `Rikaya ${product.replace(/-/g, " ")}`;
+            return (
+              <img key={product} src={`/img/shopify/rikaya-${product}.webp`} alt={label} title={label} loading="lazy" />
+            );
+          })}
         </div>
       </div>
     </div>
@@ -86,6 +89,7 @@ export function AdShowcase() {
               className={styles.creative}
               src="/img/ads/rikaya-sale.webp"
               alt="Rikaya winter sale ad with three hair colour packs"
+              title="Rikaya Winter Sale Instagram Feed Ad"
               loading="lazy"
             />
             <div className={styles.shop}>
@@ -107,13 +111,14 @@ export function AdShowcase() {
         <figure>
           <div className={`${styles.phone} ${styles.story}`}>
             <SearchScreen query="black hair colour" name="rikayacare" turn={1} dark />
-            <img className={styles.blur} src="/img/ads/rikaya-black.webp" alt="" loading="lazy" />
+            <img className={styles.blur} src="/img/ads/rikaya-black.webp" alt="Rikaya Natural Black hair colour ad backdrop" title="Rikaya Natural Black Ad" loading="lazy" />
             <div className={styles.progress}></div>
             <Advertiser name="rikayacare" />
             <img
               className={styles.creative}
               src="/img/ads/rikaya-black.webp"
               alt="Rikaya ad: the secret to beautiful black hair"
+              title="Rikaya Instagram Stories Ad"
               loading="lazy"
             />
             <span className={styles.storyButton}>Shop now</span>
@@ -133,6 +138,7 @@ export function AdShowcase() {
               className={styles.creative}
               src="/img/ads/rikaya-care.webp"
               alt="Rikaya ad: you deserve haircare that works for you"
+              title="Rikaya Facebook Feed Ad"
               loading="lazy"
             />
             <div className={styles.link}>

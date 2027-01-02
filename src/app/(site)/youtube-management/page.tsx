@@ -1,7 +1,7 @@
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
-import { BackgroundVideo } from "@/components/BackgroundVideo";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { HelpCard } from "@/components/HelpCard";
 import { PageSchema } from "@/components/JsonLd";
@@ -59,7 +59,7 @@ export default function YoutubeManagementPage() {
               and SEO-focused tactics to turn your channel into a growth engine.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary" style={{ background: "#ef4444" }}>
+              <StartProject className="btn-primary" style={{ background: "#ef4444" }}>
                 {" "}
                 Grow My Channel{" "}
                 <svg
@@ -75,7 +75,7 @@ export default function YoutubeManagementPage() {
                 >
                   <polygon points="5 3 19 12 5 21 5 3"></polygon>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           <div className="image-container">
@@ -84,24 +84,20 @@ export default function YoutubeManagementPage() {
               id="tiltImage"
               style={{ transitionDelay: "0.5s" }}
             >
-              <img src="/img/opt/y.webp" alt="YouTube Growth Strategy" className="featured-img" fetchPriority="high" />
+              <img src="/img/opt/y.webp" alt="YouTube Growth Strategy" title="YouTube Growth Strategy" className="featured-img" fetchPriority="high" />
             </div>
           </div>
         </div>
       </section>
       <section
-        className="full-img-section reveal"
-        style={{
-          position: "relative",
-          width: "100%",
-          height: "100vh",
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+        className="full-img-section yt-film reveal"
+        style={{ position: "relative", width: "100%", height: "100vh", overflow: "hidden" }}
       >
-        <BackgroundVideo src="/img/opt/youtube.mp4" />
+        <BackgroundVideo
+          src="/img/opt/youtube-promo.mp4"
+          portrait="/img/opt/youtube-promo-mobile.mp4"
+          label="YouTube channels, videos and Shorts we designed for X-Guard PPF, Light-Hut, Mediplus India and APL Print Pack"
+        />
       </section>
       <section className="benefits-section">
         <div className="section-header fade-in">
@@ -160,6 +156,7 @@ export default function YoutubeManagementPage() {
                 <img loading="lazy"
                   src="/img/youtube/jb-microscope-channel.webp"
                   alt="JB Microscope YouTube channel page"
+                  title="JB Microscope YouTube Channel"
                   className="base-image"
                   style={{ objectFit: "cover", objectPosition: "left top" }}
                 />

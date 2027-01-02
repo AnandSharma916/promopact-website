@@ -55,6 +55,7 @@ const nextConfig: NextConfig = {
       // Common guesses and the .html form of the old addresses.
       { source: `/:page(${PAGES}).html`, destination: "/:page", permanent: true },
       { source: "/contact", destination: "/contact-us", permanent: true },
+      { source: "/catalogue", destination: "/catalog", permanent: true },
       { source: "/about", destination: "/about-us", permanent: true },
       { source: "/form-handler.php", destination: "/contact-us", permanent: true },
       // Any other .php address goes to the homepage. Temporary, so it can still be changed.

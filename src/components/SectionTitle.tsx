@@ -25,18 +25,14 @@ export function SectionTitle({ children, as: Tag = "h2", id, size, dark, classNa
   );
 }
 
-/** Brand-coloured words with a brush stroke that is drawn when they scroll into view. */
+/** Brand-coloured words with a brush stroke that is drawn each time they scroll into view. */
 export function Accent({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [drawn, setDrawn] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setDrawn(true);
-        observer.disconnect();
-      },
+      ([entry]) => setDrawn(entry.isIntersecting),
       { rootMargin: "0px 0px -12% 0px" },
     );
     observer.observe(ref.current!);

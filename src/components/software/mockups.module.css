@@ -170,6 +170,12 @@
   color: var(--a);
 }
 
+/* Phones: larger tiles, so the labels stay readable. */
+@media (max-width: 480px) {
+  .node { width: 25%; gap: 4px; border-radius: 18px; font-size: 0.69rem; }
+  .node i { font-size: 1.1rem; }
+}
+
 /* Chatbot */
 .chat {
   display: flex;
@@ -642,4 +648,9 @@
   .phone * {
     animation: none;
   }
+}
+
+/* Cards inside a section that is out of view wait, and pop in again on every visit. */
+:global([data-reveal]:not(.is-in)) :is(.deal, .waIn, .waOut, .day) {
+  animation: none;
 }

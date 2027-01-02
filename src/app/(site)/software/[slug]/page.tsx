@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { BackgroundVideo } from "@/components/BackgroundVideo";
@@ -83,9 +83,9 @@ export default async function SoftwareDetailPage({ params }: Props) {
             </h1>
             <p>{item.intro}</p>
             <div className={styles.actions}>
-              <Link href="/contact-us" className={styles.primary}>
+              <StartProject className={styles.primary}>
                 Get a Free Demo
-              </Link>
+              </StartProject>
               <a href="#features" className={styles.secondary}>
                 See Features
               </a>
@@ -131,7 +131,7 @@ export default async function SoftwareDetailPage({ params }: Props) {
         {item.stories.map((story) => (
           <div key={story.title} className={styles.story}>
             <div className={styles.photo} data-reveal="left">
-              <img src={story.image} alt={story.alt} loading="lazy" width={1200} height={800} />
+              <img src={story.image} alt={story.alt} title={story.alt} loading="lazy" width={1200} height={800} />
             </div>
             <div data-reveal="right">
               <SectionTitle>{highlightEnd(story.title)}</SectionTitle>
@@ -222,9 +222,9 @@ export default async function SoftwareDetailPage({ params }: Props) {
             Ready to see it with <Accent>your own data?</Accent>
           </SectionTitle>
         <p>Tell us what you need and we will show you how {item.label} can work for you.</p>
-        <Link href="/contact-us" className={styles.ctaButton}>
+        <StartProject className={styles.ctaButton}>
           Talk to Our Team
-        </Link>
+        </StartProject>
       </section>
 
       <section className={styles.section}>
@@ -237,7 +237,7 @@ export default async function SoftwareDetailPage({ params }: Props) {
         <SoftwareCards items={SOFTWARE.filter((other) => other !== item).slice(0, 3)} />
       </section>
 
-      <RevealOnScroll selector="[data-reveal]" activeClasses={["is-in"]} once />
+      <RevealOnScroll selector="[data-reveal]" activeClasses={["is-in"]} />
     </main>
   );
 }

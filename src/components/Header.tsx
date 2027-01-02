@@ -13,7 +13,7 @@ const SOFTWARE_LINKS = SOFTWARE.map(({ slug, label, icon }) => ({
 }));
 
 const LINKS = [
-  { href: "/market-area", label: "AI Modeling" },
+  { href: "/catalog", label: "Catalog" },
   { href: "/about-us", label: "About Us" },
   { href: "/contact-us", label: "Contact Us" },
 ];
@@ -64,7 +64,7 @@ export function Header() {
     <>
       <nav className={scrolled ? "site-nav scrolled" : "site-nav"} aria-label="Main">
         <Link href="/" className="nav-brand">
-          <img src="/img/logo.png" alt="" />
+          <img src="/img/logo.png" alt="Promopact Marketing logo" title="Promopact Marketing" />
           <span className="nav-brand-name">
             Promopact <small>Marketing</small>
           </span>
@@ -76,13 +76,15 @@ export function Header() {
               Home
             </Link>
             <div className="dropdown">
-              <button
-                type="button"
-                className={linkClass(SERVICES.some((service) => isActive(service.href)))}
+              <Link
+                href="/services"
+                className={linkClass(
+                  isActive("/services") || SERVICES.some((service) => isActive(service.href)),
+                )}
               >
                 Services
                 <Chevron />
-              </button>
+              </Link>
               <div className="dropdown-content">
                 {SERVICES.map((service) => (
                   <Link
@@ -161,6 +163,9 @@ export function Header() {
           <div
             className={servicesOpen ? "mobile-dropdown-content open" : "mobile-dropdown-content"}
           >
+            <Link href="/services" className="sub-link" onClick={closeMenu}>
+              All Services
+            </Link>
             {SERVICES.map((service) => (
               <Link key={service.href} href={service.href} className="sub-link" onClick={closeMenu}>
                 {service.label}
@@ -185,8 +190,8 @@ export function Header() {
           </div>
         </div>
 
-        <Link href="/market-area" className="mobile-nav-link" onClick={closeMenu}>
-          AI Modeling
+        <Link href="/catalog" className="mobile-nav-link" onClick={closeMenu}>
+          Catalog
         </Link>
         <Link href="/about-us" className="mobile-nav-link" onClick={closeMenu}>
           About Us

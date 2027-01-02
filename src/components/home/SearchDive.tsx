@@ -2,7 +2,7 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { useEffect, useRef } from "react";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import { PAGE_ONE_SEARCHES, TRAFFIC } from "@/lib/seo";
@@ -13,7 +13,7 @@ const report = TRAFFIC.find(({ name }) => name === client)!;
 
 const STEPS = ["Search", "Found", "Visit", "Grow"];
 /** Client websites that fly in around the closing message. */
-const SITES = ["x-guard", "rupika", "light-hut", "kinny", "jyoti", "rikaya"];
+const SITES = ["x-guard", "rupika", "light-hut", "kinny", "asva", "jyoti"];
 
 /** Grey stand-in for another website's search result. */
 function OtherResult() {
@@ -167,7 +167,7 @@ export function SearchDive() {
               <OtherResult />
             </div>
             <div className={styles.found}>
-              <img src="/img/clients/mediplus.webp" alt="" loading="lazy" />
+              <img src="/img/clients/mediplus.webp" alt={`${client} logo`} title={client} loading="lazy" />
               <div>
                 <span className={styles.url}>mediplusindialtd.com</span>
                 <strong>{client}</strong>
@@ -183,7 +183,7 @@ export function SearchDive() {
 
         <picture className={`${styles.layer} ${styles.site}`}>
           <source media="(max-aspect-ratio: 1/1)" srcSet="/img/scroll/mediplus-mobile.webp" />
-          <img src="/img/scroll/mediplus-desktop.webp" alt={`${client} website`} loading="lazy" />
+          <img src="/img/scroll/mediplus-desktop.webp" alt={`${client} website`} title={`${client} website`} loading="lazy" />
         </picture>
 
         <div className={`${styles.layer} ${styles.growth}`}>
@@ -192,6 +192,7 @@ export function SearchDive() {
             <img
               src="/img/seo/mediplus.webp"
               alt={`Google Analytics report for ${client}`}
+              title={`Google Analytics report for ${client}`}
               loading="lazy"
             />
           </picture>
@@ -215,21 +216,25 @@ export function SearchDive() {
         </div>
 
         <div className={`${styles.layer} ${styles.finale}`}>
-          {SITES.map((site) => (
-            <img
-              key={site}
-              className={styles.work}
-              src={`/img/hero/site-${site}.webp`}
-              alt=""
-              loading="lazy"
-            />
-          ))}
+          {SITES.map((site) => {
+            const label = `${site.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())} website`;
+            return (
+              <img
+                key={site}
+                className={styles.work}
+                src={`/img/hero/site-${site}.webp`}
+                alt={label}
+                title={label}
+                loading="lazy"
+              />
+            );
+          })}
           <div className={styles.message}>
             <SectionTitle dark size="large">
               Now picture <Accent>your brand here</Accent>
             </SectionTitle>
             <p>Tell us what your customers search for. We will help them find you.</p>
-            <Link href="/contact-us">Start a project</Link>
+            <StartProject>Start a project</StartProject>
           </div>
         </div>
 

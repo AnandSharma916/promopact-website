@@ -1,11 +1,11 @@
 import { Accent, SectionTitle } from "@/components/SectionTitle";
 import styles from "./InfluencerWall.module.css";
 
-/** Rikaya pictures, one array per moving column. */
+/** Creators' reels and beauty products, one array per moving column. */
 const COLUMNS = [
-  ["packaging/rikaya-tube-dark-brown", "social-work/rikaya-2", "packaging/rikaya-box-medium-brown", "social-work/rikaya-1"],
-  ["social-work/rikaya-6", "packaging/rikaya-tube-natural-black", "social-work/rikaya-5", "packaging/rikaya-box-natural-black"],
-  ["social-work/rikaya-3", "packaging/rikaya-tube-medium-brown", "social-work/rikaya-4", "packaging/rikaya-box-dark-brown"],
+  ["influencers/reels/DU28hyKE8gO", "photoshoot/lip-butter", "photoshoot/sunscreen"],
+  ["photoshoot/bottles-set", "influencers/reels/DT5MgKsk8XT", "influencers/reels/DgSNhtBzyBe"],
+  ["influencers/reels/C_h39HQPt8b", "photoshoot/jars", "photoshoot/bottles"],
 ];
 
 const STEPS = [
@@ -42,9 +42,10 @@ export function InfluencerWall() {
           {COLUMNS.map((files) => (
             <div key={files[0]} className={styles.column}>
               {/* Rendered twice for a seamless loop. */}
-              {[...files, ...files].map((file, i) => (
-                <img key={i} src={`/img/${file}.webp`} alt="" loading="lazy" />
-              ))}
+              {[...files, ...files].map((file, i) => {
+                const label = `Influencer campaign - ${file.split("/").pop()!.replace(/-/g, " ")}`;
+                return <img key={i} src={`/img/${file}.webp`} alt={label} title={label} loading="lazy" />;
+              })}
             </div>
           ))}
         </div>

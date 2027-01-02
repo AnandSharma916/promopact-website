@@ -1,6 +1,6 @@
 import { PunchLine } from "@/components/PunchLine";
 import { Accent, SectionTitle } from "@/components/SectionTitle";
-import Link from "next/link";
+import { StartProject } from "@/components/StartProject";
 import { ClientSearch } from "@/components/ClientSearch";
 import { FaqGroup, FaqItem } from "@/components/Faq";
 import { InquiryButton } from "@/components/InquiryButton";
@@ -50,7 +50,7 @@ export default function GoogleAiModelingPage() {
               AI tools to make sure the right people see your business at the right time.
             </p>
             <div className="cta-group reveal" style={{ transitionDelay: "0.4s" }}>
-              <Link href="/contact-us" className="btn-primary">
+              <StartProject className="btn-primary">
                 {" "}
                 Audit Your Location{" "}
                 <svg
@@ -67,7 +67,7 @@ export default function GoogleAiModelingPage() {
                   <circle cx="12" cy="12" r="10"></circle>
                   <path d="M22 22l-4.35-4.35"></path>
                 </svg>
-              </Link>
+              </StartProject>
             </div>
           </div>
           <div className="image-container">
@@ -201,6 +201,7 @@ export default function GoogleAiModelingPage() {
             <img loading="lazy"
               src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
               alt="Data Analytics"
+              title="Data Analytics & Search Intelligence"
             />
           </div>
           <div className="content">
@@ -214,6 +215,7 @@ export default function GoogleAiModelingPage() {
             <img loading="lazy"
               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
               alt="AI Technology"
+              title="Human Expertise & AI Precision"
             />
           </div>
           <div className="content">
@@ -229,6 +231,7 @@ export default function GoogleAiModelingPage() {
             <img loading="lazy"
               src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=600&amp;q=80"
               alt="Growth Chart"
+              title="SEO Growth Chart"
             />
           </div>
           <div className="content">
