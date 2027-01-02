@@ -11,7 +11,6 @@ const HEADLINE = ["Every", "good", "business", "deserves", "to", "be", "found."]
 /** Verified figures from lib/seo.ts, the agency catalogue (about-us), and lib/services.ts. */
 const STATS = [
   { figure: 9000, suffix: "+", label: "keywords on page 1 of Google" },
-  { figure: 47, suffix: "", label: "client websites ranked" },
   { figure: 300, suffix: "+", label: "clients served" },
   { figure: 600, suffix: "+", label: "projects delivered" },
   { figure: SERVICES.length, suffix: "", label: "services, one team" },
