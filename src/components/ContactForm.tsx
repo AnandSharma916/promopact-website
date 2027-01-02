@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useId, useRef, useState, type SubmitEvent } from "react";
+import { createPortal } from "react-dom";
 import { SERVICES } from "@/lib/services";
 
 type Recaptcha = {
@@ -44,6 +45,7 @@ export function ContactForm({ compact = false, service = "" }: { compact?: boole
   const [captchaMissing, setCaptchaMissing] = useState(false);
   const [sending, setSending] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
+  const [thankYouOpen, setThankYouOpen] = useState(false);
 
   useEffect(() => {
     if (!toast) return;
@@ -103,6 +105,7 @@ export function ContactForm({ compact = false, service = "" }: { compact?: boole
           "noopener,noreferrer",
         );
         form.reset();
+        setThankYouOpen(true);
       }
     } catch {
       setToast({
@@ -190,6 +193,79 @@ export function ContactForm({ compact = false, service = "" }: { compact?: boole
           onReady={renderCaptcha}
         />
       )}
+      {thankYouOpen &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`${id}thankyou-title`}
+            onClick={() => setThankYouOpen(false)}
+            style={{
+              position: "fixed",
+              inset: 0,
+              zIndex: 3000,
+              display: "grid",
+              placeItems: "center",
+              padding: "20px",
+              background: "rgba(20, 10, 28, 0.65)",
+              backdropFilter: "blur(4px)",
+            }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: "100%",
+                maxWidth: "420px",
+                padding: "32px 28px",
+                borderRadius: "20px",
+                background: "#fff",
+                color: "#2b2330",
+                textAlign: "center",
+                boxShadow: "0 24px 60px rgba(20, 0, 30, 0.35)",
+              }}
+            >
+              <div
+                style={{
+                  width: "56px",
+                  height: "56px",
+                  margin: "0 auto 16px",
+                  borderRadius: "50%",
+                  background: "linear-gradient(135deg, #c2185b, #7b1fa2)",
+                  color: "#fff",
+                  display: "grid",
+                  placeItems: "center",
+                  fontSize: "1.6rem",
+                }}
+                aria-hidden="true"
+              >
+                ✓
+              </div>
+              <h3 id={`${id}thankyou-title`} style={{ margin: "0 0 10px", fontSize: "1.5rem" }}>
+                Thank You!
+              </h3>
+              <p style={{ margin: "0 0 22px", color: "#5d5566", lineHeight: 1.55 }}>
+                Your enquiry has been submitted successfully. Our team will get back to you shortly.
+              </p>
+              <button
+                type="button"
+                onClick={() => setThankYouOpen(false)}
+                style={{
+                  padding: "11px 28px",
+                  border: 0,
+                  borderRadius: "99px",
+                  background: "linear-gradient(135deg, #c2185b, #7b1fa2)",
+                  color: "#fff",
+                  fontWeight: 700,
+                  fontSize: "0.95rem",
+                  cursor: "pointer",
+                }}
+              >
+                Close
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
