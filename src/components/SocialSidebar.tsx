@@ -1,9 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { StartProject } from "./StartProject";
 
 const LINKS = [
-  { name: "WhatsApp", className: "whatsapp", icon: "fa-whatsapp", href: "https://wa.me/919211990110" },
   {
     name: "Instagram",
     className: "instagram",
@@ -32,6 +32,12 @@ export function SocialSidebar() {
   return (
     <div className="social-sidebar-container visible" id="socialSidebar">
       <div className="social-sidebar" key={pathname}>
+        <StartProject className="social-icon whatsapp" label="WhatsApp">
+          <i className="fab fa-whatsapp"></i>
+        </StartProject>
+        <StartProject className="social-icon phone" label="Email">
+          <i className="fas fa-envelope"></i>
+        </StartProject>
         {LINKS.map(({ name, className, icon, href }) => (
           <a
             key={name}
